@@ -103,7 +103,17 @@ def search():
 
         cities = [row["stadt"] for row in rows]
 
-        city_results = fuzzy_search(city_input, cities)
+      # Den angeklickten Vorschlag ins Standortfeld übernehmen.
+        if city_choice and city_choice in cities:
+            city_input = city_choice
+
+        # Einen exakten Stadtnamen für den Filter übernehmen.
+        if city_input and city_input in cities:
+            selected_city = city_input
+        elif city_input:
+            city_results = fuzzy_search(city_input, cities)
+
+    # Hier kannst du selected_city für deine Projektabfrage verwenden.
 
     return render_template(
         "search.html",
