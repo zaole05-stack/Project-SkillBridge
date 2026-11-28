@@ -2,16 +2,15 @@ import os
 from flask import Flask, render_template, redirect, url_for, session, request
 import db
 from fuzzy_search import fuzzy_search
+from werkzeug.security import check_password_hash, generate_password_hash
+from dotenv import load_dotenv
+from functools import wraps
 
 #import der Api Blueprints aus den jeweiligen Dateien
 from api.projects import projects_api  
 from api.chat import chats_api
 from api.profile import profile_api
 #from api.session import session_token
-
-from werkzeug.security import check_password_hash
-from dotenv import load_dotenv
-from functools import wraps
 
 load_dotenv() # für Session um den Secret Key aus der .env Datei zu laden
 
@@ -51,14 +50,55 @@ def index():
         return redirect(url_for("dashboard"))
     return redirect(url_for("login"))
 
-@app.route("/register", methods=["GET"])
+
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return render_template("register.html")
+    error = None
+
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+        role = request.form.get("role", "")
+        
+        if not email:
+            error = "Bitte gib eine E-Mail-Adresse ein."
+        elif len(password) < 8:
+            error = "Das Passwort muss mindestens 8 Zeichen enthalten."
+        elif password != confirm_password:
+            error = "Die Passwörter stimmen nicht überein."
+        elif role not in ("freelancer", "company"):
+            error = "Bitte wähle eine gültige Rolle aus."
+
+        if error is None:
+            db_con = db.get_db_con()
+
+            existing_user = db_con.execute(
+                "SELECT id FROM user WHERE email = ?",
+                (email,)
+            ).fetchone()
+
+            if existing_user is not None:
+                error = "Diese E-Mail-Adresse ist bereits registriert."
+
+        if error is None:
+            password_hash = generate_password_hash(password)
+
+            db_con.execute(
+                "INSERT INTO user (email, password_hash, role) VALUES (?, ?, ?)",
+                (email, password_hash, role)
+            )
+            db_con.commit()
+
+            return redirect(url_for("login"))
+
+    return render_template("register.html", error=error)
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        email = request.form.get("email", "").strip()
+        email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
         db_con = db.get_db_con()
@@ -77,11 +117,13 @@ def login():
         
     return render_template("login.html")
 
+
 @app.route("/logout", methods=["POST"])
 @login_required
 def logout():
     session.clear()
     return redirect(url_for("login"))
+
 
 @app.route("/dashboard")
 @login_required
