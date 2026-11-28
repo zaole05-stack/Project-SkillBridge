@@ -25,17 +25,22 @@
 
   {% if city_results %}
 
-        <ul class="list-group mt-2">
+        <div class="list-group mt-2">
 
             {% for city in city_results %}
 
-                <li class="list-group-item">
-                    {{ city.name }}
-                </li>
+                <button
+                type="submit"
+                class="list-group-item list-group-item-action"
+                name="city_choice"
+                value="{{ city.name }}"
+            >
+                {{ city.name }}
+            </button>
 
             {% endfor %}
 
-        </ul>
+        </div>
 
     {% endif %}
     
