@@ -90,6 +90,7 @@ def dashboard():
 def search():
 
     city_input = request.args.get("city", "").strip()
+    city_choice = request.args.get("city_choice", "").strip()
 
     city_results = []
 
