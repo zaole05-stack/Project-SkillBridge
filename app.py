@@ -45,6 +45,45 @@ def login_required(view):
     return wrapped_view
 
 
+@app.route("/")
+def index():
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+    return redirect(url_for("login"))
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+
+        db_con = db.get_db_con()
+
+        user = db_con.execute(
+            "SELECT * FROM user WHERE email = ?",
+            (email,)
+        ).fetchone()
+
+        if user is None or not check_password_hash(user["password_hash"], password):
+            return "E-Mail oder Passwort ist falsch."
+
+        session.clear()
+        session["user_id"] = user["id"]
+        return redirect(url_for("dashboard"))
+        
+    return render_template("login.html")
+
+@app.route("/logout", methods=["POST"])
+@login_required
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    return render_template("dashboard.html")
+
 @app.route("/search")
 @login_required
 def search():
