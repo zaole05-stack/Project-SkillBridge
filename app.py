@@ -187,9 +187,17 @@ def projects():
 def chat():
     return render_template("chat.html")
 
-@app.route("/settings")
+@app.route("/settings", methods=["GET", "POST"])
 @login_required
 def settings():
+    if request.method == "POST":
+        theme = request.form.get("theme")
+
+        if theme in {"light", "dark"}:
+            session["theme"] = theme
+
+        return redirect(url_for("settings"), code=303)
+
     return render_template("settings.html")
 
 @app.route("/profile")
