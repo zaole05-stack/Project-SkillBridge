@@ -29,7 +29,6 @@ INDUSTRIES = [
     "Sonstige"
 ]
 
-
 load_dotenv() # für Session um den Secret Key aus der .env Datei zu laden
 
 app = Flask(__name__)
@@ -52,12 +51,50 @@ app.cli.add_command(db.init_db)
 # Flask ruft Funktion auf, sobald jeweiliger Anwendungskontext beendet wird
 app.teardown_appcontext(db.close_db_con)
 
+def is_profile_complete(user_id, role):
+    db_con = db.get_db_con()
+    if role == "freelancer":
+        profile = db_con.execute(
+            "SELECT id FROM freelancer WHERE id = ?",
+            (user_id,)
+        ).fetchone()
+    elif role == "company":
+        profile = db_con.execute(
+            "SELECT id FROM company WHERE id = ?",
+            (user_id,)
+        ).fetchone()
+    else:
+        return False
+
+    if profile is not None:
+        return True
+    else:
+        return False
 
 def login_required(view):
     @wraps(view)
     def wrapped_view(**kwargs):
         if "user_id" not in session:
             return redirect(url_for("login"))
+        
+        user_id = session.get("user_id")
+        db_con = db.get_db_con()
+        user = db_con.execute("SELECT id FROM user WHERE id = ?", (user_id,)).fetchone()
+        if user is None:
+            session.clear()
+            return redirect(url_for("login"))
+        
+        return view(**kwargs)
+    return wrapped_view
+
+def profile_required(view):
+    @wraps(view)
+    def wrapped_view(**kwargs):
+        user_id = session.get("user_id")
+        db_con = db.get_db_con()
+        role = db_con.execute("SELECT role FROM user WHERE id = ?", (user_id,)).fetchone()["role"]
+        if not is_profile_complete(user_id, role):
+            return redirect(url_for("set_profile"))
         return view(**kwargs)
     return wrapped_view
 
@@ -111,7 +148,7 @@ def register():
             session.clear()
             session["user_id"] = cursor.lastrowid
 
-            return redirect(url_for("dashboard"))
+            return redirect(url_for("set_profile"))
 
     return render_template("register.html", error=error)
 
@@ -122,6 +159,8 @@ def set_profile():
     user_id = session.get("user_id")
     db_con = db.get_db_con()
     role  = db_con.execute("SELECT role FROM user WHERE id = ?", (user_id,)).fetchone()["role"]
+    if is_profile_complete(user_id, role):
+        return redirect(url_for("dashboard"))
     # Städte laden (aus /search übernommen)
     rows = db_con.execute("SELECT DISTINCT stadt FROM location ORDER BY stadt").fetchall()
     cities = [row["stadt"] for row in rows]
@@ -178,6 +217,8 @@ def set_profile():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    error = None
+
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
@@ -190,13 +231,18 @@ def login():
         ).fetchone()
 
         if user is None or not check_password_hash(user["password_hash"], password):
-            return "E-Mail oder Passwort ist falsch."
+            error = "E-Mail oder Passwort ist falsch."
+            return render_template("login.html", error=error)
 
         session.clear()
         session["user_id"] = user["id"]
-        return redirect(url_for("dashboard"))
+
+        if is_profile_complete(user["id"], user["role"]):
+            return redirect(url_for("dashboard"))
+        else:       
+            return redirect(url_for("set_profile"))
         
-    return render_template("login.html")
+    return render_template("login.html", error=error)
 
 
 @app.route("/logout", methods=["POST"])
@@ -208,12 +254,14 @@ def logout():
 
 @app.route("/dashboard")
 @login_required
+@profile_required
 def dashboard():
     return render_template("dashboard.html")
 
 
 @app.route("/search")
 @login_required
+@profile_required
 def search():
 
     city_input = request.args.get("city", "").strip()
@@ -242,23 +290,28 @@ def search():
 
 @app.route("/projects")
 @login_required
+@profile_required
 def projects():
     return render_template("projects.html")
 
 @app.route("/chat")
 @login_required
+@profile_required
 def chat():
     return render_template("chat.html")
 
 @app.route("/settings")
 @login_required
+@profile_required
 def settings():
     return render_template("settings.html")
 
 @app.route("/profile")
 @login_required
+@profile_required
 def profile():
     return render_template("profile.html")
+
 
 
 
