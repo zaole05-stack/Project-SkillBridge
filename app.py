@@ -84,15 +84,31 @@ def register():
         if error is None:
             password_hash = generate_password_hash(password)
 
-            db_con.execute(
+            cursor = db_con.execute(
                 "INSERT INTO user (email, password_hash, role) VALUES (?, ?, ?)",
                 (email, password_hash, role)
             )
             db_con.commit()
 
-            return redirect(url_for("login"))
+            session.clear()
+            session["user_id"] = cursor.lastrowid
+
+            return redirect(url_for("dashboard"))
 
     return render_template("register.html", error=error)
+
+@app.route("/set_profile", methods=["GET", "POST"])
+@login_required
+def set_profile():
+    user_id = session.get("user_id")
+    db_con = db.get_db_con()
+    role  = db_con.execute("SELECT role FROM user WHERE id = ?", (user_id,)).fetchone()["role"]
+    # aus /search übernommen
+    rows = db_con.execute("SELECT DISTINCT stadt FROM location ORDER BY stadt").fetchall()
+    cities = [row["stadt"] for row in rows]
+
+    return render_template("set_profile.html", role=role, cities=cities)
+
 
 
 @app.route("/login", methods=["GET", "POST"])
