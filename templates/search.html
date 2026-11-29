@@ -6,10 +6,11 @@
 
 {% block content %}
  
-    <form method="get">
-        <button type="submit" name="action" value="suggest" hidden>
-            Vorschläge Suchen
+   <form id="project-filter-form" method="get" action="{{ url_for('search') }}">
+        <button type="submit" name="action" value="filter" hidden>
+            Filtern
         </button>
+
         {% include "parts/filter.html" %}
     </form>
   {% if projekte is not none %}
