@@ -6,15 +6,11 @@
 
 {% block content %}
  
- <search>
-    <form method="GET">
-        <label for="search-input">Projekte Suchen</label>
-        <input type="search" id="search-input" name="x" placeholder="Suchbegriff eingeben..." />
-        
-        {% include "parts/filter.html" %}
-        
-        <button type="submit">Suchen</button>
+    <form method="get">
+        <button type="submit" name="action" value="suggest" hidden>
+            Vorschläge Suchen
+        </button>
+
     </form>
- </search>
 
 {% endblock %}

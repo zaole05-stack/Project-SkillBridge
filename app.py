@@ -85,33 +85,97 @@ def logout():
 def dashboard():
     return render_template("dashboard.html")
 
-
 @app.route("/search")
 @login_required
 def search():
-
     city_input = request.args.get("city", "").strip()
+    city_choice = request.args.get("city_choice", "").strip()
 
+    skill_input = request.args.get("skill", "").strip()
+    skill_choice = request.args.get("skill_choice", "").strip()
+    requested_skill_ids = request.args.getlist("skill_ids", type=int)
+    remove_skill_id = request.args.get("remove_skill_id", type=int)
+
+    selected_city = None
     city_results = []
+    selected_skill_ids = []
+    selected_skills = []
+    skill_results = []
+    max_skills = 3
 
-    if city_input:
-
+    # Stadt suchen oder den angeklickten Vorschlag übernehmen.
+    if city_input or city_choice:
         con = db.get_db_con()
-
-        rows = con.execute(
-            "SELECT DISTINCT stadt FROM location"
-        ).fetchall()
-
+        rows = con.execute("SELECT DISTINCT stadt FROM location").fetchall()
         cities = [row["stadt"] for row in rows]
 
-        city_results = fuzzy_search(city_input, cities)
+        if city_choice and city_choice in cities:
+            city_input = city_choice
+
+        if city_input and city_input in cities:
+            selected_city = city_input
+        elif city_input:
+            city_results = fuzzy_search(city_input, cities)
+
+    # Skills suchen und die bisherige Auswahl verarbeiten.
+    if skill_input or skill_choice or requested_skill_ids:
+        con = db.get_db_con()
+        skill_rows = con.execute(
+            "SELECT id, name FROM skill ORDER BY name"
+        ).fetchall()
+
+        skills_by_id = {}
+        chosen_skill_id = None
+
+        for row in skill_rows:
+            skill_id = row["id"]
+            skills_by_id[skill_id] = row
+
+            if row["name"] == skill_choice:
+                chosen_skill_id = skill_id
+
+        # Gültige IDs übernehmen und den entfernten Skill überspringen.
+        for skill_id in requested_skill_ids:
+            if (
+                skill_id in skills_by_id
+                and skill_id != remove_skill_id
+                and skill_id not in selected_skill_ids
+            ):
+                selected_skill_ids.append(skill_id)
+
+                if len(selected_skill_ids) == max_skills:
+                    break
+
+        # Den angeklickten Skill hinzufügen, wenn noch Platz frei ist.
+        if (
+            chosen_skill_id is not None
+            and chosen_skill_id not in selected_skill_ids
+            and len(selected_skill_ids) < max_skills
+        ):
+            selected_skill_ids.append(chosen_skill_id)
+            skill_input = ""
+
+        # Die aktuellen Skill-Zeilen für die Anzeige in Jinja sammeln.
+        selected_skills = [
+            skills_by_id[skill_id] for skill_id in selected_skill_ids
+        ]
+
+        if skill_input and len(selected_skill_ids) < max_skills:
+            available_skills = [
+                row["name"]
+                for row in skill_rows
+                if row["id"] not in selected_skill_ids
+            ]
+            skill_results = fuzzy_search(skill_input, available_skills)
 
     return render_template(
         "search.html",
         city_input=city_input,
-        city_results=city_results
+        city_results=city_results,
+        skill_input=skill_input,
+        skill_results=skill_results,
+        selected_skills=selected_skills,
     )
-
 
 
 @app.route("/projects")
@@ -133,6 +197,22 @@ def projects():
 
         return render_template("projects.html", ist_firma=ist_firma, suche=suche,
                            laufende=laufende, alte=alte)
+
+@app.route("/projects/new", methods=["GET", "POST"])
+@login_required
+def project_new():
+    if not project_logic.ist_unternehmen(session["user_id"]):
+        return redirect(url_for("projects"))
+
+    fehler = []
+    if request.method == "POST":
+        skills = request.form.getlist("skills")
+        projekt_id, fehler = project_logic.projekt_anlegen(session["user_id"], request.form, skills)
+        if projekt_id:
+            return redirect(url_for("projects"))
+
+    skill_gruppen = project_logic.skills_nach_gruppe()
+    return render_template("project_new.html", fehler=fehler, skill_gruppen=skill_gruppen)
 
 @app.route("/chat")
 @login_required

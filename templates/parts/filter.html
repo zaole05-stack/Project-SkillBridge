@@ -25,21 +25,83 @@
 
   {% if city_results %}
 
-        <ul class="list-group mt-2">
+        <div class="list-group mt-2">
 
             {% for city in city_results %}
 
-                <li class="list-group-item">
-                    {{ city.name }}
-                </li>
+                <button
+                type="submit"
+                class="list-group-item list-group-item-action"
+                name="city_choice"
+                value="{{ city.name }}"
+            >
+                {{ city.name }}
+            </button>
 
             {% endfor %}
 
-        </ul>
+        </div>
 
     {% endif %}
     
         </div>
+
+<fieldset class="mb-4">
+            <legend class="fs-6">
+                Skills ({{ selected_skills|length }} von 3 ausgewählt)
+            </legend>
+
+            {% for skill in selected_skills %}
+                <input type="hidden" name="skill_ids" value="{{ skill.id }}">
+
+                <button
+                    type="submit"
+                    class="btn btn-sm btn-outline-secondary mb-2"
+                    name="remove_skill_id"
+                    value="{{ skill.id }}"
+                    aria-label="{{ skill.name }} entfernen"
+                >
+                    {{ skill.name }} ×
+                </button>
+            {% endfor %}
+
+            {% if selected_skills|length < 3 %}
+                <label for="skill" class="form-label">Skill hinzufügen</label>
+
+                <input
+                    type="search"
+                    class="form-control"
+                    id="skill"
+                    name="skill"
+                    placeholder="z. B. Python"
+                    value="{{ skill_input }}"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-secondary mt-2"
+                    name="action"
+                    value="suggest"
+                >
+                    Skill suchen
+                </button>
+
+                {% if skill_results %}
+                    <div class="list-group mt-2">
+                        {% for skill in skill_results %}
+                            <button
+                                type="submit"
+                                class="list-group-item list-group-item-action"
+                                name="skill_choice"
+                                value="{{ skill.name }}"
+                            >
+                                {{ skill.name }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </fieldset>
 
         <!-- Mindeststundensatz -->
         <div class="mb-4">
@@ -56,7 +118,7 @@
                 min="0"
                 max="200"
                 step="5"
-                value="0"
+                value="{{ request.args.get('budget_min', '0') }}"
             >
 
             <div class="d-flex justify-content-between">
@@ -70,6 +132,9 @@
         <button
             type="submit"
             class="btn btn-primary w-100"
+            name="action"
+            value="filter"
+            
         >
             Filtern
         </button>
