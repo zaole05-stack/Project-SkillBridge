@@ -18,6 +18,10 @@
         </header>
     {% endif %}
 
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
 <form method="POST">
 
     {% if role == "freelancer" %}
@@ -46,24 +50,15 @@
             placeholder="Name des Unternehmens" 
             required
         >
+        
         <label for="industry">Branche</label>
         <select id="industry" name="industry" required>
             <option value="">Bitte Branche auswählen</option>
-            <option value="Bau & Immobilien">Bau & Immobilien</option>
-            <option value="Beratung & Dienstleistungen">Beratung & Dienstleistungen</option>
-            <option value="Bildung & Forschung">Bildung & Forschung</option>
-            <option value="Energie & Umwelt">Energie & Umwelt</option>
-            <option value="Finanzen & Versicherungen">Finanzen & Versicherungen</option>
-            <option value="Gesundheitswesen">Gesundheitswesen</option>
-            <option value="Handel & E-Commerce">Handel & E-Commerce</option>
-            <option value="Industrie & Produktion">Industrie & Produktion</option>
-            <option value="IT & Software">IT & Software</option>
-            <option value="Marketing & Werbung">Marketing & Werbung</option>
-            <option value="Medien & Design">Medien & Design</option>
-            <option value="Tourismus & Gastronomie">Tourismus & Gastronomie</option>
-            <option value="Transport & Logistik">Transport & Logistik</option>
-            <option value="Sonstige">Sonstige</option>
+            {% for industry in industries %}
+                <option value="{{ industry }}">{{ industry }}</option>
+            {% endfor %}
         </select>
+
     {% endif %}
 
     <label for="city">Stadt</label>

@@ -12,6 +12,24 @@ from api.chat import chats_api
 from api.profile import profile_api
 #from api.session import session_token
 
+INDUSTRIES = [
+    "Bau & Immobilien",
+    "Beratung & Dienstleistungen",
+    "Bildung & Forschung",
+    "Energie & Umwelt",
+    "Finanzen & Versicherungen",
+    "Gesundheitswesen",
+    "Handel & E-Commerce",
+    "Industrie & Produktion",
+    "IT & Software",
+    "Marketing & Werbung",
+    "Medien & Design",
+    "Tourismus & Gastronomie",
+    "Transport & Logistik",
+    "Sonstige"
+]
+
+
 load_dotenv() # für Session um den Secret Key aus der .env Datei zu laden
 
 app = Flask(__name__)
@@ -97,18 +115,65 @@ def register():
 
     return render_template("register.html", error=error)
 
+
 @app.route("/set_profile", methods=["GET", "POST"])
 @login_required
 def set_profile():
     user_id = session.get("user_id")
     db_con = db.get_db_con()
     role  = db_con.execute("SELECT role FROM user WHERE id = ?", (user_id,)).fetchone()["role"]
-    # aus /search übernommen
+    # Städte laden (aus /search übernommen)
     rows = db_con.execute("SELECT DISTINCT stadt FROM location ORDER BY stadt").fetchall()
     cities = [row["stadt"] for row in rows]
 
-    return render_template("set_profile.html", role=role, cities=cities)
+    error = None
+    
+    if request.method == "POST":
 
+        # Validierung der Formulardaten
+        city = request.form.get("city", "").strip()
+        
+        if not city:
+            error = "Bitte gib eine Stadt ein."
+        elif city not in cities:
+            error = "Die eingegebene Stadt ist nicht in der Liste enthalten. Bitte wähle eine Stadt aus der Liste aus."
+
+        elif role == "freelancer":
+            display_name = request.form.get("display_name", "").strip()
+            job_title = request.form.get("job_title", "").strip()
+
+            if not display_name:
+                error = "Bitte gib einen Anzeigenamen ein."
+            elif not job_title:
+                error = "Bitte gib eine Berufsbezeichnung ein."
+
+        elif role == "company":
+            company_name = request.form.get("company_name", "").strip()
+            industry = request.form.get("industry", "")
+            
+            if not company_name:
+                error = "Bitte gib einen Unternehmensnamen ein."
+            elif not industry:
+                error = "Bitte wähle eine Branche aus."
+            elif industry not in INDUSTRIES:
+                error = "Die ausgewählte Branche ist nicht gültig. Bitte wähle eine Branche aus der Liste aus."
+
+        # wenn validiert, in DB speichern
+        if error is None:
+            if role == "freelancer":
+                db_con.execute(
+                    "INSERT INTO freelancer (display_name, job_title, city, id) VALUES (?, ?, ?, ?)",
+                    (display_name, job_title, city, user_id)
+                )
+            elif role == "company":
+                db_con.execute(
+                    "INSERT INTO company (company_name, industry, city, id) VALUES (?, ?, ?, ?)",
+                    (company_name, industry, city, user_id)
+                )
+            db_con.commit()
+            return redirect(url_for("dashboard"))
+
+    return render_template("set_profile.html", role=role, cities=cities, industries=INDUSTRIES, error=error)
 
 
 @app.route("/login", methods=["GET", "POST"])
