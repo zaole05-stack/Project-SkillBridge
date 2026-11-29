@@ -1,6 +1,8 @@
 import os
 from flask import Flask, render_template, redirect, url_for, session, request
 import db
+from fuzzy_search import fuzzy_search
+import Project_logic
 
 #import der Api Blueprints aus den jeweiligen Dateien
 from api.projects import projects_api  
@@ -83,15 +85,54 @@ def logout():
 def dashboard():
     return render_template("dashboard.html")
 
+
 @app.route("/search")
 @login_required
 def search():
-    return render_template("search.html")
+
+    city_input = request.args.get("city", "").strip()
+
+    city_results = []
+
+    if city_input:
+
+        con = db.get_db_con()
+
+        rows = con.execute(
+            "SELECT DISTINCT stadt FROM location"
+        ).fetchall()
+
+        cities = [row["stadt"] for row in rows]
+
+        city_results = fuzzy_search(city_input, cities)
+
+    return render_template(
+        "search.html",
+        city_input=city_input,
+        city_results=city_results
+    )
+
+
 
 @app.route("/projects")
 @login_required
 def projects():
-    return render_template("projects.html")
+        user_id = session["user_id"]
+        ist_firma = Project_logic.ist_unternehmen(user_id)
+
+        suche = request.args.get("suche", "").strip()
+
+        laufende = []
+        alte = []
+        if ist_firma:
+            for projekt in Project_logic.eigene_projekte(user_id, suche):
+                if projekt["status"] == "closed":
+                    alte.append(projekt)
+            else:
+                laufende.append(projekt)
+
+        return render_template("projects.html", ist_firma=ist_firma, suche=suche,
+                           laufende=laufende, alte=alte)
 
 @app.route("/chat")
 @login_required
