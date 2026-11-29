@@ -2,7 +2,7 @@ import os
 from flask import Flask, render_template, redirect, url_for, session, request
 import db
 from fuzzy_search import fuzzy_search
-import Project_logic
+import project_logic
 
 #import der Api Blueprints aus den jeweiligen Dateien
 from api.projects import projects_api  
@@ -118,14 +118,14 @@ def search():
 @login_required
 def projects():
         user_id = session["user_id"]
-        ist_firma = Project_logic.ist_unternehmen(user_id)
+        ist_firma = project_logic.ist_unternehmen(user_id)
 
         suche = request.args.get("suche", "").strip()
 
         laufende = []
         alte = []
         if ist_firma:
-            for projekt in Project_logic.eigene_projekte(user_id, suche):
+            for projekt in project_logic.eigene_projekte(user_id, suche):
                 if projekt["status"] == "closed":
                     alte.append(projekt)
             else:
