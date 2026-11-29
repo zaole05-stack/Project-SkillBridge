@@ -1,3 +1,46 @@
-<!-- Hier ensteht die Projekte view 
-Absprache zu der genauen umsetzung kommt noch 
-wenn jemand Umsetzungsideen hat und motiviert ist kann er gerne anfangen zu implementieren-->
+<!--Hier ensteht die Projekte verwalten View (für Unternehmen) -->
+
+{% extends "layoutApp.html" %}
+
+{% block title %}Projekte | SkillBridge{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Projekte verwalten</h1>
+
+        {% if not ist_firma %}
+            <p>Diese Seite ist nur für Unternehmen.</p>
+        {% else %}
+
+            <form method="GET">
+                <input type="search" name="suche" value="{{ suche }}" placeholder="Nach Projekt suchen">
+                <button type="submit">Suchen</button>
+            </form>
+
+            <a href="/projects/new">+ Projekt anlegen</a>
+
+            <h2>Projektübersicht</h2>
+            {% if laufende %}
+                <ul>
+                    {% for projekt in laufende %}
+                        <li>{{ projekt["title"] }} ({{ projekt["status"] }})</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Keine laufenden Projekte.</p>
+            {% endif %}
+
+            <h2>Alte Projekte</h2>
+            {% if alte %}
+                <ul>
+                    {% for projekt in alte %}
+                        <li>{{ projekt["title"] }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Keine alten Projekte.</p>
+            {% endif %}
+
+        {% endif %}
+    </section>
+{% endblock %}
