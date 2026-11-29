@@ -212,7 +212,7 @@ def project_new():
             return redirect(url_for("projects"))
 
     skill_gruppen = project_logic.skills_nach_gruppe()
-    return render_template("project_new.html", fehler=fehler, skill_gruppen=skill_gruppen)
+    return render_template("create_new_project.html", fehler=fehler, skill_gruppen=skill_gruppen)
 
 @app.route("/chat")
 @login_required
