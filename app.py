@@ -198,7 +198,7 @@ def projects():
         return render_template("projects.html", ist_firma=ist_firma, suche=suche,
                            laufende=laufende, alte=alte)
 
-@app.route("/projects/new", methods=["GET", "POST"])
+@app.route("/create_new_project", methods=["GET", "POST"])
 @login_required
 def project_new():
     if not project_logic.ist_unternehmen(session["user_id"]):
