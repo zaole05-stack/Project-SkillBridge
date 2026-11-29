@@ -146,4 +146,38 @@ def skills_nach_gruppe():
             gruppen[zeile["gruppe"]] = []
         gruppen[zeile["gruppe"]].append(zeile)
     return gruppen
-    
+
+
+def filter_projects(stadt="", skill_ids=()):
+    bedingungen = ["project.status = 'open'"]
+    parameter = []
+
+    # Standort filtern, wenn eine Stadt eingegeben wurde.
+    if stadt:
+        bedingungen.append("TRIM(project.city) = ? COLLATE NOCASE")
+        parameter.append(stadt)
+
+    # Für jeden ausgewählten Skill prüfen, ob er dem Projekt zugeordnet ist.
+    for skill_id in skill_ids:
+        bedingungen.append(
+            """EXISTS (
+                SELECT 1
+                FROM project_skill
+                WHERE project_skill.project_id = project.id
+                  AND project_skill.skill_id = ?
+            )"""
+        )
+        parameter.append(skill_id)
+
+    db_con = get_db_con()
+
+    # AND kombiniert die Bedingungen. Das Projekt muss sie alle erfüllen.
+    # JOIN ergänzt den Firmennamen. Die neuesten Projekte stehen zuerst.
+    return db_con.execute(
+        f"""SELECT project.*, company.company_name
+            FROM project
+            JOIN company ON company.id = project.company_id
+            WHERE {' AND '.join(bedingungen)}
+            ORDER BY project.created_at DESC""",
+        parameter,
+    ).fetchall()
