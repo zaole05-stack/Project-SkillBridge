@@ -1,0 +1,82 @@
+<!-- Hier ensteht die Projekt anlegen View (für Unternehmen) -->
+
+{% extends "layoutApp.html" %}
+
+{% block title %}Projekt anlegen | SkillBridge{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Projekt anlegen</h1>
+
+        <a href="/projects">Zurück</a>
+
+        {% if fehler %}
+            <ul>
+                {% for meldung in fehler %}
+                    <li>{{ meldung }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST">
+            <p>
+                <label for="title">Titel *</label>
+                <input type="text" id="title" name="title" required>
+            </p>
+            <p>
+                <label for="description">Beschreibung *</label>
+                <textarea id="description" name="description" required></textarea>
+            </p>
+            <p>
+                <label for="start_date">Start</label>
+                <input type="date" id="start_date" name="start_date">
+
+                <label for="end_date">Ende</label>
+                <input type="date" id="end_date" name="end_date">
+            </p>
+            <p>
+                <label for="city">Stadt</label>
+                <input type="text" id="city" name="city">
+
+                <label for="country">Land</label>
+                <input type="text" id="country" name="country" value="Deutschland">
+            </p>
+            <p>
+                <label>
+                    <input type="checkbox" name="full_remote">
+                    Komplett remote möglich
+                </label>
+            </p>
+            <p>
+                <label for="compensation_type">Vergütung</label>
+                <select id="compensation_type" name="compensation_type">
+                    <option value="">Bitte wählen</option>
+                    <option value="hourly">Stundensatz</option>
+                    <option value="fixed">Festpreis</option>
+                </select>
+            </p>
+            <p>
+                <label for="budget_min">Budget von (€)</label>
+                <input type="text" id="budget_min" name="budget_min">
+
+                <label for="budget_max">Budget bis (€)</label>
+                <input type="text" id="budget_max" name="budget_max">
+            </p>
+
+            <h2>Gesuchte Skills</h2>
+            {% for gruppe, skills in skill_gruppen.items() %}
+                <details>
+                    <summary>{{ gruppe }}</summary>
+                    {% for skill in skills %}
+                        <label>
+                            <input type="checkbox" name="skills" value="{{ skill['id'] }}">
+                            {{ skill["name"] }}
+                        </label>
+                    {% endfor %}
+                </details>
+            {% endfor %}
+
+            <button type="submit">Projekt anlegen</button>
+        </form>
+    </section>
+{% endblock %}

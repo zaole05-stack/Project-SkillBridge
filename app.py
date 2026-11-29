@@ -2,6 +2,7 @@ import os
 from flask import Flask, render_template, redirect, url_for, session, request
 import db
 from fuzzy_search import fuzzy_search
+import project_logic
 
 #import der Api Blueprints aus den jeweiligen Dateien
 from api.projects import projects_api  
@@ -180,7 +181,38 @@ def search():
 @app.route("/projects")
 @login_required
 def projects():
-    return render_template("projects.html")
+        user_id = session["user_id"]
+        ist_firma = project_logic.ist_unternehmen(user_id)
+
+        suche = request.args.get("suche", "").strip()
+
+        laufende = []
+        alte = []
+        if ist_firma:
+            for projekt in project_logic.eigene_projekte(user_id, suche):
+                if projekt["status"] == "closed":
+                    alte.append(projekt)
+            else:
+                laufende.append(projekt)
+
+        return render_template("projects.html", ist_firma=ist_firma, suche=suche,
+                           laufende=laufende, alte=alte)
+
+@app.route("/projects/new", methods=["GET", "POST"])
+@login_required
+def project_new():
+    if not project_logic.ist_unternehmen(session["user_id"]):
+        return redirect(url_for("projects"))
+
+    fehler = []
+    if request.method == "POST":
+        skills = request.form.getlist("skills")
+        projekt_id, fehler = project_logic.projekt_anlegen(session["user_id"], request.form, skills)
+        if projekt_id:
+            return redirect(url_for("projects"))
+
+    skill_gruppen = project_logic.skills_nach_gruppe()
+    return render_template("project_new.html", fehler=fehler, skill_gruppen=skill_gruppen)
 
 @app.route("/chat")
 @login_required
