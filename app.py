@@ -168,7 +168,7 @@ def search():
     # Projekte erst beim Klick auf „Filtern“ abfragen.
     projekte = None
     if request.args.get("action") == "filter":
-        projekte = project_logic.gefilterte_projekte(
+        projekte = project_logic.filter_projects(
             stadt=city_input,
             skill_ids=selected_skill_ids,
         )
