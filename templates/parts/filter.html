@@ -103,34 +103,10 @@
             {% endif %}
         </fieldset>
 
-        <!-- Mindeststundensatz -->
-        <div class="mb-4">
-
-            <label for="budget-min" class="form-label">
-                Mindeststundensatz (€/h)
-            </label>
-
-            <input
-                type="range"
-                class="form-range"
-                id="budget-min"
-                name="budget_min"
-                min="0"
-                max="200"
-                step="5"
-                value="{{ request.args.get('budget_min', '0') }}"
-            >
-
-            <div class="d-flex justify-content-between">
-                <span>0 €</span>
-                <span>200 €+</span>
-            </div>
-
-        </div>
-
         <!-- Filterbutton -->
         <button
             type="submit"
+            form="project-filter-form"
             class="btn btn-primary w-100"
             name="action"
             value="filter"

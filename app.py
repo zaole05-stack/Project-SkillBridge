@@ -96,7 +96,6 @@ def search():
     requested_skill_ids = request.args.getlist("skill_ids", type=int)
     remove_skill_id = request.args.get("remove_skill_id", type=int)
 
-    selected_city = None
     city_results = []
     selected_skill_ids = []
     selected_skills = []
@@ -112,9 +111,7 @@ def search():
         if city_choice and city_choice in cities:
             city_input = city_choice
 
-        if city_input and city_input in cities:
-            selected_city = city_input
-        elif city_input:
+        if city_input and city_input not in cities:
             city_results = fuzzy_search(city_input, cities)
 
     # Skills suchen und die bisherige Auswahl verarbeiten.
@@ -168,6 +165,14 @@ def search():
             ]
             skill_results = fuzzy_search(skill_input, available_skills)
 
+    # Projekte erst beim Klick auf „Filtern“ abfragen.
+    projekte = None
+    if request.args.get("action") == "filter":
+        projekte = project_logic.filter_projects(
+            stadt=city_input,
+            skill_ids=selected_skill_ids,
+        )
+
     return render_template(
         "search.html",
         city_input=city_input,
@@ -175,8 +180,8 @@ def search():
         skill_input=skill_input,
         skill_results=skill_results,
         selected_skills=selected_skills,
+        projekte=projekte,
     )
-
 
 @app.route("/projects")
 @login_required
