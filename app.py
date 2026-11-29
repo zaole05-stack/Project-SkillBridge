@@ -45,83 +45,97 @@ def login_required(view):
     return wrapped_view
 
 
-@app.route("/")
-def index():
-    if "user_id" in session:
-        return redirect(url_for("dashboard"))
-    return redirect(url_for("login"))
-
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        email = request.form.get("email", "").strip()
-        password = request.form.get("password", "")
-
-        db_con = db.get_db_con()
-
-        user = db_con.execute(
-            "SELECT * FROM user WHERE email = ?",
-            (email,)
-        ).fetchone()
-
-        if user is None or not check_password_hash(user["password_hash"], password):
-            return "E-Mail oder Passwort ist falsch."
-
-        session.clear()
-        session["user_id"] = user["id"]
-        return redirect(url_for("dashboard"))
-        
-    return render_template("login.html")
-
-@app.route("/logout", methods=["POST"])
-@login_required
-def logout():
-    session.clear()
-    return redirect(url_for("login"))
-
-@app.route("/dashboard")
-@login_required
-def dashboard():
-    return render_template("dashboard.html")
-
-
 @app.route("/search")
 @login_required
 def search():
-
     city_input = request.args.get("city", "").strip()
     city_choice = request.args.get("city_choice", "").strip()
 
+    skill_input = request.args.get("skill", "").strip()
+    skill_choice = request.args.get("skill_choice", "").strip()
+    requested_skill_ids = request.args.getlist("skill_ids", type=int)
+    remove_skill_id = request.args.get("remove_skill_id", type=int)
+
+    selected_city = None
     city_results = []
+    selected_skill_ids = []
+    selected_skills = []
+    skill_results = []
+    max_skills = 3
 
-    if city_input:
-
+    # Stadt suchen oder den angeklickten Vorschlag übernehmen.
+    if city_input or city_choice:
         con = db.get_db_con()
-
-        rows = con.execute(
-            "SELECT DISTINCT stadt FROM location"
-        ).fetchall()
-
+        rows = con.execute("SELECT DISTINCT stadt FROM location").fetchall()
         cities = [row["stadt"] for row in rows]
 
-      # Den angeklickten Vorschlag ins Standortfeld übernehmen.
         if city_choice and city_choice in cities:
             city_input = city_choice
 
-        # Einen exakten Stadtnamen für den Filter übernehmen.
         if city_input and city_input in cities:
             selected_city = city_input
         elif city_input:
             city_results = fuzzy_search(city_input, cities)
 
-    # Hier kannst du selected_city für deine Projektabfrage verwenden.
+    # Skills suchen und die bisherige Auswahl verarbeiten.
+    if skill_input or skill_choice or requested_skill_ids:
+        con = db.get_db_con()
+        skill_rows = con.execute(
+            "SELECT id, name FROM skill ORDER BY name"
+        ).fetchall()
+
+        skills_by_id = {}
+        chosen_skill_id = None
+
+        for row in skill_rows:
+            skill_id = row["id"]
+            skills_by_id[skill_id] = row
+
+            if row["name"] == skill_choice:
+                chosen_skill_id = skill_id
+
+        # Gültige IDs übernehmen und den entfernten Skill überspringen.
+        for skill_id in requested_skill_ids:
+            if (
+                skill_id in skills_by_id
+                and skill_id != remove_skill_id
+                and skill_id not in selected_skill_ids
+            ):
+                selected_skill_ids.append(skill_id)
+
+                if len(selected_skill_ids) == max_skills:
+                    break
+
+        # Den angeklickten Skill hinzufügen, wenn noch Platz frei ist.
+        if (
+            chosen_skill_id is not None
+            and chosen_skill_id not in selected_skill_ids
+            and len(selected_skill_ids) < max_skills
+        ):
+            selected_skill_ids.append(chosen_skill_id)
+            skill_input = ""
+
+        # Die aktuellen Skill-Zeilen für die Anzeige in Jinja sammeln.
+        selected_skills = [
+            skills_by_id[skill_id] for skill_id in selected_skill_ids
+        ]
+
+        if skill_input and len(selected_skill_ids) < max_skills:
+            available_skills = [
+                row["name"]
+                for row in skill_rows
+                if row["id"] not in selected_skill_ids
+            ]
+            skill_results = fuzzy_search(skill_input, available_skills)
 
     return render_template(
         "search.html",
         city_input=city_input,
-        city_results=city_results
+        city_results=city_results,
+        skill_input=skill_input,
+        skill_results=skill_results,
+        selected_skills=selected_skills,
     )
-
 
 
 @app.route("/projects")
