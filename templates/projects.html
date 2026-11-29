@@ -8,7 +8,9 @@
             <h1 class="h3 mb-0">Projekte verwalten</h1>
 
             {% if ist_firma %}
-                <a class="btn btn-primary" href="/projects/new">+ Projekt anlegen</a>
+                <a class="btn btn-primary" href="{{ url_for('project_new') }}">
+    + Projekt anlegen
+</a>
             {% endif %}
         </div>
 
