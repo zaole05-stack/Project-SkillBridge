@@ -1,82 +1,122 @@
-<!-- Hier ensteht die Projekt anlegen View (für Unternehmen) -->
-
 {% extends "layoutApp.html" %}
 
 {% block title %}Projekt anlegen | SkillBridge{% endblock %}
 
 {% block content %}
-    <section>
-        <h1>Projekt anlegen</h1>
-
-        <a href="/projects">Zurück</a>
+    <div class="container py-4">
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+            <h1 class="h3 mb-0">Projekt anlegen</h1>
+            <a class="btn btn-secondary" href="/projects">Zurück zur Übersicht</a>
+        </div>
 
         {% if fehler %}
-            <ul>
-                {% for meldung in fehler %}
-                    <li>{{ meldung }}</li>
-                {% endfor %}
-            </ul>
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0 ps-3">
+                    {% for meldung in fehler %}
+                        <li>{{ meldung }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
         {% endif %}
 
-        <form method="POST">
-            <p>
-                <label for="title">Titel *</label>
-                <input type="text" id="title" name="title" required>
-            </p>
-            <p>
-                <label for="description">Beschreibung *</label>
-                <textarea id="description" name="description" required></textarea>
-            </p>
-            <p>
-                <label for="start_date">Start</label>
-                <input type="date" id="start_date" name="start_date">
+        <form method="post" class="vstack gap-3">
+            <section class="card shadow-sm p-3 p-md-4" aria-labelledby="project-details">
+                <h2 class="h5 mb-3" id="project-details">Projektdetails</h2>
 
-                <label for="end_date">Ende</label>
-                <input type="date" id="end_date" name="end_date">
-            </p>
-            <p>
-                <label for="city">Stadt</label>
-                <input type="text" id="city" name="city">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="title">Titel *</label>
+                        <input class="form-control" type="text" id="title" name="title" required>
+                    </div>
 
-                <label for="country">Land</label>
-                <input type="text" id="country" name="country" value="Deutschland">
-            </p>
-            <p>
-                <label>
-                    <input type="checkbox" name="full_remote">
-                    Komplett remote möglich
-                </label>
-            </p>
-            <p>
-                <label for="compensation_type">Vergütung</label>
-                <select id="compensation_type" name="compensation_type">
-                    <option value="">Bitte wählen</option>
-                    <option value="hourly">Stundensatz</option>
-                    <option value="fixed">Festpreis</option>
-                </select>
-            </p>
-            <p>
-                <label for="budget_min">Budget von (€)</label>
-                <input type="text" id="budget_min" name="budget_min">
+                    <div class="col-12">
+                        <label class="form-label" for="description">Beschreibung *</label>
+                        <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                    </div>
 
-                <label for="budget_max">Budget bis (€)</label>
-                <input type="text" id="budget_max" name="budget_max">
-            </p>
+                    <div class="col-12 col-sm-6">
+                        <label class="form-label" for="start_date">Start</label>
+                        <input class="form-control" type="date" id="start_date" name="start_date">
+                    </div>
 
-            <h2>Gesuchte Skills</h2>
-            {% for gruppe, skills in skill_gruppen.items() %}
-                <details>
-                    <summary>{{ gruppe }}</summary>
-                    {% for skill in skills %}
-                        <label>
-                            <input type="checkbox" name="skills" value="{{ skill['id'] }}">
-                            {{ skill["name"] }}
-                        </label>
+                    <div class="col-12 col-sm-6">
+                        <label class="form-label" for="end_date">Ende</label>
+                        <input class="form-control" type="date" id="end_date" name="end_date">
+                    </div>
+                </div>
+            </section>
+
+            <section class="card shadow-sm p-3 p-md-4" aria-labelledby="location-and-budget">
+                <h2 class="h5 mb-3" id="location-and-budget">Standort und Vergütung</h2>
+
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <label class="form-label" for="city">Stadt</label>
+                        <input class="form-control" type="text" id="city" name="city">
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <label class="form-label" for="country">Land</label>
+                        <input class="form-control" type="text" id="country" name="country" value="Deutschland">
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="full_remote" name="full_remote">
+                            <label class="form-check-label" for="full_remote">Komplett remote möglich</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="compensation_type">Vergütung</label>
+                        <select class="form-select" id="compensation_type" name="compensation_type">
+                            <option value="">Bitte wählen</option>
+                            <option value="hourly">Stundensatz</option>
+                            <option value="fixed">Festpreis</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <label class="form-label" for="budget_min">Budget von (€)</label>
+                        <input class="form-control" type="text" id="budget_min" name="budget_min">
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <label class="form-label" for="budget_max">Budget bis (€)</label>
+                        <input class="form-control" type="text" id="budget_max" name="budget_max">
+                    </div>
+                </div>
+            </section>
+
+            <section class="card shadow-sm p-3 p-md-4" aria-labelledby="project-skills">
+                <h2 class="h5 mb-3" id="project-skills">Gesuchte Skills</h2>
+
+                <div class="vstack gap-2">
+                    {% for gruppe, skills in skill_gruppen.items() %}
+                        <details class="border rounded-3 bg-body-tertiary">
+                            <summary class="fw-semibold px-3 py-2">{{ gruppe }}</summary>
+
+                            <div class="d-flex flex-wrap gap-3 border-top p-3">
+                                {% for skill in skills %}
+                                    <label class="d-flex align-items-start gap-2 text-break">
+                                        <input
+                                            class="form-check-input flex-shrink-0"
+                                            type="checkbox"
+                                            name="skills"
+                                            value="{{ skill['id'] }}"
+                                        >
+                                        <span>{{ skill["name"] }}</span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </details>
                     {% endfor %}
-                </details>
-            {% endfor %}
+                </div>
+            </section>
 
-            <button type="submit">Projekt anlegen</button>
+            <div class="d-grid d-sm-flex justify-content-sm-end">
+                <button class="btn btn-primary px-4" type="submit">Projekt anlegen</button>
+            </div>
         </form>
-    </section>
+    </div>
 {% endblock %}
