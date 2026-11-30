@@ -5,3 +5,9 @@
 
 # Fuzzy Search für Städte und Skills 
 rapidfuzz
+
+# für Sessions
+python-dotenv
+
+# für Validierung Bilddateien bei Upload
+Pillow

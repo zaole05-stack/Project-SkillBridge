@@ -15,3 +15,6 @@ __pycache__/
 
 # Enthält sensible Daten: Secret Key
 .env
+
+# Bilddateien
+static/uploads/
