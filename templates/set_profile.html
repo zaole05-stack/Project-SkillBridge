@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Profil einrichten | SkillBridge{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/setprofilestyle.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    {% if role == "freelancer" %}
+        <header>
+            <h1>Freelancer | Profil einrichten | SkillBridge</h1>
+        </header>
+    {% elif role == "company" %}
+        <header>
+            <h1>Unternehmen | Profil einrichten | SkillBridge</h1>
+        </header>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+<form method="POST">
+
+    {% if role == "freelancer" %}
+        <label for="display_name">Vor- und Nachname</label>
+        <input 
+            type="text" 
+            id="display_name"
+            name="display_name" 
+            placeholder="Vor- und Nachname" 
+            required
+        >
+        <label for="job_title">Berufsbezeichnung</label>
+        <input 
+            type="text" 
+            id="job_title"
+            name="job_title" 
+            placeholder="Berufsbezeichnung" 
+            required
+        >
+    {% elif role == "company" %}
+        <label for="company_name">Name des Unternehmens</label>
+        <input 
+            type="text" 
+            id="company_name"
+            name="company_name" 
+            placeholder="Name des Unternehmens" 
+            required
+        >
+        
+        <label for="industry">Branche</label>
+        <select id="industry" name="industry" required>
+            <option value="">Bitte Branche auswählen</option>
+            {% for industry in industries %}
+                <option value="{{ industry }}">{{ industry }}</option>
+            {% endfor %}
+        </select>
+
+    {% endif %}
+
+    <label for="city">Stadt</label>
+    <input 
+        type="text"
+        id="city"
+        name="city"
+        placeholder="Stadt eingeben"
+        list="cities"
+        required
+    >
+    <datalist id="cities">
+        {% for city in cities %}
+            <option value="{{ city }}">{{ city }}</option>
+        {% endfor %}
+    </datalist>
+
+    <button type="submit">Profil speichern</button>
+</form>
+
+<form method="POST" action="{{ url_for('logout') }}">
+    <button type="submit">Abbrechen & abmelden</button>
+</form>
+
+{% endblock %}
