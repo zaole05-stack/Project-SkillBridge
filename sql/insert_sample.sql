@@ -33,11 +33,11 @@ VALUES
 -- 3. Unternehmensprofile
 INSERT INTO company (id, company_name, industry, description, website, city, logo)
 VALUES
-    (5, 'TechNova GmbH', 'Softwareentwicklung', 'Entwicklung von Webplattformen und digitalen Services.',
+    (5, 'TechNova GmbH', 'IT & Software', 'Entwicklung von Webplattformen und digitalen Services.',
      'https://technova.example', 'Berlin', 'uploads/company_logos/technova.png'),
-    (6, 'Nordlicht Digital GmbH', 'E-Commerce', 'Digitale Produkte und Online-Shops.',
+    (6, 'Nordlicht Digital GmbH', 'Handel & E-Commerce', 'Digitale Produkte und Online-Shops.',
      'https://nordlicht-digital.example', 'Hamburg', NULL),
-    (7, 'GreenGrid Solutions', 'Energietechnologie', 'Digitale Loesungen fuer nachhaltige Energie.',
+    (7, 'GreenGrid Solutions', 'Energie & Umwelt', 'Digitale Loesungen fuer nachhaltige Energie.',
      'https://greengrid.example', 'Muenchen', 'uploads/company_logos/greengrid.png');
 
 -- 4. Skill-Kategorien
