@@ -512,11 +512,19 @@ def search():
 
     # Projekte erst beim Klick auf „Filtern“ abfragen.
     projekte = None
+    freelancer_found= None 
+
     if request.args.get("action") == "filter":
-        projekte = project_logic.filter_projects(
-            stadt=city_input,
-            skill_ids=selected_skill_ids,
-        )
+        if project_logic.ist_unternehmen(session["user_id"]):
+            freelancer_treffer = project_logic.filter_freelancers(
+                stadt=city_input,
+                skill_ids=selected_skill_ids,
+            )
+        else:
+            projekte = project_logic.filter_projects(
+                stadt=city_input,
+                skill_ids=selected_skill_ids,
+            )
 
     return render_template(
         "search.html",
@@ -526,6 +534,7 @@ def search():
         skill_results=skill_results,
         selected_skills=selected_skills,
         projekte=projekte,
+        freelancer_treffer=freelancer_treffer,  # NEU
     )
 
 @app.route("/projects")
