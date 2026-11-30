@@ -512,7 +512,7 @@ def search():
 
     # Projekte erst beim Klick auf „Filtern“ abfragen.
     projekte = None
-    freelancer_found= None 
+    freelancer_treffer = None
 
     if request.args.get("action") == "filter":
         if project_logic.ist_unternehmen(session["user_id"]):
