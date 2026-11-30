@@ -1,25 +1,22 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-bs-theme="{{ session.get('theme', 'light') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
     <title>{% block title %}SkillBridge{% endblock %}</title>
 
-<!-- Schriften-->
-<link rel="stylesheet" href="{{url_for('static', filename='css/fonts.css')}}"> 
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
 
-<!-- Style für alle Seiten-->
-<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}">
+    <!-- Schriften und Styles für alle Seiten -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 
-<!-- Platz für Seitenspezifische Inhalte die sich zwischen den Templates unterrscheiden-->
-{% block head %}{% endblock %} 
+    <!-- Seitenspezifische Inhalte -->
+    {% block head %}{% endblock %}
 </head>
-
 <body>
-    <!-- Variabler Block in den wir später einsetzetn können -->
     {% block body %}{% endblock %}
-
 </body>
 </html>
 
