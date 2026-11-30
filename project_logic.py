@@ -180,3 +180,37 @@ def filter_projects(stadt="", skill_ids=()):
             ORDER BY project.created_at DESC""",
         parameter,
     ).fetchall()
+
+
+def filter_freelncer(stadt="", skill_ids=()):
+    bedingungen = []
+    parameter = []
+
+    bedingungen.append("TRIM(frelancer.city) = ? COLLATE NOCASE")
+    parameter.append(stadt.strip())
+
+    for skill_id in skill_ids:
+        # Jeder ausgewählte Skill bekommt eine eigene Bedingung.
+        # EXISTS prüft, ob es in freelancer_skill einen passenden Eintrag
+        # für den gerade geprüften Freelancer und diese Skill-ID gibt.
+          bedingungen.append("""
+            EXISTS (
+                SELECT 1
+                FROM freelancer_skill AS fs
+                WHERE fs.freelancer_id = f.id
+                  AND fs.skill_id = ?
+            )
+        """)
+    parameter.append(skill_id)
+
+    sql = """
+    SELECT freelancer.id, freelancer.display_name, freelancer.job_title
+    FROM freelancer
+"""
+
+    if bedingungen:
+        sql += " WHERE " + " AND ".join(bedingungen)
+
+    sql += " ORDER BY f.display_name COLLATE NOCASE, f.id"
+    
+    return get_db_con().execute(sql, parameter).fetchall()

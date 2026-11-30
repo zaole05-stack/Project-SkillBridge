@@ -32,5 +32,37 @@
                 <p>Zu deiner Auswahl wurden keine Projekte gefunden.</p>
             {% endfor %}
         </section>
+
+    {# NEU – Freelancer-Treffer für Unternehmen #}
+    {% elif freelancer_treffer is not none %}
+        <section class="mt-4">
+            <h2 class="h5 mb-3">Passende Freelancer</h2>
+
+            {% for freelancer in freelancer_treffer %}
+                <article class="card mb-3">
+                    <div class="card-body">
+                        <h3 class="h6">{{ freelancer.display_name }}</h3>
+
+                        {% if freelancer.job_title or freelancer.city %}
+                            <p class="text-muted mb-2">
+                                {% if freelancer.job_title %}
+                                    {{ freelancer.job_title }}
+                                {% endif %}
+                                {% if freelancer.job_title and freelancer.city %} · {% endif %}
+                                {% if freelancer.city %}
+                                    {{ freelancer.city }}
+                                {% endif %}
+                            </p>
+                        {% endif %}
+
+                        {% if freelancer.description %}
+                            <p class="mb-0">{{ freelancer.description }}</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% else %}
+                <p>Zu deiner Auswahl wurden keine Freelancer gefunden.</p>
+            {% endfor %}
+        </section>
     {% endif %}
 {% endblock %}
