@@ -77,13 +77,17 @@ def login_required(view):
     def wrapped_view(**kwargs):
         if "user_id" not in session:
             return redirect(url_for("login"))
-        
-        user_id = session.get("user_id")
+
         db_con = db.get_db_con()
-        user = db_con.execute("SELECT id FROM user WHERE id = ?", (user_id,)).fetchone()
+        user_id = session["user_id"]
+        user = db_con.execute(
+            "SELECT id, role FROM user WHERE id = ?",
+            (user_id,)
+            ).fetchone()
         if user is None:
             session.clear()
             return redirect(url_for("login"))
+        session["role"] = user["role"]
         
         return view(**kwargs)
     return wrapped_view
@@ -91,9 +95,8 @@ def login_required(view):
 def profile_required(view):
     @wraps(view)
     def wrapped_view(**kwargs):
-        user_id = session.get("user_id")
-        db_con = db.get_db_con()
-        role = db_con.execute("SELECT role FROM user WHERE id = ?", (user_id,)).fetchone()["role"]
+        user_id = session["user_id"]
+        role = session["role"]
         if not is_profile_complete(user_id, role):
             return redirect(url_for("set_profile"))
         return view(**kwargs)
@@ -151,6 +154,7 @@ def register():
 
             session.clear()
             session["user_id"] = cursor.lastrowid
+            session["role"] = role
 
             return redirect(url_for("set_profile"))
 
@@ -160,9 +164,9 @@ def register():
 @app.route("/set_profile", methods=["GET", "POST"])
 @login_required
 def set_profile():
-    user_id = session.get("user_id")
+    user_id = session["user_id"]
+    role = session["role"]
     db_con = db.get_db_con()
-    role  = db_con.execute("SELECT role FROM user WHERE id = ?", (user_id,)).fetchone()["role"]
     
     if is_profile_complete(user_id, role):
         return redirect(url_for("dashboard"))
@@ -402,6 +406,7 @@ def login():
 
         session.clear()
         session["user_id"] = user["id"]
+        session["role"] = user["role"]
 
         if is_profile_complete(user["id"], user["role"]):
             return redirect(url_for("dashboard"))
