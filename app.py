@@ -77,14 +77,18 @@ def login_required(view):
     def wrapped_view(**kwargs):
         if "user_id" not in session:
             return redirect(url_for("login"))
-        
-        user_id = session.get("user_id")
+
         db_con = db.get_db_con()
-        user = db_con.execute("SELECT id,role FROM user WHERE id = ?", (user_id,)).fetchone()
+        user_id = session["user_id"]
+        user = db_con.execute(
+            "SELECT id, role FROM user WHERE id = ?",
+            (user_id,)
+            ).fetchone()
         if user is None:
             session.clear()
             return redirect(url_for("login"))
         session["role"] = user["role"]
+        
         return view(**kwargs)
     return wrapped_view
 
