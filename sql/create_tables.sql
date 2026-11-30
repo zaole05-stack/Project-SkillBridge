@@ -162,5 +162,13 @@ CREATE TABLE location (
     bundesland TEXT NOT NULL,
     landkreis TEXT NOT NULL
 );
+CREATE TABLE api_key (
+    id INTEGER PRIMARY KEY,
+    company_id INTEGER NOT NULL UNIQUE,
+    key_hash TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (company_id) REFERENCES company(id) ON DELETE CASCADE
+);
 
 CREATE INDEX idx_location_stadt ON location(stadt);
