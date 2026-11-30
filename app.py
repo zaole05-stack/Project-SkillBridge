@@ -2,7 +2,7 @@ import os
 from flask import Flask, render_template, redirect, url_for, session, request
 import db
 from fuzzy_search import fuzzy_search
-import project_logic
+import Project_logic
 
 #import der Api Blueprints aus den jeweiligen Dateien
 from api.projects import projects_api  
