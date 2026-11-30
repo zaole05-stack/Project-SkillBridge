@@ -1,13 +1,10 @@
-# Hie kommen alle Abhängigkeiten rein die für unser projekt notwendig sind 
-
-# Man instaliert sie im terminal mit folgendem befehl: python -m pip install -r requirements.txt
-#Flask ist hier nicht enthalten. Ich gehe davon aus das es. schon jeder hat 
-
-# Fuzzy Search für Städte und Skills 
-rapidfuzz
-
-# für Sessions
-python-dotenv
-
-# für Validierung Bilddateien bei Upload
+blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
 Pillow
+python-dotenv==1.2.4
+RapidFuzz==3.14.6
+Werkzeug==3.1.9
