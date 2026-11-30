@@ -1,15 +1,48 @@
-<!-- Hier ensteht das Dashboard 
-Falls jemand daran arbeiten will sehr gerne
-Achtet darauf das jede html klasse dank Jinja2 von der base html über ein extend erbt-->
+<!-- Dieses Design dient erst einmal nur zur visulaisierung und wurde von KI erstellt -->
+
 
 {% extends "layoutApp.html" %}
 
 {% block title %}Dashboard | SkillBridge{% endblock %}
 
 {% block content %}
-    <section>
-        <h1>Dashboard</h1>
-        <p>Willkommen bei SkillBridge!</p>
-        <p>Hier entsteht die Übersicht deiner Aktivitäten.</p>
+    <section class="container-fluid px-3 px-lg-4" aria-label="Dashboard">
+        <div class="row g-4 gx-lg-5">
+            <div class="col-12 col-lg-7">
+                {# Großer Kasten oben links #}
+                <div class="ratio ratio-4x3">
+                    <div class="card">
+                        <div class="card-body"></div>
+                    </div>
+                </div>
+
+                <div class="row gx-4 gx-lg-5 mt-4 mt-lg-5">
+                    {# Unterer Kasten links #}
+                    <div class="col-6">
+                        <div class="ratio" style="--bs-aspect-ratio: 116%;">
+                            <div class="card">
+                                <div class="card-body"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Unterer Kasten rechts #}
+                    <div class="col-6 col-lg-5 offset-lg-1 d-flex">
+                        <div class="card w-100">
+                            <div class="card-body"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Hoher Kasten rechts #}
+            <div class="col-12 col-lg-4 offset-lg-1 d-flex">
+                <div class="card w-100">
+                    <div class="card-body">
+                        <div class="ratio ratio-16x9 d-lg-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 {% endblock %}
