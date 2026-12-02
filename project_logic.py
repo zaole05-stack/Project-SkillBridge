@@ -182,7 +182,7 @@ def filter_projects(stadt="", skill_ids=()):
     ).fetchall()
 
 
-def filter_freelancer(stadt="", skill_ids=()):
+def filter_freelancers(stadt="", skill_ids=()):
     bedingungen = []
     parameter = []
 
