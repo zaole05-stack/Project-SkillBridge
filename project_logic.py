@@ -185,15 +185,14 @@ def filter_projects(stadt="", skill_ids=()):
 def filter_freelancers(stadt="", skill_ids=()):
     bedingungen = []
     parameter = []
+    stadt = (stadt or "").strip()
 
-    bedingungen.append("TRIM(frelancer.city) = ? COLLATE NOCASE")
-    parameter.append(stadt.strip())
+    if stadt:
+        bedingungen.append("TRIM(f.city) = ? COLLATE NOCASE")
+        parameter.append(stadt)
 
     for skill_id in skill_ids:
-        # Jeder ausgewählte Skill bekommt eine eigene Bedingung.
-        # EXISTS prüft, ob es in freelancer_skill einen passenden Eintrag
-        # für den gerade geprüften Freelancer und diese Skill-ID gibt.
-          bedingungen.append("""
+        bedingungen.append("""
             EXISTS (
                 SELECT 1
                 FROM freelancer_skill AS fs
@@ -201,16 +200,16 @@ def filter_freelancers(stadt="", skill_ids=()):
                   AND fs.skill_id = ?
             )
         """)
-    parameter.append(skill_id)
+        parameter.append(skill_id)
 
     sql = """
-    SELECT freelancer.id, freelancer.display_name, freelancer.job_title
-    FROM freelancer
-"""
+        SELECT f.id, f.display_name, f.job_title, f.city
+        FROM freelancer AS f
+    """
 
     if bedingungen:
         sql += " WHERE " + " AND ".join(bedingungen)
 
     sql += " ORDER BY f.display_name COLLATE NOCASE, f.id"
-    
+
     return get_db_con().execute(sql, parameter).fetchall()
