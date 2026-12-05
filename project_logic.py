@@ -240,3 +240,13 @@ def filter_freelancers(stadt="", skill_ids=()):
     sql += " ORDER BY f.display_name COLLATE NOCASE, f.id"
 
     return get_db_con().execute(sql, parameter).fetchall()
+
+def project_after_id(project_id):
+    db_con = get_db_con ()
+    return db_con.execute(
+        """SELECT project.*, company.company_name
+           FROM project
+           JOIN company ON company.id = project.company_id
+           WHERE project.id = ? AND project.status = 'open'""",
+        (project_id,),
+    ).fetchone()
