@@ -352,7 +352,7 @@ def search():
     projekte = None
     freelancer_treffer = None
 
-    if request.args.get("action") == "filter":
+    if not request.args or request.args.get("action") == "filter":
         if project_logic.ist_unternehmen(session["user_id"]):
             freelancer_treffer = project_logic.filter_freelancers(
                 stadt=city_input,
