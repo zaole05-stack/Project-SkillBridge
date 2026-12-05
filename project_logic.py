@@ -110,15 +110,19 @@ def ist_unternehmen(user_id):
     return True
 
 
-def eigene_projekte(company_id, suche):
+def eigene_projekte(company_id, suche, *, limit=None):
+    sql = """SELECT *
+             FROM project
+             WHERE company_id = ? AND title LIKE ?
+             ORDER BY created_at DESC"""
+    parameter = [company_id, "%" + suche + "%"]
+
+    if limit is not None:
+        sql += " LIMIT ?"
+        parameter.append(limit)
+    
     db_con = get_db_con()
-    projekte = db_con.execute(
-        """SELECT * FROM project
-           WHERE company_id = ? AND title LIKE ?
-           ORDER BY created_at DESC""",
-        (company_id, "%" + suche + "%")
-    ).fetchall()
-    return projekte
+    return db_con.execute(sql, parameter).fetchall()
 
 
 def projekt_abschliessen(projekt_id, company_id):
@@ -147,7 +151,7 @@ def skills_nach_gruppe():
     return gruppen
 
 
-def filter_projects(stadt="", skill_ids=()):
+def filter_projects(stadt="", skill_ids=(), *, limit=None):
     bedingungen = ["project.status = 'open'"]
     parameter = []
 
@@ -172,14 +176,18 @@ def filter_projects(stadt="", skill_ids=()):
 
     # AND kombiniert die Bedingungen. Das Projekt muss sie alle erfüllen.
     # JOIN ergänzt den Firmennamen. Die neuesten Projekte stehen zuerst.
-    return db_con.execute(
-        f"""SELECT project.*, company.company_name
-            FROM project
-            JOIN company ON company.id = project.company_id
-            WHERE {' AND '.join(bedingungen)}
-            ORDER BY project.created_at DESC""",
-        parameter,
-    ).fetchall()
+    sql = f"""SELECT project.*, company.company_name
+              FROM project
+              JOIN company ON company.id = project.company_id
+              WHERE {' AND '.join(bedingungen)}
+              ORDER BY project.created_at DESC"""
+
+    if limit is not None:
+        sql += " LIMIT ?"
+        parameter.append(limit)
+
+    db_con = get_db_con()
+    return db_con.execute(sql, parameter).fetchall()
 
 
 def filter_freelancers(stadt="", skill_ids=()):
