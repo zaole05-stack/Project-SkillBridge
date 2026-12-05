@@ -376,7 +376,13 @@ def projects():
                 alte.append(projekt)
             else:
                 laufende.append(projekt)
-
+    else:
+        for projekt in project_logic.freelancer_projekte(user_id, suche):
+            if projekt["projekt_status"] != "closed" and projekt["bewerbung_status"] in ("pending", "accepted"):
+                laufende.append(projekt)
+            else:
+                alte.append(projekt)
+                
     return render_template(
         "projects.html",
         ist_firma=ist_firma,
