@@ -5,9 +5,6 @@ from fuzzy_search import fuzzy_search
 from werkzeug.security import check_password_hash, generate_password_hash
 from dotenv import load_dotenv
 from functools import wraps
-from PIL import Image
-from io import BytesIO
-from uuid import uuid4
 import sqlite3
 import project_logic, profile_logic
 
@@ -50,25 +47,7 @@ app.cli.add_command(db.init_db)
 # Flask ruft Funktion auf, sobald jeweiliger Anwendungskontext beendet wird
 app.teardown_appcontext(db.close_db_con)
 
-def is_profile_complete(user_id, role):
-    db_con = db.get_db_con()
-    if role == "freelancer":
-        profile = db_con.execute(
-            "SELECT id FROM freelancer WHERE id = ?",
-            (user_id,)
-        ).fetchone()
-    elif role == "company":
-        profile = db_con.execute(
-            "SELECT id FROM company WHERE id = ?",
-            (user_id,)
-        ).fetchone()
-    else:
-        return False
 
-    if profile is not None:
-        return True
-    else:
-        return False
 
 def login_required(view):
     @wraps(view)
@@ -95,7 +74,7 @@ def profile_required(view):
     def wrapped_view(**kwargs):
         user_id = session["user_id"]
         role = session["role"]
-        if not is_profile_complete(user_id, role):
+        if not profile_logic.is_profile_complete(user_id, role):
             return redirect(url_for("set_profile"))
         return view(**kwargs)
     return wrapped_view
@@ -164,168 +143,67 @@ def register():
 def set_profile():
     user_id = session["user_id"]
     role = session["role"]
-    db_con = db.get_db_con()
     
-    if is_profile_complete(user_id, role):
+    if profile_logic.is_profile_complete(user_id, role):
         return redirect(url_for("dashboard"))
     
-    # Städte laden (aus /search übernommen)
-    rows = db_con.execute("SELECT DISTINCT stadt FROM location ORDER BY stadt").fetchall()
-    cities = [row["stadt"] for row in rows]
-
-    # Skills laden
-    skills = db_con.execute("""
-        SELECT 
-            skill.id,
-            skill.name,
-            skill_group.name AS group_name
-        FROM skill
-        JOIN skill_group ON skill.group_id = skill_group.id
-        ORDER BY skill_group.name, skill.name
-    """).fetchall()
-    grouped_skills = {}
-    for skill in skills:
-        group = skill["group_name"]
-        if group not in grouped_skills:
-            grouped_skills[group] = []
-        grouped_skills[group].append(skill)
+    # Städte und Skills laden
+    cities = profile_logic.get_cities()
+    skills = profile_logic.get_skills()
+    grouped_skills = profile_logic.group_skills(skills)
 
     error = None
     
     if request.method == "POST":
 
-        # Validierung der Formulardaten
-
         # holen
-        city = request.form.get("city", "").strip()
-        description = request.form.get("description", "").strip() or None
-        profile_image = request.files.get("profile_image")
-
-        # prüfen (ausgelagert in profile_logic.py)
+        city, description, profile_image = profile_logic.get_common_fields(request.form, request.files)
+        # prüfen
         error = profile_logic.validate_common_fields(city, description, cities)
 
         if error is None and role == "freelancer":
+           
             # holen
-            display_name = request.form.get("display_name", "").strip()
-            job_title = request.form.get("job_title", "").strip()
-            availability = request.form.get("availability") or None
-            weekly_capacity = request.form.get("weekly_capacity") or None
-            hourly_rate = request.form.get("hourly_rate") or None
-            selected_skills = request.form.getlist("skills")
-
-            # prüfen (ausgelagert in profile_logic.py)
-            error, weekly_capacity, hourly_rate_cents, selected_skills = profile_logic.validate_freelancer_fields(
-                display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills, skills
-            )
+            display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills = profile_logic.get_freelancer_fields(request.form)
+            # prüfen
+            error, weekly_capacity, hourly_rate_cents, selected_skills = profile_logic.validate_freelancer_fields(display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills, skills)
 
         elif error is None and role == "company":
+            
             # holen
-            company_name = request.form.get("company_name", "").strip()
-            industry = request.form.get("industry", "")
-            website = request.form.get("website", "").strip() or None
-
-            # prüfen (ausgelagert in profile_logic.py)
+            company_name, industry, website = profile_logic.get_company_fields(request.form)
+            # prüfen
             error = profile_logic.validate_company_fields(company_name, industry, website, INDUSTRIES)
 
+        # Bild validieren
         validated_image = None
-        if error is None and profile_image and profile_image.filename:
-            try:
-                image_data = profile_image.read(5 * 1024 * 1024 + 1)
-                if len(image_data) > 5 * 1024 * 1024:
-                    error = "Das Bild darf maximal 5 MB groß sein."
-                else:
-                    with Image.open(BytesIO(image_data)) as image:
-                        if image.format not in ("JPEG", "PNG", "WEBP"):
-                            error = "Bitte verwende ein zulässiges Bildformat."
-                        elif image.width > 4096 or image.height > 4096:
-                            error = "Die Bildauflösung ist zu hoch."
-                        else:
-                            image.load()
-                            validated_image = image.copy()
-            except (OSError, Image.DecompressionBombError):
-                error = "Die hochgeladene Datei ist kein gültiges Bild."
+
+        if error is None:
+            error, validated_image = profile_logic.validate_profile_image(profile_image)
+
+        # Bild speichern
         image_path = None
-        if error is None and validated_image is not None:
-            try:
-                os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-                filename = f"{uuid4().hex}.webp"
-                file_path = os.path.join( #tatsächlicher Speicherort auf Server
-                    app.config["UPLOAD_FOLDER"],
-                    filename
-                )
-                validated_image = validated_image.convert("RGBA")
-                validated_image.save(file_path, format="WEBP", quality=85)
-                image_path = f"uploads/profile_images/{filename}" #relativer Pfad, für SQLite
-            except (OSError, ValueError):
-                error = "Das Bild konnte nicht gespeichert werden."
+        file_path = None
+
+        if error is None:
+            error, image_path, file_path = profile_logic.save_profile_image(validated_image, app.config["UPLOAD_FOLDER"])
             
-        # Wenn validiert, in DB speichern
+        # wenn validiert, in DB speichern
         if error is None:
             try:
                 if role == "freelancer":
-                    db_con.execute("""
-                            INSERT INTO freelancer (
-                            id,
-                            display_name,
-                            job_title,
-                            city,
-                            description,
-                            availability,
-                            weekly_capacity,
-                            hourly_rate_cents,
-                            profile_image
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, (
-                        user_id,
-                        display_name,
-                        job_title,
-                        city,
-                        description,
-                        availability,
-                        weekly_capacity,
-                        hourly_rate_cents,
-                        image_path
-                    ))
-                    for skill_id in selected_skills:
-                        db_con.execute(
-                            "INSERT INTO freelancer_skill (freelancer_id, skill_id) VALUES (?, ?)",
-                            (user_id, skill_id)
-                        )
+                    profile_logic.insert_freelancer(user_id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path, selected_skills)
 
                 elif role == "company":
-                    db_con.execute("""
-                        INSERT INTO company (
-                            id,
-                            company_name,
-                            industry,
-                            city,
-                            description,
-                            website,
-                            logo
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """, (
-                        user_id,
-                        company_name,
-                        industry,
-                        city,
-                        description,
-                        website,
-                        image_path
-                    ))
-
-                db_con.commit()
+                    profile_logic.insert_company(user_id, company_name, industry, city, description, website, image_path)
 
             except sqlite3.Error:
-                db_con.rollback()
                 error = "Das Profil konnte nicht gespeichert werden."
-                if image_path is not None:
-                    try:
-                        os.remove(file_path)
-                    except OSError:
-                        app.logger.warning("Bilddatei konnte nicht gelöscht werden.")
+                profile_logic.delete_profile_image(file_path)
+
             else:
                 return redirect(url_for("dashboard"))
-
+            
     return render_template("set_profile.html", role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, error=error)
 
 
@@ -352,7 +230,7 @@ def login():
         session["user_id"] = user["id"]
         session["role"] = user["role"]
 
-        if is_profile_complete(user["id"], user["role"]):
+        if profile_logic.is_profile_complete(user["id"], user["role"]):
             return redirect(url_for("dashboard"))
         else:       
             return redirect(url_for("set_profile"))

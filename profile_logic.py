@@ -1,8 +1,91 @@
+from db import get_db_con
 from urllib.parse import urlparse
 from decimal import Decimal, InvalidOperation
+import os
+from PIL import Image
+from io import BytesIO
+from uuid import uuid4
+import logging
 
 
+# Daten abrufen
+def get_cities():
+    # aus /search übernommen
+    db_con = get_db_con()
+    rows = db_con.execute("SELECT DISTINCT stadt FROM location ORDER BY stadt").fetchall()
+    cities = [row["stadt"] for row in rows]
+    return cities
 
+def get_skills():
+    db_con = get_db_con()
+    skills = db_con.execute("""
+            SELECT 
+                skill.id,
+                skill.name,
+                skill_group.name AS group_name
+            FROM skill
+            JOIN skill_group ON skill.group_id = skill_group.id
+            ORDER BY skill_group.name, skill.name
+        """).fetchall()
+    return skills
+
+def group_skills(skills):
+    grouped_skills = {}
+    
+    for skill in skills:
+        group = skill["group_name"]
+        
+        if group not in grouped_skills:
+            grouped_skills[group] = []
+        
+        grouped_skills[group].append(skill)
+    
+    return grouped_skills
+
+def is_profile_complete(user_id, role):
+    db_con = get_db_con()
+    
+    if role == "freelancer":
+        profile = db_con.execute(
+            "SELECT id FROM freelancer WHERE id = ?", (user_id,)
+        ).fetchone()
+    elif role == "company":
+        profile = db_con.execute(
+            "SELECT id FROM company WHERE id = ?", (user_id,)
+        ).fetchone()
+    else:
+        return False
+    
+    return profile is not None
+
+
+#Formularverarbeitung
+def get_common_fields(form, files):
+    city = form.get("city", "").strip()
+    description = form.get("description", "").strip() or None
+    profile_image = files.get("profile_image")
+    
+    return city, description, profile_image
+
+def get_freelancer_fields(form):
+    display_name = form.get("display_name", "").strip()
+    job_title = form.get("job_title", "").strip()
+    availability = form.get("availability") or None
+    weekly_capacity = form.get("weekly_capacity") or None
+    hourly_rate = form.get("hourly_rate") or None
+    selected_skills = form.getlist("skills")
+
+    return display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills
+
+def get_company_fields(form):
+    company_name = form.get("company_name", "").strip()
+    industry = form.get("industry") or None
+    website = form.get("website", "").strip() or None
+
+    return company_name, industry, website
+
+
+# Validierung
 def validate_common_fields(city, description, cities):
     if not city:
         return "Bitte gib eine Stadt ein."
@@ -15,7 +98,6 @@ def validate_common_fields(city, description, cities):
         return "Die Beschreibung darf maximal 2000 Zeichen enthalten."
 
     return None
-
 
 def validate_company_fields(company_name, industry, website, industries):
     if not company_name:
@@ -36,7 +118,6 @@ def validate_company_fields(company_name, industry, website, industries):
             return "Bitte gib eine gültige Website ein."
 
     return None
-
 
 def validate_freelancer_fields(display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills, skills):
     error = None
@@ -89,3 +170,97 @@ def validate_freelancer_fields(display_name, job_title, availability, weekly_cap
             selected_skills = unique_skills 
 
     return error, weekly_capacity, hourly_rate_cents, selected_skills
+
+
+# Bildverarbeitung
+def validate_profile_image(profile_image):
+    error = None
+    validated_image = None
+    
+    if profile_image and profile_image.filename:
+        try:
+            image_data = profile_image.read(5 * 1024 * 1024 + 1)
+            
+            if len(image_data) > 5 * 1024 * 1024:
+                error = "Das Bild darf maximal 5 MB groß sein."
+            else:
+                with Image.open(BytesIO(image_data)) as image:
+                    if image.format not in ("JPEG", "PNG", "WEBP"):
+                        error = "Bitte verwende ein zulässiges Bildformat."
+                    elif image.width > 4096 or image.height > 4096:
+                        error = "Die Bildauflösung ist zu hoch."
+                    else:
+                        image.load()
+                        validated_image = image.copy()
+
+        except (OSError, Image.DecompressionBombError):
+            error = "Die hochgeladene Datei ist kein gültiges Bild."
+
+    return error, validated_image
+
+def save_profile_image(validated_image, upload_folder):
+    error = None
+    image_path = None
+    file_path = None
+    
+    if validated_image is not None:
+        try:
+            os.makedirs(upload_folder, exist_ok=True)
+            
+            filename = f"{uuid4().hex}.webp"
+            file_path = os.path.join(upload_folder, filename) # tatsächlicher Speicherort auf Server
+            
+            validated_image = validated_image.convert("RGBA")
+            validated_image.save(file_path, format="WEBP", quality=85)
+            
+            image_path = f"uploads/profile_images/{filename}" # relativer Pfad, für SQLite
+        
+        except (OSError, ValueError):
+            delete_profile_image(file_path)
+            error = "Das Bild konnte nicht gespeichert werden."
+
+    return error, image_path, file_path
+
+def delete_profile_image(file_path):
+    if file_path is not None:
+        try:
+            os.remove(file_path)
+        except OSError:
+            logging.getLogger(__name__).warning("Das Bild konnte nicht gelöscht werden.")
+
+
+# Daten speichern
+def insert_freelancer_skills(db_con, user_id, selected_skills): # bestehende DB-Verbindung übernehmen
+    for skill_id in selected_skills:
+        db_con.execute(
+            "INSERT INTO freelancer_skill (freelancer_id, skill_id) VALUES (?, ?)",
+            (user_id, skill_id)
+        )
+
+def insert_freelancer(user_id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path, selected_skills): # eigenständige Transaktion
+    db_con = get_db_con()
+
+    with db_con: # commit() oder rollback() automatisch
+        db_con.execute(
+            """
+            INSERT INTO freelancer 
+                (id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, profile_image)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (user_id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path)
+        )
+        
+        insert_freelancer_skills(db_con, user_id, selected_skills)
+
+def insert_company(user_id, company_name, industry, city, description, website, image_path):
+    db_con = get_db_con()
+
+    with db_con: # commit() oder rollback() automatisch
+        db_con.execute(
+            """
+            INSERT INTO company 
+                (id, company_name, industry, city, description, website, logo)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (user_id, company_name, industry, city, description, website, image_path)
+        )
