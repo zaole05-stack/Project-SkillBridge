@@ -1,0 +1,124 @@
+<!-- Hier kommt der Filter für die Suche. Es wird gezaubert BABY!!!!!! -->
+
+
+<!-- Filterbereich -->
+<div class="card">
+    <div class="card-body">
+
+        <h2 class="h5 mb-4">Filter</h2>
+
+        <!-- Standort -->
+        <div class="mb-4">
+
+            <label for="city" class="form-label">
+                Standort
+            </label>
+
+            <input
+                type="search"
+                class="form-control"
+                id="city"
+                name="city"
+                placeholder="Stadt eingeben..."
+                value="{{city_input}}"
+            >
+
+  {% if city_results %}
+
+        <div class="list-group mt-2">
+
+            {% for city in city_results %}
+
+                <button
+                type="submit"
+                class="list-group-item list-group-item-action"
+                name="city_choice"
+                value="{{ city.name }}"
+            >
+                {{ city.name }}
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+    
+        </div>
+
+<fieldset class="mb-4">
+            <legend class="fs-6">
+                Skills ({{ selected_skills|length }} von 3 ausgewählt)
+            </legend>
+
+            {% for skill in selected_skills %}
+                <input type="hidden" name="skill_ids" value="{{ skill.id }}">
+
+                <button
+                    type="submit"
+                    class="btn btn-sm btn-outline-secondary mb-2"
+                    name="remove_skill_id"
+                    value="{{ skill.id }}"
+                    aria-label="{{ skill.name }} entfernen"
+                >
+                    {{ skill.name }} ×
+                </button>
+            {% endfor %}
+
+            {% if selected_skills|length < 3 %}
+                <label for="skill" class="form-label">Skill hinzufügen</label>
+
+                <input
+                    type="search"
+                    class="form-control"
+                    id="skill"
+                    name="skill"
+                    placeholder="z. B. Python"
+                    value="{{ skill_input }}"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-secondary mt-2"
+                    name="action"
+                    value="suggest"
+                >
+                    Skill suchen
+                </button>
+
+                {% if skill_results %}
+                    <div class="list-group mt-2">
+                        {% for skill in skill_results %}
+                            <button
+                                type="submit"
+                                class="list-group-item list-group-item-action"
+                                name="skill_choice"
+                                value="{{ skill.name }}"
+                            >
+                                {{ skill.name }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </fieldset>
+
+        <!-- Filterbutton -->
+        <button
+            type="submit"
+            form="project-filter-form"
+            class="btn btn-primary w-100"
+            name="action"
+            value="filter"
+            
+        >
+            Filtern
+        </button>
+
+    </div>
+</div>
+
+
+<!-- Filterbereich -->
+<!-- Filterbereich -->
+<!-- Filterbereich -->

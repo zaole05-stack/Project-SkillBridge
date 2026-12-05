@@ -6,12 +6,63 @@
 
 {% block content %}
  
- <search>
-    <form method="GET">
-        <label for="search-input">Projekte Suchen</label>
-        <input type="search" id="search-input" name="x" placeholder="Suchbegriff eingeben..." />
-        <button type="submit">Suchen</button>
-    </form>
- </search>
+   <form id="project-filter-form" method="get" action="{{ url_for('search') }}">
+        <button type="submit" name="action" value="filter" hidden>
+            Filtern
+        </button>
 
+        {% include "parts/filter.html" %}
+    </form>
+  {% if projekte is not none %}
+        <section class="mt-4">
+            <h2 class="h5 mb-3">Passende Projekte</h2>
+
+            {% for projekt in projekte %}
+                <article class="card mb-3">
+                    <div class="card-body">
+                        <h3 class="h6">{{ projekt.title }}</h3>
+                        <p class="text-muted mb-2">
+                            {{ projekt.company_name }}
+                            {% if projekt.city %} · {{ projekt.city }}{% endif %}
+                        </p>
+                        <p class="mb-0">{{ projekt.description }}</p>
+                    </div>
+                </article>
+            {% else %}
+                <p>Zu deiner Auswahl wurden keine Projekte gefunden.</p>
+            {% endfor %}
+        </section>
+
+    {# NEU – Freelancer-Treffer für Unternehmen #}
+    {% elif freelancer_treffer is not none %}
+        <section class="mt-4">
+            <h2 class="h5 mb-3">Passende Freelancer</h2>
+
+            {% for freelancer in freelancer_treffer %}
+                <article class="card mb-3">
+                    <div class="card-body">
+                        <h3 class="h6">{{ freelancer.display_name }}</h3>
+
+                        {% if freelancer.job_title or freelancer.city %}
+                            <p class="text-muted mb-2">
+                                {% if freelancer.job_title %}
+                                    {{ freelancer.job_title }}
+                                {% endif %}
+                                {% if freelancer.job_title and freelancer.city %} · {% endif %}
+                                {% if freelancer.city %}
+                                    {{ freelancer.city }}
+                                {% endif %}
+                            </p>
+                        {% endif %}
+
+                        {% if freelancer.description %}
+                            <p class="mb-0">{{ freelancer.description }}</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% else %}
+                <p>Zu deiner Auswahl wurden keine Freelancer gefunden.</p>
+            {% endfor %}
+        </section>
+    {% endif %}
 {% endblock %}

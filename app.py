@@ -1,32 +1,45 @@
 import os
-from flask import Flask, render_template, redirect, url_for, session, request
+from flask import Flask, render_template, redirect, url_for, session, request, abort
 import db
-
-#import der Api Blueprints aus den jeweiligen Dateien
-from api.projects import projects_api  
-from api.chat import chats_api
-from api.profile import profile_api
-#from api.session import session_token
-
-from werkzeug.security import check_password_hash
+from fuzzy_search import fuzzy_search
+from werkzeug.security import check_password_hash, generate_password_hash
 from dotenv import load_dotenv
 from functools import wraps
+import sqlite3
+import project_logic, profile_logic
+
+INDUSTRIES = [
+    "Bau & Immobilien",
+    "Beratung & Dienstleistungen",
+    "Bildung & Forschung",
+    "Energie & Umwelt",
+    "Finanzen & Versicherungen",
+    "Gesundheitswesen",
+    "Handel & E-Commerce",
+    "Industrie & Produktion",
+    "IT & Software",
+    "Marketing & Werbung",
+    "Medien & Design",
+    "Tourismus & Gastronomie",
+    "Transport & Logistik",
+    "Sonstige"
+]
 
 load_dotenv() # für Session um den Secret Key aus der .env Datei zu laden
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"] #setzt den Secret Key aus der .env Datei
 
-#einbindung der Routen aus dem blueprint für Projekte
-app.register_blueprint(projects_api, url_prefix='/api')
-app.register_blueprint(chats_api, url_prefix='/api')
-app.register_blueprint(profile_api, url_prefix='/api')
-#app.register_blueprint(session_token, url_prefix='/api')
-
-# legt Pfad und Dateinamen der SQLite-Datenbank im instance-Ordner fest
+# App-Konfiguration
 app.config.from_mapping(
     DATABASE = os.path.join(app.instance_path, 'skillbridge.sqlite')
-)
+) # legt Pfad und Dateinamen der SQLite-Datenbank im instance-Ordner fest
+app.config["UPLOAD_FOLDER"] = os.path.join(
+app.static_folder,
+    "uploads",
+    "profile_images"
+) # Pfad zum Speicherort der Profilbilder anlegen
+app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024 # Maximale HTTP-Request-Größe begrenzen
 
 # erstellst die Funktion als CLI-Befehl (damit im Terminal der Befehl 'flask init-db' funktioniert)
 app.cli.add_command(db.init_db)
@@ -35,14 +48,40 @@ app.cli.add_command(db.init_db)
 app.teardown_appcontext(db.close_db_con)
 
 
+
 def login_required(view):
     @wraps(view)
     def wrapped_view(**kwargs):
         if "user_id" not in session:
             return redirect(url_for("login"))
+
+        db_con = db.get_db_con()
+        user_id = session["user_id"]
+        user = db_con.execute(
+            "SELECT id, role FROM user WHERE id = ?",
+            (user_id,)
+            ).fetchone()
+        if user is None:
+            session.clear()
+            return redirect(url_for("login"))
+        session["role"] = user["role"]
+        
         return view(**kwargs)
     return wrapped_view
 
+def profile_required(view):
+    @wraps(view)
+    def wrapped_view(**kwargs):
+        user_id = session["user_id"]
+        role = session["role"]
+        if not profile_logic.is_profile_complete(user_id, role):
+            return redirect(url_for("set_profile"))
+        return view(**kwargs)
+    return wrapped_view
+
+@app.errorhandler(413)
+def request_too_large(error):
+    return "Die übermittelten Daten sind zu groß.", 413
 
 @app.route("/")
 def index():
@@ -50,10 +89,130 @@ def index():
         return redirect(url_for("dashboard"))
     return redirect(url_for("login"))
 
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    error = None
+
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+        role = request.form.get("role", "")
+        
+        if not email:
+            error = "Bitte gib eine E-Mail-Adresse ein."
+        elif len(password) < 8:
+            error = "Das Passwort muss mindestens 8 Zeichen enthalten."
+        elif password != confirm_password:
+            error = "Die Passwörter stimmen nicht überein."
+        elif role not in ("freelancer", "company"):
+            error = "Bitte wähle eine gültige Rolle aus."
+
+        if error is None:
+            db_con = db.get_db_con()
+
+            existing_user = db_con.execute(
+                "SELECT id FROM user WHERE email = ?",
+                (email,)
+            ).fetchone()
+
+            if existing_user is not None:
+                error = "Diese E-Mail-Adresse ist bereits registriert."
+
+        if error is None:
+            password_hash = generate_password_hash(password)
+
+            cursor = db_con.execute(
+                "INSERT INTO user (email, password_hash, role) VALUES (?, ?, ?)",
+                (email, password_hash, role)
+            )
+            db_con.commit()
+
+            session.clear()
+            session["user_id"] = cursor.lastrowid
+            session["role"] = role
+
+            return redirect(url_for("set_profile"))
+
+    return render_template("register.html", error=error)
+
+
+@app.route("/set_profile", methods=["GET", "POST"])
+@login_required
+def set_profile():
+    user_id = session["user_id"]
+    role = session["role"]
+    
+    if profile_logic.is_profile_complete(user_id, role):
+        return redirect(url_for("dashboard"))
+    
+    # Städte und Skills laden
+    cities = profile_logic.get_cities()
+    skills = profile_logic.get_skills()
+    grouped_skills = profile_logic.group_skills(skills)
+
+    error = None
+    
+    if request.method == "POST":
+
+        # holen
+        city, description, profile_image = profile_logic.get_common_fields(request.form, request.files)
+        # prüfen
+        error = profile_logic.validate_common_fields(city, description, cities)
+
+        if error is None and role == "freelancer":
+           
+            # holen
+            display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills = profile_logic.get_freelancer_fields(request.form)
+            # prüfen
+            error, weekly_capacity, hourly_rate_cents, selected_skills = profile_logic.validate_freelancer_fields(display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills, skills)
+
+        elif error is None and role == "company":
+            
+            # holen
+            company_name, industry, website = profile_logic.get_company_fields(request.form)
+            # prüfen
+            error = profile_logic.validate_company_fields(company_name, industry, website, INDUSTRIES)
+
+        # Bild validieren
+        validated_image = None
+
+        if error is None:
+            error, validated_image = profile_logic.validate_profile_image(profile_image)
+
+        # Bild speichern
+        image_path = None
+        file_path = None
+
+        if error is None:
+            error, image_path, file_path = profile_logic.save_profile_image(validated_image, app.config["UPLOAD_FOLDER"])
+            
+        # wenn validiert, in DB speichern
+        if error is None:
+            try:
+                if role == "freelancer":
+                    profile_logic.insert_freelancer(user_id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path, selected_skills)
+
+                elif role == "company":
+                    profile_logic.insert_company(user_id, company_name, industry, city, description, website, image_path)
+
+            except sqlite3.Error:
+                error = "Das Profil konnte nicht gespeichert werden."
+                profile_logic.delete_profile_image(file_path)
+
+            else:
+                return redirect(url_for("dashboard"))
+            
+    return render_template("set_profile.html", role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, error=error)
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    error = None
+
     if request.method == "POST":
-        email = request.form.get("email", "").strip()
+        email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
         db_con = db.get_db_con()
@@ -64,13 +223,20 @@ def login():
         ).fetchone()
 
         if user is None or not check_password_hash(user["password_hash"], password):
-            return "E-Mail oder Passwort ist falsch."
+            error = "E-Mail oder Passwort ist falsch."
+            return render_template("login.html", error=error)
 
         session.clear()
         session["user_id"] = user["id"]
-        return redirect(url_for("dashboard"))
+        session["role"] = user["role"]
+
+        if profile_logic.is_profile_complete(user["id"], user["role"]):
+            return redirect(url_for("dashboard"))
+        else:       
+            return redirect(url_for("set_profile"))
         
-    return render_template("login.html")
+    return render_template("login.html", error=error)
+
 
 @app.route("/logout", methods=["POST"])
 @login_required
@@ -78,35 +244,239 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+
 @app.route("/dashboard")
 @login_required
+@profile_required
 def dashboard():
-    return render_template("dashboard.html")
+
+    user_id = session["user_id"]
+    is_company = session["role"] == "company"
+
+    if is_company:
+        dashboard_projects = project_logic.eigene_projekte(
+            user_id, suche="", status="open"
+        )
+    else:
+        dashboard_projects = project_logic.projekte_aus_bewerbungen(
+            user_id, limit=3
+        )
+    
+    return render_template(
+        "dashboard.html",
+        is_company=is_company,
+        dashboard_projekte=dashboard_projects,)
 
 @app.route("/search")
 @login_required
+@profile_required
 def search():
-    return render_template("search.html")
+    city_input = request.args.get("city", "").strip()
+    city_choice = request.args.get("city_choice", "").strip()
+
+    skill_input = request.args.get("skill", "").strip()
+    skill_choice = request.args.get("skill_choice", "").strip()
+    requested_skill_ids = request.args.getlist("skill_ids", type=int)
+    remove_skill_id = request.args.get("remove_skill_id", type=int)
+
+    city_results = []
+    selected_skill_ids = []
+    selected_skills = []
+    skill_results = []
+    max_skills = 3
+
+    # Stadt suchen oder den angeklickten Vorschlag übernehmen.
+    if city_input or city_choice:
+        con = db.get_db_con()
+        rows = con.execute("SELECT DISTINCT stadt FROM location").fetchall()
+        cities = [row["stadt"] for row in rows]
+
+        if city_choice and city_choice in cities:
+            city_input = city_choice
+
+        if city_input and city_input not in cities:
+            city_results = fuzzy_search(city_input, cities)
+
+    # Skills suchen und die bisherige Auswahl verarbeiten.
+    if skill_input or skill_choice or requested_skill_ids:
+        con = db.get_db_con()
+        skill_rows = con.execute(
+            "SELECT id, name FROM skill ORDER BY name"
+        ).fetchall()
+
+        skills_by_id = {}
+        chosen_skill_id = None
+
+        for row in skill_rows:
+            skill_id = row["id"]
+            skills_by_id[skill_id] = row
+
+            if row["name"] == skill_choice:
+                chosen_skill_id = skill_id
+
+        # Gültige IDs übernehmen und den entfernten Skill überspringen.
+        for skill_id in requested_skill_ids:
+            if (
+                skill_id in skills_by_id
+                and skill_id != remove_skill_id
+                and skill_id not in selected_skill_ids
+            ):
+                selected_skill_ids.append(skill_id)
+
+                if len(selected_skill_ids) == max_skills:
+                    break
+
+        # Den angeklickten Skill hinzufügen, wenn noch Platz frei ist.
+        if (
+            chosen_skill_id is not None
+            and chosen_skill_id not in selected_skill_ids
+            and len(selected_skill_ids) < max_skills
+        ):
+            selected_skill_ids.append(chosen_skill_id)
+            skill_input = ""
+
+        # Die aktuellen Skill-Zeilen für die Anzeige in Jinja sammeln.
+        selected_skills = [
+            skills_by_id[skill_id] for skill_id in selected_skill_ids
+        ]
+
+        if skill_input and len(selected_skill_ids) < max_skills:
+            available_skills = [
+                row["name"]
+                for row in skill_rows
+                if row["id"] not in selected_skill_ids
+            ]
+            skill_results = fuzzy_search(skill_input, available_skills)
+
+    # Projekte erst beim Klick auf „Filtern“ abfragen.
+    projekte = None
+    freelancer_treffer = None
+
+    if request.args.get("action") == "filter":
+        if project_logic.ist_unternehmen(session["user_id"]):
+            freelancer_treffer = project_logic.filter_freelancers(
+                stadt=city_input,
+                skill_ids=selected_skill_ids,
+            )
+        else:
+            projekte = project_logic.filter_projects(
+                stadt=city_input,
+                skill_ids=selected_skill_ids,
+            )
+
+    return render_template(
+        "search.html",
+        city_input=city_input,
+        city_results=city_results,
+        skill_input=skill_input,
+        skill_results=skill_results,
+        selected_skills=selected_skills,
+        projekte=projekte,
+        freelancer_treffer=freelancer_treffer,  # NEU
+    )
 
 @app.route("/projects")
 @login_required
+@profile_required
 def projects():
-    return render_template("projects.html")
+    user_id = session["user_id"]
+    ist_firma = project_logic.ist_unternehmen(user_id)
+    suche = request.args.get("suche", "").strip()
+
+    laufende = []
+    alte = []
+
+    if ist_firma:
+        for projekt in project_logic.eigene_projekte(user_id, suche):
+            if projekt["status"] == "closed":
+                alte.append(projekt)
+            else:
+                laufende.append(projekt)
+
+    return render_template(
+        "projects.html",
+        ist_firma=ist_firma,
+        suche=suche,
+        laufende=laufende,
+        alte=alte,
+    )
+
+
+@app.route("/create_new_project", methods=["GET", "POST"])
+@login_required
+@profile_required
+def project_new():
+    user_id = session["user_id"]
+
+    if not project_logic.ist_unternehmen(user_id):
+        return redirect(url_for("projects"))
+
+    fehler = []
+
+    if request.method == "POST":
+        skills = request.form.getlist("skills")
+        projekt_id, fehler = project_logic.projekt_anlegen(
+            user_id, request.form, skills
+        )
+
+        if projekt_id:
+            return redirect(url_for("projects"))
+
+    skill_gruppen = project_logic.skills_nach_gruppe()
+
+    return render_template(
+        "create_new_project.html",
+        fehler=fehler,
+        skill_gruppen=skill_gruppen,
+    )
 
 @app.route("/chat")
 @login_required
+@profile_required
 def chat():
     return render_template("chat.html")
 
-@app.route("/settings")
+@app.route("/settings", methods=["GET", "POST"])
 @login_required
+@profile_required
 def settings():
+    if request.method == "POST":
+        theme = request.form.get("theme")
+
+        if theme in {"light", "dark"}:
+            session["theme"] = theme
+
+        return redirect(url_for("settings"), code=303)
+
     return render_template("settings.html")
 
 @app.route("/profile")
+@app.route("/profile/<int:user_id>")
 @login_required
-def profile():
-    return render_template("profile.html")
+@profile_required
+def profile(user_id=None):
+    
+    if user_id is None:
+        user_id = session["user_id"]
+
+    is_own_profile = user_id == session["user_id"]
+    
+    role = profile_logic.get_user_role(user_id)
+
+    if role is None:
+        abort(404)
+
+    profile_data = profile_logic.get_profile(user_id, role)
+
+    if profile_data is None:
+        abort(404)
+
+    skills = []
+    if role == "freelancer":
+        skills = profile_logic.get_freelancer_skills(user_id)
+
+    return render_template("profile.html", profile_data=profile_data, role=role,skills=skills,is_own_profile=is_own_profile)
+
 
 
 

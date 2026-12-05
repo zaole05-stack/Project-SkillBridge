@@ -84,6 +84,6 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 | #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
+| 01  | Gemini  | Umrechnung von Euro-Beträgen in Cent zur Vermeidung von Gleitkomma-Rundungsfehlern sowie Input-Validierung beim Anlegen von Projekten       | Project_logic.py (euro_in_cent, projekt_anlegen) | für unsere datenbank wollen wir Projektbudgets lieber als zahl in Cent speichern wie gehen wir da am besten vor? weil es ja zu so rundungsfehlern kommen kann bspw bei '75,50' |
 | 02  |         |                |                                 |                             |
 | ... |         |                |                                 |                             |
