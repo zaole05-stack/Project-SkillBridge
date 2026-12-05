@@ -1,19 +1,71 @@
 <!-- Dieses Design dient erst einmal nur zur visulaisierung und wurde von KI erstellt -->
 
-
 {% extends "layoutApp.html" %}
 
 {% block title %}Dashboard | SkillBridge{% endblock %}
 
 {% block content %}
+    {% set status_namen = {
+        "open": "Offen",
+        "in_progress": "In Arbeit",
+        "closed": "Abgeschlossen"
+    } %}
+
     <section class="container-fluid px-3 px-lg-4" aria-label="Dashboard">
         <div class="row g-4 gx-lg-5">
             <div class="col-12 col-lg-7">
                 {# Großer Kasten oben links #}
                 <div class="ratio ratio-4x3">
-                    <div class="card">
-                        <div class="card-body"></div>
-                    </div>
+                    <section class="card" aria-labelledby="dashboard-projekte-titel">
+                        <div class="card-body overflow-auto">
+                            <h2 class="h5 card-title" id="dashboard-projekte-titel">
+                                {{ "Meine Projekte" if ist_firma else "Neue Projekte" }}
+                            </h2>
+
+                            {% if dashboard_projekte %}
+                                <ul class="list-group list-group-flush mb-3">
+                                    {% for projekt in dashboard_projekte %}
+                                        <li class="list-group-item px-0">
+                                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                                <span class="fw-semibold">{{ projekt.title }}</span>
+                                                {% if ist_firma %}
+                                                    <span class="badge bg-secondary">
+                                                        {{ status_namen.get(projekt.status, projekt.status) }}
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+
+                                            {% if not ist_firma %}
+                                                <small class="text-muted">
+                                                    {{ projekt.company_name }}
+                                                    {% if projekt.full_remote %}
+                                                        · Remote
+                                                    {% elif projekt.city %}
+                                                        · {{ projekt.city }}
+                                                    {% endif %}
+                                                </small>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted">
+                                    {{ "Du hast noch keine Projekte angelegt." if ist_firma
+                                       else "Aktuell sind keine offenen Projekte verfügbar." }}
+                                </p>
+                            {% endif %}
+
+                            {% if ist_firma %}
+                                <a href="{{ url_for('projects') }}" class="btn btn-outline-secondary btn-sm">
+                                    Projekte verwalten
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('search', action='filter') }}" class="btn btn-outline-secondary btn-sm">
+                                    Alle offenen Projekte ansehen
+                                </a>
+                            {% endif %}
+                        </div>
+                    </section>
                 </div>
 
                 <div class="row gx-4 gx-lg-5 mt-4 mt-lg-5">
@@ -22,7 +74,11 @@
                         <div class="ratio" style="--bs-aspect-ratio: 116%;">
                             <div class="card">
                                 <div class="card-body">
-                                    <a href="{{ url_for('project_new') }}" class="btn btn-primary">Projekt erstellen</a>
+                                    {% if ist_firma %}
+                                        <a href="{{ url_for('project_new') }}" class="btn btn-primary">
+                                            Projekt erstellen
+                                        </a>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
