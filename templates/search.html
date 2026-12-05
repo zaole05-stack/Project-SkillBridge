@@ -39,7 +39,8 @@
             <h2 class="h5 mb-3">Passende Freelancer</h2>
 
             {% for freelancer in freelancer_treffer %}
-                <article class="card mb-3">
+                <a href="{{ url_for('profile', user_id=freelancer.id) }}"
+                    class="card mb-3 text-decoration-none text-reset">
                     <div class="card-body">
                         <h3 class="h6">{{ freelancer.display_name }}</h3>
 
@@ -59,7 +60,7 @@
                             <p class="mb-0">{{ freelancer.description }}</p>
                         {% endif %}
                     </div>
-                </article>
+                </a>
             {% else %}
                 <p>Zu deiner Auswahl wurden keine Freelancer gefunden.</p>
             {% endfor %}
