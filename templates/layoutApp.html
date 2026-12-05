@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% block body_class %}app-body{% endblock %}
+
 {% block head %}
     <link
         rel="stylesheet"
@@ -8,7 +10,7 @@
 {% endblock %}
 
 {% block body %}
-    <div class="applayout">
+    <div class="applayout p-2 p-md-3">
         {% include "parts/sidebar.html" %}
 
         <main class="content">
