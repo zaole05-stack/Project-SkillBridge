@@ -1,22 +1,37 @@
+<nav class="sidebar d-flex flex-column align-self-start min-vh-100 border rounded-4 p-3"
+     aria-label="Hauptnavigation">
 
-<nav class="sidebar">
-    <img
-    src="{{ url_for('static', filename='img/SkillBridge_logo.png') }}"
-    alt=""
-    width="64"
-    class="d-block mx-auto mb-2"
->
-    <p>SkillBridge</p>
+    <div class="text-center pt-2">
+        <img
+            src="{{ url_for('static', filename='img/SkillBridge_logo.png') }}"
+            alt=""
+            width="64"
+            class="d-block mx-auto mb-2"
+        >
+        <p class="mb-0 fw-bold">SkillBridge</p>
+    </div>
 
-    <div class="sidebarmenu">
-        <a class="sidebarlink" href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a class="sidebarlink" href="{{ url_for('search') }}">Suche</a>
-        <a class="sidebarlink" href="{{ url_for('projects') }}">Projekte</a>
-        <a class="sidebarlink" href="{{ url_for('chat') }}">Chat</a>
-        <a class="sidebarlink" href="{{ url_for('settings') }}">Einstellungen</a>
-        <a class="sidebarlink" href="{{ url_for('profile') }}">Profil</a>
-        <form method="post" action="{{ url_for('logout') }}">
-            <button type="submit" class="sidebarlink">Abmelden</button>
+    <div class="d-grid gap-3 mt-4">
+        <a class="btn btn-outline-secondary rounded-3 py-2"
+           href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="btn btn-outline-secondary rounded-3 py-2"
+           href="{{ url_for('search') }}">Suche</a>
+        <a class="btn btn-outline-secondary rounded-3 py-2"
+           href="{{ url_for('projects') }}">Projekte</a>
+        <a class="btn btn-outline-secondary rounded-3 py-2"
+           href="{{ url_for('chat') }}">Chat</a>
+        <a class="btn btn-outline-secondary rounded-3 py-2"
+           href="{{ url_for('settings') }}">Einstellungen</a>
+    </div>
+
+    <div class="d-grid gap-2 mt-auto pt-4">
+        <a class="btn btn-outline-secondary rounded-3 py-2"
+           href="{{ url_for('profile') }}">Profil</a>
+
+        <form class="d-grid m-0" method="post" action="{{ url_for('logout') }}">
+            <button type="submit" class="btn btn-outline-secondary rounded-3 py-2">
+                Abmelden
+            </button>
         </form>
     </div>
 </nav>
