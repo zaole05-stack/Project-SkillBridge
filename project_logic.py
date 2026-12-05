@@ -110,12 +110,16 @@ def ist_unternehmen(user_id):
     return True
 
 
-def eigene_projekte(company_id, suche, *, limit=None):
+def eigene_projekte(company_id, suche, *,status=None, limit=None):
     sql = """SELECT *
              FROM project
              WHERE company_id = ? AND title LIKE ?
              ORDER BY created_at DESC"""
     parameter = [company_id, "%" + suche + "%"]
+
+    if status is not None:
+        sql += " AND status = ?"
+        parameter.append(status)
 
     if limit is not None:
         sql += " LIMIT ?"
@@ -124,6 +128,20 @@ def eigene_projekte(company_id, suche, *, limit=None):
     db_con = get_db_con()
     return db_con.execute(sql, parameter).fetchall()
 
+def projekte_aus_bewerbungen(freelancer_id, *, limit):
+    db_con = get_db_con()
+    return db_con.execute(
+        """SELECT project.title, project.city, project.full_remote,
+                  company.company_name
+           FROM application
+           JOIN project ON project.id = application.project_id
+           JOIN company ON company.id = project.company_id
+           WHERE application.freelancer_id = ?
+             AND application.status IN ('pending', 'accepted')
+           ORDER BY application.created_at DESC, application.id DESC
+           LIMIT ?""",
+        (freelancer_id, limit),
+    ).fetchall()
 
 def projekt_abschliessen(projekt_id, company_id):
     db_con = get_db_con()
