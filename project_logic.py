@@ -120,6 +120,19 @@ def eigene_projekte(company_id, suche):
     ).fetchall()
     return projekte
 
+def freelancer_projekte(freelancer_id, suche):
+    db_con = get_db_con()
+    projekte = db_con.execute(
+        """SELECT project.id, project.title, project.status AS projekt_status,
+                  company.company_name, application.status AS bewerbung_status
+           FROM application
+           JOIN project ON project.id = application.project_id
+           JOIN company ON company.id = project.company_id
+           WHERE application.freelancer_id = ? AND project.title LIKE ?
+           ORDER BY application.created_at DESC""",
+        (freelancer_id, "%" + suche + "%")
+    ).fetchall()
+    return projekte
 
 def projekt_abschliessen(projekt_id, company_id):
     db_con = get_db_con()
