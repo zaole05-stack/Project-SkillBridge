@@ -430,7 +430,7 @@ def project_new():
         skill_gruppen=skill_gruppen,
     )
 
-@app.route("/project_details")
+@app.route("/project_detail/<int:project_id>")
 @login_required
 @profile_required
 def project_detail(project_id):
