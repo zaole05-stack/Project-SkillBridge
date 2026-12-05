@@ -427,15 +427,18 @@ def logout():
 @login_required
 @profile_required
 def dashboard():
-    
+
+    user_id = session["user_id"]
     is_company = session["role"] == "company"
 
     if is_company:
         dashboard_projects = project_logic.eigene_projekte(
-            session["user_id"], suche="", limit=3
+            session["user_id"], suche="", staus=open, limit=3
         )
     else:
-        dashboard_projects=project_logic.filter_projects(limit=3)
+        dashboard_projekte = project_logic.projekte_aus_bewerbungen(
+            user_id, limit=3
+        )
     
     return render_template(
         "dashboard.html",
