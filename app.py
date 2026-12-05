@@ -385,6 +385,10 @@ def projects():
 
     laufende = []
     alte = []
+    aktuelle = []
+    bewerbungen = []
+    abgeschlossene = []
+
 
     if ist_firma:
         for projekt in project_logic.eigene_projekte(user_id, suche):
@@ -392,13 +396,24 @@ def projects():
                 alte.append(projekt)
             else:
                 laufende.append(projekt)
-
+    else:
+        for projekt in project_logic.freelancer_projekte(user_id, suche):
+            if projekt["bewerbung_status"] == "accepted" and projekt["projekt_status"] == "closed":
+                abgeschlossene.append(projekt)
+            elif projekt["bewerbung_status"] == "accepted":
+                aktuelle.append(projekt)
+            else:
+                bewerbungen.append(projekt)
+                
     return render_template(
         "projects.html",
         ist_firma=ist_firma,
         suche=suche,
         laufende=laufende,
         alte=alte,
+        aktuelle=aktuelle,
+        bewerbungen=bewerbungen,
+        abgeschlossene=abgeschlossene,
     )
 
 
