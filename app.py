@@ -433,10 +433,10 @@ def dashboard():
 
     if is_company:
         dashboard_projects = project_logic.eigene_projekte(
-            session["user_id"], suche="", status=open, limit=3
+            user_id, suche="", status="open"
         )
     else:
-        dashboard_projekte = project_logic.projekte_aus_bewerbungen(
+        dashboard_projects = project_logic.projekte_aus_bewerbungen(
             user_id, limit=3
         )
     

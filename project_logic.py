@@ -113,13 +113,14 @@ def ist_unternehmen(user_id):
 def eigene_projekte(company_id, suche, *,status=None, limit=None):
     sql = """SELECT *
              FROM project
-             WHERE company_id = ? AND title LIKE ?
-             ORDER BY created_at DESC"""
+             WHERE company_id = ? AND title LIKE ?"""
     parameter = [company_id, "%" + suche + "%"]
 
     if status is not None:
         sql += " AND status = ?"
         parameter.append(status)
+
+    sql += " ORDER BY created_at DESC"
 
     if limit is not None:
         sql += " LIMIT ?"
