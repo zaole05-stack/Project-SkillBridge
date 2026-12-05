@@ -58,6 +58,43 @@ def is_profile_complete(user_id, role):
     
     return profile is not None
 
+def get_profile(user_id, role):
+    db_con = get_db_con()
+
+    if role == "freelancer":
+        return db_con.execute(
+            "SELECT * FROM freelancer WHERE id = ?", (user_id,)
+        ).fetchone()
+    elif role == "company":
+        return db_con.execute(
+            "SELECT * FROM company WHERE id = ?", (user_id,)
+        ).fetchone()
+
+    return None
+
+def get_freelancer_skills(user_id):
+    db_con = get_db_con()
+
+    return db_con.execute("""
+        SELECT skill.id, skill.name, skill_group.name AS group_name
+        FROM freelancer_skill
+        JOIN skill ON freelancer_skill.skill_id = skill.id
+        JOIN skill_group ON skill.group_id = skill_group.id
+        WHERE freelancer_skill.freelancer_id = ?
+        ORDER BY skill_group.name, skill.name
+        """, (user_id,)).fetchall()
+
+def get_user_role(user_id):
+    db_con = get_db_con()
+    
+    user = db_con.execute(
+        "SELECT role FROM user WHERE id = ?", (user_id,)
+    ).fetchone()
+    
+    if user is not None:
+        return user["role"]
+
+    return None
 
 #Formularverarbeitung
 def get_common_fields(form, files):

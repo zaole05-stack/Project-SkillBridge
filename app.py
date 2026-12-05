@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, redirect, url_for, session, request
+from flask import Flask, render_template, redirect, url_for, session, request, abort
 import db
 from fuzzy_search import fuzzy_search
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -435,10 +435,31 @@ def settings():
     return render_template("settings.html")
 
 @app.route("/profile")
+@app.route("/profile/<int:user_id>")
 @login_required
 @profile_required
-def profile():
-    return render_template("profile.html")
+def profile(user_id=None):
+    
+    if user_id is None:
+        user_id = session["user_id"]
+
+    is_own_profile = user_id == session["user_id"]
+    
+    role = profile_logic.get_user_role(user_id)
+
+    if role is None:
+        abort(404)
+
+    profile_data = profile_logic.get_profile(user_id, role)
+
+    if profile_data is None:
+        abort(404)
+
+    skills = []
+    if role == "freelancer":
+        skills = profile_logic.get_freelancer_skills(user_id)
+
+    return render_template("profile.html", profile_data=profile_data, role=role,skills=skills,is_own_profile=is_own_profile)
 
 
 

@@ -1,1 +1,111 @@
-<!-- hier ensteht de Grundstrukturr der Profil view -->
+{% extends "layoutApp.html" %}
+
+{% block content %}
+
+    <!-- Freelancer -->
+    {% if role == "freelancer" %}
+        <section class="profile-header">
+
+        {% if profile_data.profile_image %}
+            <img 
+                src="{{ url_for('static', filename=profile_data.profile_image) }}" 
+                alt="Profile Image"
+                class="profile-image"
+            >
+        {% endif %}
+
+        <h1>{{ profile_data.display_name }}</h1>
+        <h2>{{ profile_data.job_title }}</h2>
+        <p>{{ profile_data.city }}</p>
+
+        </section>
+
+        <section class="profile-description">
+            <h3>Über mich</h3>
+            <p>{{ profile_data.description or "Keine Beschreibung vorhanden." }}</p>
+        </section>
+
+        <section class="profile-details">
+            <h3>Verfügbarkeit</h3>
+            
+            {% if profile_data.availability == "available" %}
+                <p>Verfügbar</p>
+            {% elif profile_data.availability == "limited" %}
+                <p>Eingeschränkt verfügbar</p>
+            {% elif profile_data.availability == "unavailable" %}
+                <p>Nicht verfügbar</p>
+            {% else %}
+                <p>Keine Angabe</p>
+            {% endif %}
+          
+            <h3>Wochenkapazität</h3>
+
+            {% if profile_data.weekly_capacity is not none %}
+                <p>{{ profile_data.weekly_capacity }} Stunden</p>
+            {% else %}
+                <p>Keine Angabe</p>
+            {% endif %}
+
+            <h3>Stundensatz</h3>
+
+            {% if profile_data.hourly_rate_cents is not none %}
+                <p>{{ "%.2f" | format(profile_data.hourly_rate_cents / 100) }} €</p>
+            {% else %}
+                <p>Keine Angabe</p>
+            {% endif %}
+
+        </section>
+
+        <section class="profile-skills">
+            <h3>Fähigkeiten</h3>
+
+            {% for skill in skills %}
+                <span class="profile-skill">{{ skill.name }}</span>
+            {% else %}
+                <p>Keine Fähigkeiten angegeben.</p>
+            {% endfor %}
+
+        </section>
+    
+
+    <!-- Unternehmen -->
+    {% elif role == "company" %}
+
+        <section class="profile-header">
+        
+        {% if profile_data.logo %}
+            <img 
+                src="{{ url_for('static', filename=profile_data.logo) }}" 
+                alt="Unternehmenslogo"
+                class="profile-image"
+            >
+        {% endif %}
+
+        <h1>{{ profile_data.company_name }}</h1>
+        <h2>{{ profile_data.industry }}</h2>
+        <p>{{ profile_data.city }}</p>
+
+        </section>
+
+        <section class="profile-description">
+            <h3>Über das Unternehmen</h3>
+            <p>{{ profile_data.description or "Keine Beschreibung vorhanden." }}</p>
+        </section>
+
+        <section class="profile-details">
+            <h3>Website</h3>
+            {% if profile_data.website %}
+                <a  href="{{ profile_data.website }}" 
+                    target="_blank">
+                    {{ profile_data.website }}
+                </a>
+            {% else %}
+                <p>Keine Website angegeben</p>
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+    
+
+{% endblock %}
