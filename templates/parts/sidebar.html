@@ -1,4 +1,4 @@
-<nav class="sidebar d-flex flex-column align-self-start min-vh-100 border rounded-4 p-3"
+<nav class="sidebar d-flex flex-column align-self-stretch border rounded-4 p-3"
      aria-label="Hauptnavigation">
 
     <div class="text-center pt-2">
@@ -12,24 +12,28 @@
     </div>
 
     <div class="d-grid gap-3 mt-4">
-        <a class="btn btn-outline-secondary rounded-3 py-2"
+        <a class="btn btn-light rounded-3 py-2"
            href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a class="btn btn-outline-secondary rounded-3 py-2"
+
+        <a class="btn btn-light rounded-3 py-2"
            href="{{ url_for('search') }}">Suche</a>
-        <a class="btn btn-outline-secondary rounded-3 py-2"
+
+        <a class="btn btn-light rounded-3 py-2"
            href="{{ url_for('projects') }}">Projekte</a>
-        <a class="btn btn-outline-secondary rounded-3 py-2"
+
+        <a class="btn btn-light rounded-3 py-2"
            href="{{ url_for('chat') }}">Chat</a>
-        <a class="btn btn-outline-secondary rounded-3 py-2"
+
+        <a class="btn btn-light rounded-3 py-2"
            href="{{ url_for('settings') }}">Einstellungen</a>
     </div>
 
     <div class="d-grid gap-2 mt-auto pt-4">
-        <a class="btn btn-outline-secondary rounded-3 py-2"
+        <a class="btn btn-light rounded-3 py-2"
            href="{{ url_for('profile') }}">Profil</a>
 
         <form class="d-grid m-0" method="post" action="{{ url_for('logout') }}">
-            <button type="submit" class="btn btn-outline-secondary rounded-3 py-2">
+            <button type="submit" class="btn btn-light rounded-3 py-2">
                 Abmelden
             </button>
         </form>
