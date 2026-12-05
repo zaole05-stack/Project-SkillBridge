@@ -41,27 +41,19 @@
             </form>
 
             <div class="vstack gap-3">
+                {% if ist_firma %} 
                 <section class="card shadow-sm" aria-labelledby="laufende-projekte">
                     <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="laufende-projekte">
                         Laufende Projekte
                     </h2>
 
                     {% if laufende %}
-                        <ul class="list-group list-group-flush">
+                         <ul class="list-group list-group-flush">
                             {% for projekt in laufende %}
                                 <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 px-3 px-md-4">
-                                                                        <span class="fw-semibold text-break">
-                                        {{ projekt["title"] }}
-                                        {% if not ist_firma %}
-                                            <span class="d-block small fw-normal text-body-secondary">{{ projekt["company_name"] }}</span>
-                                        {% endif %}
-                                    </span>
+                                    <span class="fw-semibold text-break">{{ projekt["title"] }}</span>
                                     <span class="badge rounded-pill bg-body-secondary text-body text-wrap text-break border px-3 py-2">
-                                        {% if ist_firma %}
-                                            {{ projekt["status"] }}
-                                        {% else %}
-                                            {{ status_text[projekt["bewerbung_status"]] }}
-                                        {% endif %}
+                                        {{ projekt["status"] }}
                                     </span>
                                 </li>
                             {% endfor %}
@@ -70,7 +62,7 @@
                         <p class="card-body text-body-secondary px-3 px-md-4 mb-0">Keine laufenden Projekte.</p>
                     {% endif %}
                 </section>
-
+                
                 <section class="card shadow-sm" aria-labelledby="alte-projekte">
                     <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="alte-projekte">
                         Alte Projekte
@@ -79,13 +71,8 @@
                     {% if alte %}
                         <ul class="list-group list-group-flush">
                             {% for projekt in alte %}
-                                <li class="list-group-item fw-semibold text-break py-3 px-3 px-md-4">
+                                    <li class="list-group-item fw-semibold text-break py-3 px-3 px-md-4">
                                     {{ projekt["title"] }}
-                                    {% if not ist_firma %}
-                                        <span class="d-block small fw-normal text-body-secondary">
-                                            {{ projekt["company_name"] }} · {{ status_text[projekt["bewerbung_status"]] }}
-                                        </span>
-                                    {% endif %}
                                 </li>
                             {% endfor %}
                         </ul>
@@ -93,7 +80,43 @@
                         <p class="card-body text-body-secondary px-3 px-md-4 mb-0">Keine alten Projekte.</p>
                     {% endif %}
                 </section>
-            </div>
+                                {% else %}
+                    {% set kacheln = [
+                        ("Aktuelle Projekte", aktuelle, "Du arbeitest gerade an keinem Projekt."),
+                        ("Bewerbungen", bewerbungen, "Du hast keine Bewerbungen."),
+                        ("Abgeschlossene Projekte", abgeschlossene, "Du hast noch keine Projekte abgeschlossen.")
+                    ] %}
 
+                    {% for titel, projekte, leer_text in kacheln %}
+                        <section class="card shadow-sm">
+                            <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4">
+                                {{ titel }}
+                            </h2>
+
+                            {% if projekte %}
+                                <ul class="list-group list-group-flush">
+                                    {% for projekt in projekte %}
+                                        <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 px-3 px-md-4">
+                                            <span class="fw-semibold text-break">
+                                                {{ projekt["title"] }}
+                                                <span class="d-block small fw-normal text-body-secondary">{{ projekt["company_name"] }}</span>
+                                            </span>
+                                            <span class="badge rounded-pill bg-body-secondary text-body text-wrap text-break border px-3 py-2">
+                                                {% if projekt["bewerbung_status"] == "pending" and projekt["projekt_status"] == "closed" %}
+                                                    Projekt beendet
+                                                {% else %}
+                                                    {{ status_text[projekt["bewerbung_status"]] }}
+                                                {% endif %}
+                                            </span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="card-body text-body-secondary px-3 px-md-4 mb-0">{{ leer_text }}</p>
+                            {% endif %}
+                        </section>
+                    {% endfor %}
+                {% endif %}
+         </div>
     </div>
 {% endblock %}
