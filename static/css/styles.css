@@ -40,14 +40,22 @@
     box-sizing: border-box;
 }
 
-body {
+body.app-body {
     margin: 0;
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family: var(--font-text);
-    font-size: var(--font-size-m);
-    font-weight: var(--fw-regular);
-    line-height: 1.5;
+    overflow: hidden;
+}
+
+.applayout {
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.applayout > .content {
+    min-height: 0;
+    overflow: hidden;
 }
 
 /* Überschriften */

@@ -42,7 +42,7 @@
 
             <div class="vstack gap-3">
                 {% if ist_firma %} 
-                <section class="card shadow-sm" aria-labelledby="laufende-projekte">
+                <section class="card rounded-4 overflow-hidden shadow-sm" aria-labelledby="laufende-projekte">
                     <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="laufende-projekte">
                         Laufende Projekte
                     </h2>
@@ -62,8 +62,7 @@
                         <p class="card-body text-body-secondary px-3 px-md-4 mb-0">Keine laufenden Projekte.</p>
                     {% endif %}
                 </section>
-                
-                <section class="card shadow-sm" aria-labelledby="alte-projekte">
+                <section class="card rounded-4 overflow-hidden shadow-sm" aria-labelledby="alte-projekte">
                     <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="alte-projekte">
                         Alte Projekte
                     </h2>
@@ -88,7 +87,7 @@
                     ] %}
 
                     {% for titel, projekte, leer_text in kacheln %}
-                        <section class="card shadow-sm">
+                         <section class="card rounded-4 overflow-hidden shadow-sm">
                             <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4">
                                 {{ titel }}
                             </h2>

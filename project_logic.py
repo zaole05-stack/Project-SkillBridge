@@ -110,15 +110,24 @@ def ist_unternehmen(user_id):
     return True
 
 
-def eigene_projekte(company_id, suche):
+def eigene_projekte(company_id, suche, *,status=None, limit=None):
+    sql = """SELECT *
+             FROM project
+             WHERE company_id = ? AND title LIKE ?"""
+    parameter = [company_id, "%" + suche + "%"]
+
+    if status is not None:
+        sql += " AND status = ?"
+        parameter.append(status)
+
+    sql += " ORDER BY created_at DESC"
+
+    if limit is not None:
+        sql += " LIMIT ?"
+        parameter.append(limit)
+    
     db_con = get_db_con()
-    projekte = db_con.execute(
-        """SELECT * FROM project
-           WHERE company_id = ? AND title LIKE ?
-           ORDER BY created_at DESC""",
-        (company_id, "%" + suche + "%")
-    ).fetchall()
-    return projekte
+    return db_con.execute(sql, parameter).fetchall()
 
 def freelancer_projekte(freelancer_id, suche):
     db_con = get_db_con()
@@ -133,6 +142,20 @@ def freelancer_projekte(freelancer_id, suche):
         (freelancer_id, "%" + suche + "%")
     ).fetchall()
     return projekte
+def projekte_aus_bewerbungen(freelancer_id, *, limit):
+    db_con = get_db_con()
+    return db_con.execute(
+        """SELECT project.title, project.city, project.full_remote,
+                  company.company_name
+           FROM application
+           JOIN project ON project.id = application.project_id
+           JOIN company ON company.id = project.company_id
+           WHERE application.freelancer_id = ?
+             AND application.status IN ('pending', 'accepted')
+           ORDER BY application.created_at DESC, application.id DESC
+           LIMIT ?""",
+        (freelancer_id, limit),
+    ).fetchall()
 
 def projekt_abschliessen(projekt_id, company_id):
     db_con = get_db_con()
@@ -160,7 +183,7 @@ def skills_nach_gruppe():
     return gruppen
 
 
-def filter_projects(stadt="", skill_ids=()):
+def filter_projects(stadt="", skill_ids=(), *, limit=None):
     bedingungen = ["project.status = 'open'"]
     parameter = []
 
@@ -185,14 +208,18 @@ def filter_projects(stadt="", skill_ids=()):
 
     # AND kombiniert die Bedingungen. Das Projekt muss sie alle erfüllen.
     # JOIN ergänzt den Firmennamen. Die neuesten Projekte stehen zuerst.
-    return db_con.execute(
-        f"""SELECT project.*, company.company_name
-            FROM project
-            JOIN company ON company.id = project.company_id
-            WHERE {' AND '.join(bedingungen)}
-            ORDER BY project.created_at DESC""",
-        parameter,
-    ).fetchall()
+    sql = f"""SELECT project.*, company.company_name
+              FROM project
+              JOIN company ON company.id = project.company_id
+              WHERE {' AND '.join(bedingungen)}
+              ORDER BY project.created_at DESC"""
+
+    if limit is not None:
+        sql += " LIMIT ?"
+        parameter.append(limit)
+
+    db_con = get_db_con()
+    return db_con.execute(sql, parameter).fetchall()
 
 
 def filter_freelancers(stadt="", skill_ids=()):
@@ -226,3 +253,13 @@ def filter_freelancers(stadt="", skill_ids=()):
     sql += " ORDER BY f.display_name COLLATE NOCASE, f.id"
 
     return get_db_con().execute(sql, parameter).fetchall()
+
+def project_after_id(project_id):
+    db_con = get_db_con ()
+    return db_con.execute(
+        """SELECT project.*, company.company_name
+           FROM project
+           JOIN company ON company.id = project.company_id
+           WHERE project.id = ? AND project.status = 'open'""",
+        (project_id,),
+    ).fetchone()

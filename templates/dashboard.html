@@ -1,6 +1,5 @@
 <!-- Dieses Design dient erst einmal nur zur visulaisierung und wurde von KI erstellt -->
 
-
 {% extends "layoutApp.html" %}
 
 {% block title %}Dashboard | SkillBridge{% endblock %}
@@ -11,24 +10,66 @@
             <div class="col-12 col-lg-7">
                 {# Großer Kasten oben links #}
                 <div class="ratio ratio-4x3">
-                    <div class="card">
-                        <div class="card-body"></div>
-                    </div>
+                    <section class="card rounded-4" aria-labelledby="dashboard-projekte-titel">
+                        <div class="card-body overflow-auto">
+                            <h2 class="h5 card-title" id="dashboard-projekte-titel">
+                                {{ "Meine Ausschreibungen" if ist_firma else "Letzte Bewerbungen" }}
+                            </h2>
+
+                            {% if dashboard_projekte %}
+                                <ul class="list-group list-group-flush mb-3">
+                                    {% for projekt in dashboard_projekte %}
+                                        <li class="list-group-item px-0">
+                                            <div class="fw-semibold">{{ projekt.title }}</div>
+                                            {% if not ist_firma %}
+                                                <small class="text-muted">
+                                                    {{ projekt.company_name }}
+                                                    {% if projekt.full_remote %}
+                                                        · Remote
+                                                    {% elif projekt.city %}
+                                                        · {{ projekt.city }}
+                                                    {% endif %}
+                                                </small>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted">
+                                    {{ "Du hast aktuell keine offenen Ausschreibungen."
+                                       if ist_firma else
+                                       "Du hast aktuell keine ausstehenden oder angenommenen Bewerbungen." }}
+                                </p>
+                            {% endif %}
+
+                            {% if ist_firma %}
+                                <a href="{{ url_for('projects') }}" class="btn btn-outline-secondary btn-sm">
+                                    Projekte verwalten
+                                </a>
+                            {% endif %}
+                        </div>
+                    </section>
                 </div>
 
                 <div class="row gx-4 gx-lg-5 mt-4 mt-lg-5">
                     {# Unterer Kasten links #}
                     <div class="col-6">
                         <div class="ratio" style="--bs-aspect-ratio: 116%;">
-                            <div class="card">
-                                <div class="card-body"></div>
+                            <div class="card rounded-4">
+                                <div class="card-body">
+                                    {% if ist_firma %}
+                                        <a href="{{ url_for('project_new') }}" class="btn btn-primary">
+                                            Projekt erstellen
+                                        </a>
+                                    {% endif %}
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     {# Unterer Kasten rechts #}
                     <div class="col-6 col-lg-5 offset-lg-1 d-flex">
-                        <div class="card w-100">
+                        <div class="card rounded-4 w-100">
                             <div class="card-body"></div>
                         </div>
                     </div>
@@ -37,7 +78,7 @@
 
             {# Hoher Kasten rechts #}
             <div class="col-12 col-lg-4 offset-lg-1 d-flex">
-                <div class="card w-100">
+                <div class="card rounded-4 w-100">
                     <div class="card-body">
                         <div class="ratio ratio-16x9 d-lg-none"></div>
                     </div>

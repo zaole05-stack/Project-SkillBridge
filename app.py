@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, redirect, url_for, session, request
+from flask import Flask, render_template, redirect, url_for, session, request, abort
 import db
 from fuzzy_search import fuzzy_search
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -249,7 +249,23 @@ def logout():
 @login_required
 @profile_required
 def dashboard():
-    return render_template("dashboard.html")
+
+    user_id = session["user_id"]
+    is_company = session["role"] == "company"
+
+    if is_company:
+        dashboard_projects = project_logic.eigene_projekte(
+            user_id, suche="", status="open"
+        )
+    else:
+        dashboard_projects = project_logic.projekte_aus_bewerbungen(
+            user_id, limit=3
+        )
+    
+    return render_template(
+        "dashboard.html",
+        is_company=is_company,
+        dashboard_projekte=dashboard_projects,)
 
 @app.route("/search")
 @login_required
@@ -336,7 +352,7 @@ def search():
     projekte = None
     freelancer_treffer = None
 
-    if request.args.get("action") == "filter":
+    if not request.args or request.args.get("action") == "filter":
         if project_logic.ist_unternehmen(session["user_id"]):
             freelancer_treffer = project_logic.filter_freelancers(
                 stadt=city_input,
@@ -429,6 +445,23 @@ def project_new():
         skill_gruppen=skill_gruppen,
     )
 
+@app.route("/project_detail/<int:project_id>")
+@login_required
+@profile_required
+def project_detail(project_id):
+    project = project_logic.project_after_id(project_id)
+
+    if project is None:
+        abort(404)
+
+    return render_template("project_details.html", project=project)
+
+
+
+
+
+
+
 @app.route("/chat")
 @login_required
 @profile_required
@@ -450,10 +483,31 @@ def settings():
     return render_template("settings.html")
 
 @app.route("/profile")
+@app.route("/profile/<int:user_id>")
 @login_required
 @profile_required
-def profile():
-    return render_template("profile.html")
+def profile(user_id=None):
+    
+    if user_id is None:
+        user_id = session["user_id"]
+
+    is_own_profile = user_id == session["user_id"]
+    
+    role = profile_logic.get_user_role(user_id)
+
+    if role is None:
+        abort(404)
+
+    profile_data = profile_logic.get_profile(user_id, role)
+
+    if profile_data is None:
+        abort(404)
+
+    skills = []
+    if role == "freelancer":
+        skills = profile_logic.get_freelancer_skills(user_id)
+
+    return render_template("profile.html", profile_data=profile_data, role=role,skills=skills,is_own_profile=is_own_profile)
 
 
 
