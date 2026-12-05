@@ -1,6 +1,6 @@
 <!-- hier kommt eine Detail Seite für Projekte. Auf dieser sieht man immer nur ein Projekt. Das ist wichtig um von der suche zur bewerbung zu kommen -->
 
-{% {% extends "layoutApp.html" %} %}
+{% extends "layoutApp.html" %}
 
 {% block title %} 
     {{ project.title }} | SkillBridge
@@ -12,7 +12,11 @@
     <article class="card">
         <div class="card-body">  
             <h1 class="h3">{{project.title}}</h1>
-            <p class="text-muted">{{project.company_name}}</p>
+            <p class="text-muted">
+                <a href="{{ url_for('profile', user_id=project.company_id) }}">
+                    {{project.company_name}}
+                </a>
+            </p>
         
             {%if project.full_remote%}
                 <p>Remote</p>
