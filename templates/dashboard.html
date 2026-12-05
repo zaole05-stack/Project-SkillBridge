@@ -10,7 +10,7 @@
             <div class="col-12 col-lg-7">
                 {# Großer Kasten oben links #}
                 <div class="ratio ratio-4x3">
-                    <section class="card" aria-labelledby="dashboard-projekte-titel">
+                    <section class="card rounded-4" aria-labelledby="dashboard-projekte-titel">
                         <div class="card-body overflow-auto">
                             <h2 class="h5 card-title" id="dashboard-projekte-titel">
                                 {{ "Meine Ausschreibungen" if ist_firma else "Letzte Bewerbungen" }}
@@ -55,7 +55,7 @@
                     {# Unterer Kasten links #}
                     <div class="col-6">
                         <div class="ratio" style="--bs-aspect-ratio: 116%;">
-                            <div class="card">
+                            <div class="card rounded-4">
                                 <div class="card-body">
                                     {% if ist_firma %}
                                         <a href="{{ url_for('project_new') }}" class="btn btn-primary">
@@ -69,7 +69,7 @@
 
                     {# Unterer Kasten rechts #}
                     <div class="col-6 col-lg-5 offset-lg-1 d-flex">
-                        <div class="card w-100">
+                        <div class="card rounded-4 w-100">
                             <div class="card-body"></div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@
 
             {# Hoher Kasten rechts #}
             <div class="col-12 col-lg-4 offset-lg-1 d-flex">
-                <div class="card w-100">
+                <div class="card rounded-4 w-100">
                     <div class="card-body">
                         <div class="ratio ratio-16x9 d-lg-none"></div>
                     </div>
