@@ -6,7 +6,7 @@
 
 {% block content %}
  
-   <form id="project-filter-form" method="get" action="{{ url_for('search') }}">
+   <form id="project-filter-form" class="px-3 py-2" method="get" action="{{ url_for('search') }}">
         <button type="submit" name="action" value="filter" hidden>
             Filtern
         </button>
@@ -14,11 +14,12 @@
         {% include "parts/filter.html" %}
     </form>
   {% if projekte is not none %}
-        <section class="mt-4">
-            <h2 class="h5 mb-3">Passende Projekte</h2>
+        <section class="mt-4 px-3">
+            <h2 class="h5 mb-3"> Projekte</h2>
 
             {% for projekt in projekte %}
-                <article class="card mb-3">
+                <a href="{{ url_for('project_detail', project_id=projekt.id) }}"
+                    class="card mb-3 text-decoration-none text-reset">
                     <div class="card-body">
                         <h3 class="h6">{{ projekt.title }}</h3>
                         <p class="text-muted mb-2">
@@ -27,7 +28,7 @@
                         </p>
                         <p class="mb-0">{{ projekt.description }}</p>
                     </div>
-                </article>
+                </a>
             {% else %}
                 <p>Zu deiner Auswahl wurden keine Projekte gefunden.</p>
             {% endfor %}
