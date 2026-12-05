@@ -430,6 +430,23 @@ def project_new():
         skill_gruppen=skill_gruppen,
     )
 
+@app.route("/project_details")
+@login_required
+@profile_required
+def project_detail(project_id):
+    project = project_logic.project_after_id(project_id)
+
+    if project is None:
+        abort(404)
+
+    return render_template("project_details.html", project=project)
+
+
+
+
+
+
+
 @app.route("/chat")
 @login_required
 @profile_required
