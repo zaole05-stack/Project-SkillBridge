@@ -427,7 +427,20 @@ def logout():
 @login_required
 @profile_required
 def dashboard():
-    return render_template("dashboard.html")
+    
+    is_company = session["role"] == "company"
+
+    if is_company:
+        dashboard_projects = project_logic.eigene_projekte(
+            session["user_id"], suche="", limit=3
+        )
+    else:
+        dashboard_projects=project_logic.filter_projects(limit=3)
+    
+    return render_template(
+        "dashboard.html",
+        is_company=is_company,
+        dashboard_projekte=dashboard_projects,)
 
 @app.route("/search")
 @login_required
