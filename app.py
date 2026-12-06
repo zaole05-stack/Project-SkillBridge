@@ -487,14 +487,14 @@ def settings():
     )
 
 
-@app.route("/datenschutz")
+@app.route("/data_protection")
 def datenschutz():
-    return render_template("datenschutz.html")
+    return render_template("data_protection.html")
 
 
-@app.route("/impressum")
+@app.route("/legal_notice")
 def impressum():
-    return render_template("impressum.html")
+    return render_template("legal_notice.html")
 
 @app.route("/profile")
 @app.route("/profile/<int:user_id>")
