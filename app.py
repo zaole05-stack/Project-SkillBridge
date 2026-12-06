@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, redirect, url_for, session, request, abort
+from flask import Flask, render_template, redirect, url_for, session, request, abort, flash
 import db
 from fuzzy_search import fuzzy_search
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -133,12 +133,13 @@ def register():
             session["user_id"] = cursor.lastrowid
             session["role"] = role
 
+            flash("Dein Account wurde erfolgreich erstellt!", "success")
             return redirect(url_for("set_profile"))
 
     return render_template("register.html", error=error)
 
 
-@app.route("/set_profile", methods=["GET", "POST"])
+@app.route("/profile/set", methods=["GET", "POST"])
 @login_required
 def set_profile():
     user_id = session["user_id"]
@@ -202,9 +203,10 @@ def set_profile():
                 profile_logic.delete_profile_image(file_path)
 
             else:
+                flash("Dein Profil wurde erfolgreich eingerichtet!", "success")
                 return redirect(url_for("dashboard"))
             
-    return render_template("set_profile.html", role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, error=error)
+    return render_template("set_profile.html", role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, error=error, profile_data=None, selected_skill_ids=[], freelancer_skills=[])
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -352,7 +354,7 @@ def search():
     projekte = None
     freelancer_treffer = None
 
-    if request.args.get("action") == "filter":
+    if not request.args or request.args.get("action") == "filter":
         if project_logic.ist_unternehmen(session["user_id"]):
             freelancer_treffer = project_logic.filter_freelancers(
                 stadt=city_input,
@@ -385,6 +387,10 @@ def projects():
 
     laufende = []
     alte = []
+    aktuelle = []
+    bewerbungen = []
+    abgeschlossene = []
+
 
     if ist_firma:
         for projekt in project_logic.eigene_projekte(user_id, suche):
@@ -392,13 +398,24 @@ def projects():
                 alte.append(projekt)
             else:
                 laufende.append(projekt)
-
+    else:
+        for projekt in project_logic.freelancer_projekte(user_id, suche):
+            if projekt["bewerbung_status"] == "accepted" and projekt["projekt_status"] == "closed":
+                abgeschlossene.append(projekt)
+            elif projekt["bewerbung_status"] == "accepted":
+                aktuelle.append(projekt)
+            else:
+                bewerbungen.append(projekt)
+                
     return render_template(
         "projects.html",
         ist_firma=ist_firma,
         suche=suche,
         laufende=laufende,
         alte=alte,
+        aktuelle=aktuelle,
+        bewerbungen=bewerbungen,
+        abgeschlossene=abgeschlossene,
     )
 
 
@@ -430,6 +447,23 @@ def project_new():
         skill_gruppen=skill_gruppen,
     )
 
+@app.route("/project_detail/<int:project_id>")
+@login_required
+@profile_required
+def project_detail(project_id):
+    project = project_logic.project_after_id(project_id)
+
+    if project is None:
+        abort(404)
+
+    return render_template("project_details.html", project=project)
+
+
+
+
+
+
+
 @app.route("/chat")
 @login_required
 @profile_required
@@ -448,7 +482,21 @@ def settings():
 
         return redirect(url_for("settings"), code=303)
 
-    return render_template("settings.html")
+    return render_template(
+        "settings.html",
+        datenschutz_url=url_for("datenschutz"),
+        impressum_url=url_for("impressum"),
+    )
+
+
+@app.route("/data_protection")
+def datenschutz():
+    return render_template("data_protection.html")
+
+
+@app.route("/legal_notice")
+def impressum():
+    return render_template("legal_notice.html")
 
 @app.route("/profile")
 @app.route("/profile/<int:user_id>")
@@ -477,6 +525,102 @@ def profile(user_id=None):
 
     return render_template("profile.html", profile_data=profile_data, role=role,skills=skills,is_own_profile=is_own_profile)
 
+@app.route("/profile/edit", methods=["GET", "POST"])
+@login_required
+@profile_required
+def edit_profile():
+    user_id = session["user_id"]
+    role = session["role"]
+
+    profile_data = profile_logic.get_profile(user_id, role)
+
+    if profile_data is None:
+        abort(404)
+
+    cities = profile_logic.get_cities()
+    skills = profile_logic.get_skills()
+    grouped_skills = profile_logic.group_skills(skills)
+
+    freelancer_skills = []
+    selected_skill_ids = []
+
+    if role == "freelancer":
+        freelancer_skills = profile_logic.get_freelancer_skills(user_id)
+
+        for skill in freelancer_skills:
+            selected_skill_ids.append(skill["id"])
+
+    error = None
+
+    if request.method == "POST":
+
+        # holen
+        city, description, profile_image = profile_logic.get_common_fields(request.form, request.files)
+        remove_image = request.form.get("remove_profile_image") == "1"
+        # prüfen
+        error = profile_logic.validate_common_fields(city, description, cities)
+
+        if error is None and role == "freelancer":
+
+            # holen
+            display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills = profile_logic.get_freelancer_fields(request.form)
+            # prüfen
+            error, weekly_capacity, hourly_rate_cents, selected_skills = profile_logic.validate_freelancer_fields(display_name, job_title, availability, weekly_capacity, hourly_rate, selected_skills, skills)
+
+        elif error is None and role == "company":
+
+            # holen
+            company_name, industry, website = profile_logic.get_company_fields(request.form)
+            # prüfen
+            error = profile_logic.validate_company_fields(company_name, industry, website, INDUSTRIES)
+
+        # bisheriges Bild übernehmen
+        if role == "freelancer":
+            old_image_path = profile_data["profile_image"]
+        elif role == "company":
+            old_image_path = profile_data["logo"]
+
+        image_path = old_image_path
+        file_path = None
+        validated_image = None
+
+        # gleichzeitiges Entfernen und Ersetzen verhindern
+        if error is None and remove_image and profile_image and profile_image.filename:
+            error = "Bitte entferne oder ersetze das aktuelle Bild."
+
+        # Bild validieren
+        if error is None:
+            error, validated_image = profile_logic.validate_profile_image(profile_image)
+
+        # Bildpfad aktualisieren
+        if error is None:
+            if remove_image:
+                image_path = None
+
+            elif validated_image is not None:
+                error, image_path, file_path = profile_logic.save_profile_image(validated_image, app.config["UPLOAD_FOLDER"])
+
+        # wenn validiert, Änderung in DB speichern
+        if error is None:
+            try:
+                if role == "freelancer":
+                    profile_logic.update_freelancer(user_id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path, selected_skills)
+
+                elif role == "company":
+                    profile_logic.update_company(user_id, company_name, industry, city, description, website, image_path)
+            
+            except sqlite3.Error:
+                error = "Die Profiländerungen konnten nicht gespeichert werden."
+                profile_logic.delete_profile_image(file_path)
+
+            else:
+                if old_image_path and old_image_path != image_path:
+                    profile_logic.delete_old_profile_image(old_image_path, app.config["UPLOAD_FOLDER"])
+
+                flash("Dein Profil wurde erfolgreich aktualisiert!", "success")
+                return redirect(url_for("profile"))
+
+    return render_template("edit_profile.html", profile_data=profile_data, role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, selected_skill_ids=selected_skill_ids, freelancer_skills=freelancer_skills, error=error)
 
 
 

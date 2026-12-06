@@ -129,6 +129,19 @@ def eigene_projekte(company_id, suche, *,status=None, limit=None):
     db_con = get_db_con()
     return db_con.execute(sql, parameter).fetchall()
 
+def freelancer_projekte(freelancer_id, suche):
+    db_con = get_db_con()
+    projekte = db_con.execute(
+        """SELECT project.id, project.title, project.status AS projekt_status,
+                  company.company_name, application.status AS bewerbung_status
+           FROM application
+           JOIN project ON project.id = application.project_id
+           JOIN company ON company.id = project.company_id
+           WHERE application.freelancer_id = ? AND project.title LIKE ?
+           ORDER BY application.created_at DESC""",
+        (freelancer_id, "%" + suche + "%")
+    ).fetchall()
+    return projekte
 def projekte_aus_bewerbungen(freelancer_id, *, limit):
     db_con = get_db_con()
     return db_con.execute(
@@ -240,3 +253,13 @@ def filter_freelancers(stadt="", skill_ids=()):
     sql += " ORDER BY f.display_name COLLATE NOCASE, f.id"
 
     return get_db_con().execute(sql, parameter).fetchall()
+
+def project_after_id(project_id):
+    db_con = get_db_con ()
+    return db_con.execute(
+        """SELECT project.*, company.company_name
+           FROM project
+           JOIN company ON company.id = project.company_id
+           WHERE project.id = ? AND project.status = 'open'""",
+        (project_id,),
+    ).fetchone()
