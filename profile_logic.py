@@ -265,6 +265,14 @@ def delete_profile_image(file_path):
         except OSError:
             logging.getLogger(__name__).warning("Das Bild konnte nicht gelöscht werden.")
 
+def delete_old_profile_image(old_image_path, upload_folder): # Relativen Bildpfad aus der DB prüfen, absoluten Dateipfad, zusammensetzen und an die bestehende Löschfunktion übergeben.
+    if old_image_path:
+        filename = os.path.basename(old_image_path)
+
+        if old_image_path == f"uploads/profile_images/{filename}" and filename.endswith(".webp"):
+            file_path = os.path.join(upload_folder, filename)
+            delete_profile_image(file_path)
+
 
 # Daten speichern
 def insert_freelancer_skills(db_con, user_id, selected_skills): # bestehende DB-Verbindung übernehmen
@@ -301,3 +309,48 @@ def insert_company(user_id, company_name, industry, city, description, website, 
             """,
             (user_id, company_name, industry, city, description, website, image_path)
         )
+
+def update_freelancer(user_id, display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path, selected_skills):
+    db_con = get_db_con()
+
+    with db_con:
+        db_con.execute(
+            """
+            UPDATE freelancer
+            SET display_name = ?,
+                job_title = ?,
+                city = ?,
+                description = ?,
+                availability = ?,
+                weekly_capacity = ?,
+                hourly_rate_cents = ?,
+                profile_image = ?
+            WHERE id = ?
+            """,
+            (display_name, job_title, city, description, availability, weekly_capacity, hourly_rate_cents, image_path, user_id)
+        )
+
+        db_con.execute(
+            "DELETE FROM freelancer_skill WHERE freelancer_id = ?",
+            (user_id,)
+        )
+
+        insert_freelancer_skills(db_con, user_id, selected_skills)
+
+def update_company(user_id, company_name, industry, city, description, website, image_path):
+        db_con = get_db_con()
+
+        with db_con:
+            db_con.execute(
+                """
+                UPDATE company
+                SET company_name = ?,
+                    industry = ?,
+                    city = ?,
+                    description = ?,
+                    website = ?,
+                    logo = ?
+                WHERE id = ?
+                """,
+                (company_name, industry, city, description, website, image_path, user_id)
+            )
