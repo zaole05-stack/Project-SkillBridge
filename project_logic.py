@@ -110,16 +110,52 @@ def ist_unternehmen(user_id):
     return True
 
 
-def eigene_projekte(company_id, suche):
+def eigene_projekte(company_id, suche, *,status=None, limit=None):
+    sql = """SELECT *
+             FROM project
+             WHERE company_id = ? AND title LIKE ?"""
+    parameter = [company_id, "%" + suche + "%"]
+
+    if status is not None:
+        sql += " AND status = ?"
+        parameter.append(status)
+
+    sql += " ORDER BY created_at DESC"
+
+    if limit is not None:
+        sql += " LIMIT ?"
+        parameter.append(limit)
+    
+    db_con = get_db_con()
+    return db_con.execute(sql, parameter).fetchall()
+
+def freelancer_projekte(freelancer_id, suche):
     db_con = get_db_con()
     projekte = db_con.execute(
-        """SELECT * FROM project
-           WHERE company_id = ? AND title LIKE ?
-           ORDER BY created_at DESC""",
-        (company_id, "%" + suche + "%")
+        """SELECT project.id, project.title, project.status AS projekt_status,
+                  company.company_name, application.status AS bewerbung_status
+           FROM application
+           JOIN project ON project.id = application.project_id
+           JOIN company ON company.id = project.company_id
+           WHERE application.freelancer_id = ? AND project.title LIKE ?
+           ORDER BY application.created_at DESC""",
+        (freelancer_id, "%" + suche + "%")
     ).fetchall()
     return projekte
-
+def projekte_aus_bewerbungen(freelancer_id, *, limit):
+    db_con = get_db_con()
+    return db_con.execute(
+        """SELECT project.title, project.city, project.full_remote,
+                  company.company_name
+           FROM application
+           JOIN project ON project.id = application.project_id
+           JOIN company ON company.id = project.company_id
+           WHERE application.freelancer_id = ?
+             AND application.status IN ('pending', 'accepted')
+           ORDER BY application.created_at DESC, application.id DESC
+           LIMIT ?""",
+        (freelancer_id, limit),
+    ).fetchall()
 
 def projekt_abschliessen(projekt_id, company_id):
     db_con = get_db_con()
@@ -147,7 +183,7 @@ def skills_nach_gruppe():
     return gruppen
 
 
-def filter_projects(stadt="", skill_ids=()):
+def filter_projects(stadt="", skill_ids=(), *, limit=None):
     bedingungen = ["project.status = 'open'"]
     parameter = []
 
@@ -172,11 +208,58 @@ def filter_projects(stadt="", skill_ids=()):
 
     # AND kombiniert die Bedingungen. Das Projekt muss sie alle erfüllen.
     # JOIN ergänzt den Firmennamen. Die neuesten Projekte stehen zuerst.
+    sql = f"""SELECT project.*, company.company_name
+              FROM project
+              JOIN company ON company.id = project.company_id
+              WHERE {' AND '.join(bedingungen)}
+              ORDER BY project.created_at DESC"""
+
+    if limit is not None:
+        sql += " LIMIT ?"
+        parameter.append(limit)
+
+    db_con = get_db_con()
+    return db_con.execute(sql, parameter).fetchall()
+
+
+def filter_freelancers(stadt="", skill_ids=()):
+    bedingungen = []
+    parameter = []
+    stadt = (stadt or "").strip()
+
+    if stadt:
+        bedingungen.append("TRIM(f.city) = ? COLLATE NOCASE")
+        parameter.append(stadt)
+
+    for skill_id in skill_ids:
+        bedingungen.append("""
+            EXISTS (
+                SELECT 1
+                FROM freelancer_skill AS fs
+                WHERE fs.freelancer_id = f.id
+                  AND fs.skill_id = ?
+            )
+        """)
+        parameter.append(skill_id)
+
+    sql = """
+        SELECT f.id, f.display_name, f.job_title, f.city
+        FROM freelancer AS f
+    """
+
+    if bedingungen:
+        sql += " WHERE " + " AND ".join(bedingungen)
+
+    sql += " ORDER BY f.display_name COLLATE NOCASE, f.id"
+
+    return get_db_con().execute(sql, parameter).fetchall()
+
+def project_after_id(project_id):
+    db_con = get_db_con ()
     return db_con.execute(
-        f"""SELECT project.*, company.company_name
-            FROM project
-            JOIN company ON company.id = project.company_id
-            WHERE {' AND '.join(bedingungen)}
-            ORDER BY project.created_at DESC""",
-        parameter,
-    ).fetchall()
+        """SELECT project.*, company.company_name
+           FROM project
+           JOIN company ON company.id = project.company_id
+           WHERE project.id = ? AND project.status = 'open'""",
+        (project_id,),
+    ).fetchone()

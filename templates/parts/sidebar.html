@@ -1,16 +1,67 @@
+<nav class="sidebar d-flex flex-column align-self-stretch border rounded-4 p-3"
+     aria-label="Hauptnavigation">
 
-<nav class="sidebar">
-    <p>SkillBridge</p>
+    <a href="{{ url_for('dashboard') }}"
+   class="d-block text-center pt-2 text-decoration-none text-reset"
+   aria-label="SkillBridge – zum Dashboard">
+    <img
+        src="{{ url_for('static', filename='img/SkillBridge_logo.png') }}"
+        alt=""
+        width="64"
+        class="d-block mx-auto mb-2"
+    >
+    <p class="mb-0 fw-bold">SkillBridge</p>
+    </a>
 
-    <div class="sidebarmenu">
-        <a class="sidebarlink" href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a class="sidebarlink" href="{{ url_for('search') }}">Suche</a>
-        <a class="sidebarlink" href="{{ url_for('projects') }}">Projekte</a>
-        <a class="sidebarlink" href="{{ url_for('chat') }}">Chat</a>
-        <a class="sidebarlink" href="{{ url_for('settings') }}">Einstellungen</a>
-        <a class="sidebarlink" href="{{ url_for('profile') }}">Profil</a>
-        <form method="post" action="{{ url_for('logout') }}">
-            <button type="submit" class="sidebarlink">Abmelden</button>
-        </form>
-    </div>
+    <div class="d-grid gap-3 mt-4">
+    <a class="btn btn-light rounded-3 py-2 d-flex align-items-center gap-2"
+       href="{{ url_for('dashboard') }}">
+        <img src="{{ url_for('static', filename='img/dashboard.png') }}"
+             alt="" width="24" height="24">
+        Dashboard
+    </a>
+
+    <a class="btn btn-light rounded-3 py-2 d-flex align-items-center gap-2"
+       href="{{ url_for('search') }}">
+        <img src="{{ url_for('static', filename='img/search.png') }}"
+             alt="" width="24" height="24">
+        Suche
+    </a>
+
+    <a class="btn btn-light rounded-3 py-2 d-flex align-items-center gap-2"
+       href="{{ url_for('projects') }}">
+        <img src="{{ url_for('static', filename='img/projects.png') }}"
+             alt="" width="24" height="24">
+        Projekte
+    </a>
+
+    <a class="btn btn-light rounded-3 py-2 d-flex align-items-center gap-2"
+       href="{{ url_for('chat') }}">
+        <img src="{{ url_for('static', filename='img/chat.png') }}"
+             alt="" width="24" height="24">
+        Chat
+    </a>
+
+    <a class="btn btn-light rounded-3 py-2 d-flex align-items-center gap-2"
+       href="{{ url_for('settings') }}">
+        <img src="{{ url_for('static', filename='img/settings.png') }}"
+             alt="" width="24" height="24">
+        Einstellungen
+    </a>
+</div>
+
+<div class="d-grid gap-2 mt-auto pt-4">
+    <a class="btn btn-light rounded-3 py-2 d-flex align-items-center gap-2"
+       href="{{ url_for('profile') }}">
+        <img src="{{ url_for('static', filename='img/profil.png') }}"
+             alt="" width="24" height="24">
+        Profil
+    </a>
+
+    <form class="d-grid m-0" method="post" action="{{ url_for('logout') }}">
+        <button type="submit" class="btn btn-light rounded-3 py-2">
+            Abmelden
+        </button>
+    </form>
+</div>
 </nav>

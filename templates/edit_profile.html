@@ -1,0 +1,17 @@
+{% extends "layoutApp.html" %}
+
+{% block title %}Profil bearbeiten | SkillBridge{% endblock %}
+
+{% block content %}
+
+    <h1>Profil bearbeiten</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% include "profile_form.html" %}
+
+    <a href="{{ url_for('profile') }}">Abbrechen</a>
+
+{% endblock %}
