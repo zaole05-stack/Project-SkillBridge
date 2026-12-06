@@ -1,12 +1,28 @@
 import os
-from flask import Flask, render_template, redirect, url_for, session, request, abort, flash
-import db
-from fuzzy_search import fuzzy_search
-from werkzeug.security import check_password_hash, generate_password_hash
-from dotenv import load_dotenv
-from functools import wraps
 import sqlite3
-import project_logic, profile_logic
+from functools import wraps
+
+from dotenv import load_dotenv
+from externe_api import create_api_key, externe_api 
+from flask import (
+    Flask,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+from werkzeug.security import check_password_hash, generate_password_hash
+
+import db
+import profile_logic
+import project_logic
+from fuzzy_search import fuzzy_search
+
+
+
 
 INDUSTRIES = [
     "Bau & Immobilien",
@@ -29,6 +45,9 @@ load_dotenv() # für Session um den Secret Key aus der .env Datei zu laden
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"] #setzt den Secret Key aus der .env Datei
+
+#API Blueprint registrieren
+app.register_blueprint(externe_api)
 
 # App-Konfiguration
 app.config.from_mapping(
@@ -474,7 +493,14 @@ def chat():
 @login_required
 @profile_required
 def settings():
-    if request.method == "POST":
+    api_key = None
+    user_id = session.get("user_id")
+    is_company = session["role"] == "company"
+    if request.method == "POST" and request.form.get("action") == "generate_api_key":
+        if is_company:
+            api_key = create_api_key(user_id)
+            flash("Ein neuer API Key wurde erfolgreich generiert.", "success")
+    elif request.method == "POST":
         theme = request.form.get("theme")
 
         if theme in {"light", "dark"}:
@@ -486,6 +512,8 @@ def settings():
         "settings.html",
         datenschutz_url=url_for("datenschutz"),
         impressum_url=url_for("impressum"),
+        api_key=api_key,
+        is_company=is_company,
     )
 
 
