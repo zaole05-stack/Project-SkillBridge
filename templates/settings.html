@@ -40,7 +40,8 @@
                 <h2 class="h5 mb-3" id="api-heading">Externe API</h2>
 
                 <p class="mb-2">Hier können Sie Ihren API Key für die externe API generieren.</p>
-                <form method="post" action="{{ url_for('external_api.generate_api_key') }}">
+                <form method="post">
+                    <input type="hidden" name="action" value="generate_api_key">
                     {% if csrf_token is defined %}
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     {% endif %}
@@ -52,6 +53,8 @@
                         <input type="text" class="form-control" id="api-key" value="{{ api_key }}" readonly>
                     </div>
                 {% endif %}
+            </section>
+            {% endif %}
 
             <section class="card shadow-sm p-3 p-md-4" aria-labelledby="notifications-heading">
                 <h2 class="h5 mb-3" id="notifications-heading">Benachrichtigungen</h2>
