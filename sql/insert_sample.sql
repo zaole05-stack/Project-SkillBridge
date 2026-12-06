@@ -26,9 +26,9 @@ VALUES
     (2, 'Jonas Richter', 'uploads/profile_images/jonas_richter.jpg', 'Frontend-Entwickler',
      'Spezialisiert auf React und responsive Benutzeroberflaechen.', 'Hamburg', 'limited', 15, 6800),
     (3, 'Sofia Neumann', NULL, 'UX/UI-Designerin',
-     'Konzipiert nutzerfreundliche digitale Produkte.', 'Muenchen', 'available', 35, 6200),
+     'Konzipiert nutzerfreundliche digitale Produkte.', 'München', 'available', 35, 6200),
     (4, 'Emir Yilmaz', 'uploads/profile_images/emir_yilmaz.jpg', 'Data Analyst',
-     'Erstellt datengetriebene Dashboards und Analysen.', 'Koeln', 'unavailable', 0, 8500);
+     'Erstellt datengetriebene Dashboards und Analysen.', 'Köln', 'unavailable', 0, 8500);
 
 -- 3. Unternehmensprofile
 INSERT INTO company (id, company_name, industry, description, website, city, logo)
@@ -38,7 +38,7 @@ VALUES
     (6, 'Nordlicht Digital GmbH', 'Handel & E-Commerce', 'Digitale Produkte und Online-Shops.',
      'https://nordlicht-digital.example', 'Hamburg', NULL),
     (7, 'GreenGrid Solutions', 'Energie & Umwelt', 'Digitale Loesungen fuer nachhaltige Energie.',
-     'https://greengrid.example', 'Muenchen', 'uploads/company_logos/greengrid.png');
+     'https://greengrid.example', 'München', 'uploads/company_logos/greengrid.png');
 
 -- 4. Skill-Kategorien
 INSERT INTO skill_group (id, name) VALUES
