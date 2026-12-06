@@ -2,6 +2,12 @@
 
 {% block content %}
 
+    {% if is_own_profile %}
+        <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">
+            Profil bearbeiten
+        </a>
+    {% endif %}
+
     <!-- Freelancer -->
     {% if role == "freelancer" %}
         <section class="profile-header">
