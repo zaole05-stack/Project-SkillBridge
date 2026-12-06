@@ -134,7 +134,6 @@ def register():
             session["role"] = role
 
             flash("Dein Account wurde erfolgreich erstellt!", "success")
-
             return redirect(url_for("set_profile"))
 
     return render_template("register.html", error=error)
@@ -204,6 +203,7 @@ def set_profile():
                 profile_logic.delete_profile_image(file_path)
 
             else:
+                flash("Dein Profil wurde erfolgreich eingerichtet!", "success")
                 return redirect(url_for("dashboard"))
             
     return render_template("set_profile.html", role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, error=error, profile_data=None, selected_skill_ids=[], freelancer_skills=[])
@@ -602,7 +602,8 @@ def edit_profile():
             else:
                 if old_image_path and old_image_path != image_path:
                     profile_logic.delete_old_profile_image(old_image_path, app.config["UPLOAD_FOLDER"])
-                
+
+                flash("Dein Profil wurde erfolgreich aktualisiert!", "success")
                 return redirect(url_for("profile"))
 
     return render_template("edit_profile.html", profile_data=profile_data, role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, selected_skill_ids=selected_skill_ids, freelancer_skills=freelancer_skills, error=error)

@@ -14,6 +14,13 @@
         {% include "parts/sidebar.html" %}
 
         <main class="content">
+
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <div class="alert alert-{{ category }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
             {% block content %}{% endblock %}
         </main>
     </div>

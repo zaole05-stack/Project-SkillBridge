@@ -18,6 +18,12 @@
         </header>
     {% endif %}
 
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ category }}" role="alert">
+        {{ message }}
+    </div>
+    {% endfor %}
+    
     {% if error %}
         <p class="error">{{ error }}</p>
     {% endif %}
