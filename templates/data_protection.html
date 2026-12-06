@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Data Protection | SkillBridge{% endblock %}
+
+{% block content %}
+    <div class="container py-4">
+        <article class="card rounded-4 shadow-sm p-3 p-md-4">
+            <h1 class="h3 mb-2">Datenschutzerklärung</h1>
+            <p class="text-body-secondary mb-0">Entwurf für die lokale Prüfungsdemo von SkillBridge</p>
+
+            <h2 class="h5 mt-4 mb-2">Verantwortlicher und Kontakt</h2>
+
+            <p>
+                [Vollständiger Name und Postanschrift des Verantwortlichen oder der gemeinsam Verantwortlichen]<br>
+                [E-Mail-Adresse für Datenschutzanfragen und Anträge auf Auskunft, Berichtigung oder Löschung]
+            </p>
+
+            <h2 class="h5 mt-4 mb-2">Zweck und Geltungsbereich</h2>
+
+            <p>
+                SkillBridge ist ein kostenloses Studienprojekt der Projektgruppe StudyBees an der
+                Hochschule für Wirtschaft und Recht Berlin. Die Anwendung dient dazu, eine Plattform
+                für die Zusammenarbeit von Freelancern und Unternehmen im Rahmen einer Prüfungsleistung
+                zu erproben und vorzuführen. Der Zugang ist auf ausgewählte Studierende und Lehrende
+                beschränkt. Die Anwendung läuft lokal auf den Geräten der teilnehmenden Personen.
+                Neben vorbereiteten Testdaten können Angaben aus selbst erstellten Konten und
+                Profilen verarbeitet werden.
+            </p>
+
+            <h2 class="h5 mt-4 mb-2">Welche Daten wir wofür verarbeiten</h2>
+
+            <div class="table-responsive">
+                <table class="table align-top">
+                    <thead>
+                        <tr>
+                            <th scope="col">Funktion</th>
+                            <th scope="col">Daten und Zweck</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="fw-semibold">Registrierung und Anmeldung</th>
+                            <td>
+                                Für ein eigenes Konto sind E-Mail-Adresse, Passwort und die Auswahl
+                                der Rolle als Freelancer oder Unternehmen erforderlich. Die App
+                                verwendet diese Angaben, um ein Konto anzulegen, die Anmeldung zu
+                                prüfen und die Funktionen für die jeweilige Rolle bereitzustellen.
+                                Das Passwort wird als Hash in der lokalen Datenbank gespeichert.
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="fw-semibold">Profile und Projekte</th>
+                            <td>
+                                Je nach Rolle und Eingabe verarbeitet die App etwa Name oder
+                                Anzeigename, Kontaktdaten, Anschrift oder Standort, Berufs- und
+                                Portfolioangaben, Fähigkeiten und Profilbild. Bei Projektangeboten
+                                kommen die eingegebenen Angaben zur Firma und zum Projekt hinzu.
+                                Diese Daten werden verwendet, um Profile und Projekte darzustellen
+                                und auffindbar zu machen.
+                                [Pflichtfelder je Rolle und Folgen fehlender Angaben ergänzen.]
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="fw-semibold">Suche und Vorschläge</th>
+                            <td>
+                                Suchbegriffe und Filter werden zur Anzeige passender Projekte oder
+                                Freelancer-Profile verwendet. Die Suche kann ähnlich geschriebene
+                                Begriffe berücksichtigen. Vorschläge orientieren sich am Erstellungsdatum.
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="fw-semibold">Bewerbungen und Chat</th>
+                            <td>
+                                Die mit einer Bewerbung übermittelten Angaben, ihre Zuordnung zu
+                                Konto und Projekt sowie Chatnachrichten und die beteiligten Konten
+                                werden verarbeitet, damit Nutzer sich bewerben und in der App
+                                miteinander kommunizieren können.
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="fw-semibold">Lokaler Betrieb</th>
+                            <td>
+                                Beim Aufruf verarbeitet der lokale Webserver technisch erforderliche
+                                Verbindungsdaten wie die IP-Adresse. Soweit bei der Ausführung
+                                Zugriffs- oder Fehlerprotokolle anfallen, verbleiben diese auf dem
+                                Gerät, auf dem die App läuft.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                <strong>Rechtsgrundlagen</strong><br>
+                [Je Zweck die zutreffende Rechtsgrundlage nach Art. 6 Abs. 1 DSGVO und bei Art. 6
+                Abs. 1 Buchstabe f das konkrete berechtigte Interesse ergänzen. Die Rechtsgrundlagen
+                hängen insbesondere davon ab, wer für die Verarbeitung verantwortlich ist und
+                welche Angaben für die Prüfungsdemo erforderlich sind.]
+            </p>
+
+            <h2 class="h5 mt-4 mb-2">Wer Daten sehen kann</h2>
+
+            <p>
+                Innerhalb der Anwendung können angemeldete Unternehmen Freelancer-Profile einsehen.
+                Angemeldete Freelancer können Projekte von Unternehmen einsehen. Bewerbungen und
+                Nachrichten sind für die Kommunikation mit den jeweils beteiligten Konten bestimmt.
+            </p>
+
+            <p>
+                [Ergänzen, welche Profilfelder für die andere Rolle tatsächlich sichtbar sind und
+                wer für Betrieb oder Prüfung Zugriff auf Bewerbungen, Chats und die lokalen Dateien
+                hat. Falls mehrere Nutzer dieselbe lokale Instanz verwenden, den tatsächlichen
+                Zugriffsweg beschreiben.]
+            </p>
+
+            <p>
+                Die App speichert Daten in der lokalen SQLite-Datenbank und legt hochgeladene
+                Profilbilder lokal ab. Der Betrieb erfolgt ohne externe Hosting-, Analyse- oder
+                Kommunikationsdienste. Bilder und Schriftarten werden aus den mitgelieferten
+                Projektdateien geladen.
+            </p>
+
+            <h2 class="h5 mt-4 mb-2">Sitzung und Darstellung</h2>
+
+            <p>
+                Die App verwendet eine Flask-Sitzung, um das angemeldete Konto und seine Rolle
+                während der Nutzung zuzuordnen. Die Auswahl zwischen heller und dunkler Darstellung
+                wird in der Sitzung gespeichert. Beim Abmelden beendet die App die Anmeldesitzung.
+                [Speicherdauer des Sitzungs-Cookies im Browser ergänzen.]
+            </p>
+
+            <h2 class="h5 mt-4 mb-2">Speicherdauer und Löschung</h2>
+
+            <p>
+                Konten, Profile, Uploads, Bewerbungen und Nachrichten verbleiben in den lokalen
+                Projektdateien, bis sie aus der jeweiligen Installation entfernt werden.
+                [Löschzeitpunkt oder Kriterien für diese Daten sowie gegebenenfalls für lokale
+                Protokolle und Kopien ergänzen.]
+            </p>
+
+            <p>
+                Für Löschanfragen kannst du dich an die oben genannte Kontaktstelle wenden.
+                Die Anwendung bietet derzeit keine Schaltfläche zur eigenständigen Kontolöschung.
+                [Zuständigkeit und Ablauf für die Bearbeitung von Löschanfragen für lokale
+                Installationen ergänzen.]
+            </p>
+
+            <h2 class="h5 mt-4 mb-2">Deine Datenschutzrechte</h2>
+
+            <p>
+                Du kannst nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung sowie die
+                Einschränkung der Verarbeitung verlangen. Je nach Voraussetzungen hast du außerdem
+                ein Recht auf Datenübertragbarkeit oder Widerspruch. Beruht eine Verarbeitung auf
+                deiner Einwilligung, kannst du diese mit Wirkung für die Zukunft widerrufen.
+                Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an
+                deinem gewöhnlichen Aufenthaltsort, deinem Arbeitsplatz oder am Ort des vermuteten
+                Verstoßes.
+            </p>
+        </article>
+    </div>
+{% endblock %}
