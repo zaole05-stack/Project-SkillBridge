@@ -52,27 +52,23 @@
             </section>
 
             <section class="card rounded-4 shadow-sm p-3 p-md-4" aria-labelledby="legal-heading">
-                <h2 class="h5 mb-3" id="legal-heading">Datenschutz und Impressum</h2>
+                 <h2 class="h5 mb-3" id="legal-heading">Datenschutz und Impressum</h2>
 
-                <ul class="list-group">
-                    {% for label, url in [
-                        ('Datenschutz', datenschutz_url|default(none)),
-                        ('Impressum', impressum_url|default(none))
-                    ] %}
-                        {% if url %}
-                            <li class="list-group-item p-0">
-                                <a class="d-block px-3 py-2 link-body-emphasis" href="{{ url }}">
-                                    {{ label }}
-                                </a>
-                            </li>
-                        {% else %}
-                            <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
-                                {{ label }}
-                                <span class="small text-body-secondary">In Vorbereitung</span>
-                            </li>
-                        {% endif %}
-                    {% endfor %}
-                </ul>
+            <ul class="list-group">
+                <li class="list-group-item p-0">
+                    <a class="d-block px-3 py-2 link-body-emphasis"
+                    href="{{ datenschutz_url }}">
+                        Datenschutzerklärung
+                    </a>
+                </li>
+
+                <li class="list-group-item p-0">
+                    <a class="d-block px-3 py-2 link-body-emphasis"
+                    href="{{ impressum_url }}">
+                        Impressum
+                    </a>
+                </li>
+            </ul>
             </section>
         </div>
     </div>
