@@ -480,7 +480,21 @@ def settings():
 
         return redirect(url_for("settings"), code=303)
 
-    return render_template("settings.html")
+    return render_template(
+        "settings.html",
+        datenschutz_url=url_for("datenschutz"),
+        impressum_url=url_for("impressum"),
+    )
+
+
+@app.route("/datenschutz")
+def datenschutz():
+    return render_template("datenschutz.html")
+
+
+@app.route("/impressum")
+def impressum():
+    return render_template("impressum.html")
 
 @app.route("/profile")
 @app.route("/profile/<int:user_id>")
