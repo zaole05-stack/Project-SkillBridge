@@ -1,9 +1,8 @@
 import hashlib
 import secrets
 
-from flask import Blueprint
+from flask import Blueprint, jsonify, request
 
-import db
 from db import get_db_con
 from project_logic import eigene_projekte
 
@@ -29,20 +28,49 @@ def create_api_key(company_id):
     db.commit()
     return api_key
 
-def get_company_id_from_api_key(api_key):
-    db = get_db_con()
+
+def check_api_key():
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer "):
+        return None
+
+    api_key = auth_header.removeprefix("Bearer ").strip()
     key_hash = hash_key(api_key)
+
+    db = get_db_con()
     result = db.execute(
         "SELECT company_id FROM api_key WHERE key_hash = ?", (key_hash,)
     ).fetchone()
+
     if result:
         return result[0]
     return None
 
-
-def get_company_projects(api_key):
-    company_id = get_company_id_from_api_key(api_key)
+@external_api.route("/api/projects", methods=["GET"])
+def company_projects():
+    company_id = check_api_key()
     if company_id is None:
-        return None
-    return eigene_projekte(company_id)
+        return jsonify({"error": "Ungueltiger API Key"}), 401
 
+    projekte = eigene_projekte(company_id, "")
+    projekt_liste = [dict(projekt) for projekt in projekte]
+    return jsonify({"projects": projekt_liste}), 200
+
+@external_api.route("/api/projects", methods=["POST"])
+def create_project():
+    company_id = check_api_key()
+    if company_id is None:
+        return jsonify({"error": "Ungueltiger oder fehlender API Key"}), 401
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data.get("title") or not data.get("description"):
+        return jsonify({"error": "Titel und Beschreibung sind erforderlich"}), 400
+
+    db = get_db_con()
+    cursor = db.execute(
+        "INSERT INTO project (company_id, title, description) VALUES (?, ?, ?)",
+        (company_id, data["title"].strip(), data["description"].strip()),
+    )
+    db.commit()
+
+    return jsonify({"message": "Projekt erstellt", "project_id": cursor.lastrowid}), 201
