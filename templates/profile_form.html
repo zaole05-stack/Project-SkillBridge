@@ -9,7 +9,8 @@
             type="text" 
             id="display_name"
             name="display_name" 
-            placeholder="Vor- und Nachname" 
+            placeholder="Vor- und Nachname"
+            value="{{ profile_data.display_name if profile_data else '' }}" 
             required
         >
         <label for="job_title">Berufsbezeichnung</label>
@@ -18,6 +19,7 @@
             id="job_title"
             name="job_title" 
             placeholder="Berufsbezeichnung" 
+            value="{{ profile_data.job_title if profile_data else '' }}"
             required
         >
     {% elif role == "company" %}
@@ -27,6 +29,7 @@
             id="company_name"
             name="company_name" 
             placeholder="Name des Unternehmens" 
+            value="{{ profile_data.company_name if profile_data else '' }}"
             required
         >
         
@@ -34,7 +37,13 @@
         <select id="industry" name="industry" required>
             <option value="">Bitte Branche auswählen</option>
             {% for industry in industries %}
-                <option value="{{ industry }}">{{ industry }}</option>
+                <option value="{{ industry }}"
+                    {% if profile_data and profile_data.industry == industry %}
+                        selected
+                    {% endif %}
+                >
+                    {{ industry }}
+                </option>
             {% endfor %}
         </select>
 
@@ -47,6 +56,7 @@
         name="city"
         placeholder="Stadt eingeben"
         list="cities"
+        value="{{ profile_data.city if profile_data else '' }}"
         required
     >
     <datalist id="cities">
@@ -73,16 +83,23 @@
         rows="5"
         maxlength="2000"
         placeholder="Beschreibung eingeben"
-    ></textarea>
+    >{{ (profile_data.description or '') if profile_data else '' }}</textarea>
 
     {% if role == "freelancer" %}
 
     <label for="availability">Verfügbarkeit</label>
     <select id="availability" name="availability">
         <option value="">Bitte auswählen</option>
-        <option value="available">Verfügbar</option>
-        <option value="limited">Eingeschränkt verfügbar</option>
-        <option value="unavailable">Nicht verfügbar</option>
+
+        <option value="available"
+            {% if profile_data and profile_data.availability == "available" %}selected{% endif %}
+        >Verfügbar</option>
+        <option value="limited"
+            {% if profile_data and profile_data.availability == "limited" %}selected{% endif %}
+        >Eingeschränkt verfügbar</option>
+        <option value="unavailable"
+            {% if profile_data and profile_data.availability == "unavailable" %}selected{% endif %}
+        >Nicht verfügbar</option>
     </select>
 
     <label for="weekly_capacity">Wochenkapazität (Stunden)</label>
@@ -94,6 +111,7 @@
         max="168"
         step="1"
         placeholder="z. B. 20"
+        value="{{ profile_data.weekly_capacity if profile_data and profile_data.weekly_capacity is not none else '' }}"
     >
 
     <label for="hourly_rate">Stundensatz (€)</label>
@@ -104,10 +122,27 @@
         min="0"
         step="0.01"
         placeholder="z. B. 75"
+        value="{{ '%.2f' | format(profile_data.hourly_rate_cents / 100) if profile_data and profile_data.hourly_rate_cents is not none else '' }}"
     >
 
-    <h3>Fähigkeiten (Skills)</h3>
-    <p>Wähle deine beruflichen Fähigkeiten aus.</p>
+    
+    {% if profile_data %}
+        <section class="profile-skills">
+            <h3>Deine ausgewählten Fähigkeiten</h3>
+
+            {% for skill in freelancer_skills %}
+                <span class="profile-skill">{{ skill.name }}</span>
+            {% else %}
+                <p>Keine Fähigkeiten angegeben.</p>
+            {% endfor %}
+        </section>
+
+        <h3>Fähigkeiten bearbeiten</h3>
+
+    {% else %}
+        <h3>Fähigkeiten (Skills)</h3>
+        <p>Wähle deine beruflichen Fähigkeiten aus.</p>
+    {% endif %}
 
     {% for group, skills in grouped_skills.items() %}
         <details>
@@ -119,6 +154,9 @@
                         id="skill_{{ skill.id }}"
                         name="skills"
                         value="{{ skill.id }}"
+                        {% if skill.id in selected_skill_ids %}
+                            checked
+                        {% endif %}
                     >
                     <label for="skill_{{ skill.id }}">
                         {{ skill.name }}
@@ -136,10 +174,41 @@
         id="website"
         name="website"
         placeholder="https://www.beispiel.de"
+        value="{{ (profile_data.website or '') if profile_data else '' }}"
     >
 
     {% endif %}
     
+    {% if profile_data %}
+
+        {% if role == "freelancer" %}
+            {% set current_image = profile_data.profile_image %}
+        {% elif role == "company" %}
+            {% set current_image = profile_data.logo %}
+        {% endif %}
+
+        {% if current_image %}
+            <img
+                src="{{ url_for('static', filename=current_image) }}"
+                alt="Aktuelles Profilbild"
+                class="profile-image"
+            >
+
+            <div>
+                <input
+                    type="checkbox"
+                    id="remove_profile_image"
+                    name="remove_profile_image"
+                    value="1"
+                >
+                <label for="remove_profile_image">
+                    Aktuelles Bild entfernen
+                </label>
+            </div>
+        {% endif %}
+
+    {% endif %}
+
     <label for="profile_image">
         {% if role == "freelancer" %}
             Profilbild
