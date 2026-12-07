@@ -93,7 +93,7 @@ CREATE TABLE application (
     freelancer_id INTEGER NOT NULL,
     project_id INTEGER NOT NULL,
     cover_letter TEXT,
-    cv_file TEXT NOT NULL,
+    cv_file TEXT,
     status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN('pending','accepted','rejected','withdrawn')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

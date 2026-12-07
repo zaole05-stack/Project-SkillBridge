@@ -19,7 +19,11 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import db
 import profile_logic
 import project_logic
+import application_logic
 from fuzzy_search import fuzzy_search
+from flask_wtf import FlaskForm
+from wtforms import TextAreaField
+from wtforms.validators import DataRequired, Length
 
 
 
@@ -466,20 +470,55 @@ def project_new():
         skill_gruppen=skill_gruppen,
     )
 
-@app.route("/project_detail/<int:project_id>")
+
+@app.route("/project_detail/<int:project_id>", methods=["GET", "POST"])
 @login_required
 @profile_required
 def project_detail(project_id):
-    project = project_logic.project_after_id(project_id)
+    ist_freelancer = session["role"] == "freelancer"
 
+    if request.method == "POST" and not ist_freelancer:
+        abort(403)
+
+    project = project_logic.project_after_id(project_id)
     if project is None:
         abort(404)
 
-    return render_template("project_details.html", project=project)
+    user_id = session["user_id"]
+    formular = FlaskForm()
+    anschreiben = ""
+    fehler = None
 
+    if request.method == "POST":
+        if project["status"] != "open":
+            abort(409, description="Dieses Projekt nimmt aktuell keine Bewerbungen an.")
 
+        if not formular.validate_on_submit():
+            abort(400, description="Bitte lade die Seite neu und sende die Bewerbung erneut.")
 
+        anschreiben = request.form.get("cover_letter", "").strip()
 
+        if not anschreiben:
+            fehler = "Schreib einen kurzen Bewerbungstext."
+        elif len(anschreiben) > 1000:
+            fehler = "Das Anschreiben darf höchstens 1.000 Zeichen lang sein."
+        else:
+            application_logic.save_application(user_id, project_id, anschreiben)
+            return redirect(url_for("project_detail", project_id=project_id), code=303)
+
+    schon_beworben = ist_freelancer and application_logic.has_application(
+        user_id, project_id
+    )
+
+    return render_template(
+        "project_details.html",
+        project=project,
+        ist_freelancer=ist_freelancer,
+        schon_beworben=schon_beworben,
+        formular=formular,
+        anschreiben=anschreiben,
+        fehler=fehler,
+    )
 
 
 
