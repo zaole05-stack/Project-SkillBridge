@@ -2,6 +2,7 @@ BEGIN TRANSACTION;
 DROP TABLE IF EXISTS message;
 DROP TABLE IF EXISTS conversation;
 DROP TABLE IF EXISTS application;
+DROP TABLE IF EXISTS api_key;
 DROP TABLE IF EXISTS project_skill;
 DROP TABLE IF EXISTS freelancer_skill;
 DROP TABLE IF EXISTS education;

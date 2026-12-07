@@ -93,7 +93,7 @@ CREATE TABLE application (
     freelancer_id INTEGER NOT NULL,
     project_id INTEGER NOT NULL,
     cover_letter TEXT,
-    cv_file TEXT NOT NULL,
+    cv_file TEXT,
     status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN('pending','accepted','rejected','withdrawn')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -161,6 +161,14 @@ CREATE TABLE location (
     plz TEXT NOT NULL,
     bundesland TEXT NOT NULL,
     landkreis TEXT NOT NULL
+);
+CREATE TABLE api_key (
+    id INTEGER PRIMARY KEY,
+    company_id INTEGER NOT NULL UNIQUE,
+    key_hash TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (company_id) REFERENCES company(id) ON DELETE CASCADE
 );
 
 CREATE INDEX idx_location_stadt ON location(stadt);

@@ -16,7 +16,7 @@
         <main class="content">
 
             {% for category, message in get_flashed_messages(with_categories=true) %}
-                <div class="alert alert-{{ category }}" role="alert">
+                <div class="alert alert-{{ category }} mx-3" role="alert">
                     {{ message }}
                 </div>
             {% endfor %}

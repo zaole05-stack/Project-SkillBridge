@@ -1,181 +1,248 @@
 
 <form method="POST" enctype="multipart/form-data">
-
-    <!-- Pflichtfelder -->
-    <h3>Verpflichtende Profilinformationen</h3>
-    {% if role == "freelancer" %}
-        <label for="display_name">Vor- und Nachname</label>
-        <input 
-            type="text" 
-            id="display_name"
-            name="display_name" 
-            placeholder="Vor- und Nachname"
-            value="{{ profile_data.display_name if profile_data else '' }}" 
-            required
-        >
-        <label for="job_title">Berufsbezeichnung</label>
-        <input 
-            type="text" 
-            id="job_title"
-            name="job_title" 
-            placeholder="Berufsbezeichnung" 
-            value="{{ profile_data.job_title if profile_data else '' }}"
-            required
-        >
-    {% elif role == "company" %}
-        <label for="company_name">Name des Unternehmens</label>
-        <input 
-            type="text" 
-            id="company_name"
-            name="company_name" 
-            placeholder="Name des Unternehmens" 
-            value="{{ profile_data.company_name if profile_data else '' }}"
-            required
-        >
-        
-        <label for="industry">Branche</label>
-        <select id="industry" name="industry" required>
-            <option value="">Bitte Branche auswählen</option>
-            {% for industry in industries %}
-                <option value="{{ industry }}"
-                    {% if profile_data and profile_data.industry == industry %}
-                        selected
-                    {% endif %}
-                >
-                    {{ industry }}
-                </option>
-            {% endfor %}
-        </select>
-
-    {% endif %}
-
-    <label for="city">Stadt</label>
-    <input 
-        type="text"
-        id="city"
-        name="city"
-        placeholder="Stadt eingeben"
-        list="cities"
-        value="{{ profile_data.city if profile_data else '' }}"
-        required
-    >
-    <datalist id="cities">
-        {% for city in cities %}
-            <option value="{{ city }}">{{ city }}</option>
-        {% endfor %}
-    </datalist>
-
-    <!-- Oprionale Felder -->
-    <h3>Optionale Profilinformationen</h3>
-    <p>Diese Angaben kannst du auch später ergänzen.</p>
-
-    <label for="description">
-        {% if role == "freelancer" %}
-            Über mich
-        {% elif role == "company" %}
-            Über das Unternehmen
-        {% endif %}
-    </label>
-
-    <textarea
-        id="description"
-        name="description"
-        rows="5"
-        maxlength="2000"
-        placeholder="Beschreibung eingeben"
-    >{{ (profile_data.description or '') if profile_data else '' }}</textarea>
-
-    {% if role == "freelancer" %}
-
-    <label for="availability">Verfügbarkeit</label>
-    <select id="availability" name="availability">
-        <option value="">Bitte auswählen</option>
-
-        <option value="available"
-            {% if profile_data and profile_data.availability == "available" %}selected{% endif %}
-        >Verfügbar</option>
-        <option value="limited"
-            {% if profile_data and profile_data.availability == "limited" %}selected{% endif %}
-        >Eingeschränkt verfügbar</option>
-        <option value="unavailable"
-            {% if profile_data and profile_data.availability == "unavailable" %}selected{% endif %}
-        >Nicht verfügbar</option>
-    </select>
-
-    <label for="weekly_capacity">Wochenkapazität (Stunden)</label>
-    <input
-        type="number"
-        id="weekly_capacity"
-        name="weekly_capacity"
-        min="0"
-        max="168"
-        step="1"
-        placeholder="z. B. 20"
-        value="{{ profile_data.weekly_capacity if profile_data and profile_data.weekly_capacity is not none else '' }}"
-    >
-
-    <label for="hourly_rate">Stundensatz (€)</label>
-    <input
-        type="number"
-        id="hourly_rate"
-        name="hourly_rate"
-        min="0"
-        step="0.01"
-        placeholder="z. B. 75"
-        value="{{ '%.2f' | format(profile_data.hourly_rate_cents / 100) if profile_data and profile_data.hourly_rate_cents is not none else '' }}"
-    >
-
     
-    {% if profile_data %}
-        <section class="profile-skills">
-            <h3>Deine ausgewählten Fähigkeiten</h3>
+    <h3 class="mb-3">
+        Verpflichtende Profilinformationen
+    </h3>
 
-            {% for skill in freelancer_skills %}
-                <span class="profile-skill">{{ skill.name }}</span>
-            {% else %}
-                <p>Keine Fähigkeiten angegeben.</p>
-            {% endfor %}
-        </section>
+    <div class="row g-3 mb-4">
 
-        <h3>Fähigkeiten bearbeiten</h3>
+        {% if role == "freelancer" %}
 
-    {% else %}
-        <h3>Fähigkeiten (Skills)</h3>
-        <p>Wähle deine beruflichen Fähigkeiten aus.</p>
-    {% endif %}
+            <div class="col-md-6">
+                <label for="display_name" class="form-label">Vor- und Nachname</label>
+                <input 
+                    type="text" 
+                    id="display_name"
+                    name="display_name" 
+                    class="form-control"
+                    placeholder="Max Mustermann"
+                    value="{{ profile_data.display_name if profile_data else '' }}" 
+                    required
+                >
+            </div>
 
-    {% for group, skills in grouped_skills.items() %}
-        <details>
-            <summary>{{ group }}</summary>
-            {% for skill in skills %}
-                <div class="skill-option">
-                    <input
-                        type="checkbox"
-                        id="skill_{{ skill.id }}"
-                        name="skills"
-                        value="{{ skill.id }}"
-                        {% if skill.id in selected_skill_ids %}
-                            checked
-                        {% endif %}
-                    >
-                    <label for="skill_{{ skill.id }}">
-                        {{ skill.name }}
-                    </label>
+            <div class="col-md-6">
+                <label for="job_title" class="form-label">Berufsbezeichnung</label>
+                <input 
+                    type="text" 
+                    id="job_title"
+                    name="job_title" 
+                    class="form-control"
+                    placeholder="Softwareentwickler" 
+                    value="{{ profile_data.job_title if profile_data else '' }}"
+                    required
+                >
+            </div>
+        
+        {% elif role == "company" %}
+
+            <div class="col-md-6">
+                <label for="company_name" class="form-label">Name des Unternehmens</label>
+                <input 
+                    type="text" 
+                    id="company_name"
+                    name="company_name"
+                    class="form-control" 
+                    placeholder="Beispiel AG" 
+                    value="{{ profile_data.company_name if profile_data else '' }}"
+                    required
+                >
+            </div>    
+
+            <div class="col-md-6">
+                <label for="industry" class="form-label">
+                    Branche
+                </label>
+                <select id="industry" name="industry" class="form-select" required>
+                    <option value="">Bitte Branche auswählen</option>
+                    {% for industry in industries %}
+                        <option value="{{ industry }}"
+                            {% if profile_data and profile_data.industry == industry %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ industry }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>    
+
+        {% endif %}
+
+        <div class="col-12">
+            <label for="city" class="form-label">Stadt</label>
+            <input 
+                type="text"
+                id="city"
+                name="city"
+                class="form-control"
+                placeholder="Berlin"
+                list="cities"
+                value="{{ profile_data.city if profile_data else '' }}"
+                required
+            >
+
+            <datalist id="cities">
+                {% for city in cities %}
+                    <option value="{{ city }}">{{ city }}</option>
+                {% endfor %}
+            </datalist>
+        </div>
+        
+    </div>
+
+    <hr class="my.4">
+
+
+
+
+    <h3 class="mb-2">
+        Optionale Profilinformationen
+    </h3>
+
+    <p class="text-body-secondary mb-3">Diese Angaben kannst du auch später ergänzen.</p>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">
+            {% if role == "freelancer" %}
+                Über mich
+            {% elif role == "company" %}
+                Über das Unternehmen
+            {% endif %}
+        </label>
+
+        <textarea
+            id="description"
+            name="description"
+            class="form-control"
+            rows="5"
+            maxlength="2000"
+            placeholder="Beschreibung eingeben"
+        >{{ (profile_data.description or '') if profile_data else '' }}</textarea>
+    </div>
+    
+
+    {% if role == "freelancer" %}
+
+        <div class="row g-3 mb-4">
+            <div class="col-12">
+                <label for="availability" class="form-label">
+                    Verfügbarkeit
+                </label>
+                <select id="availability" name="availability" class="form-select">
+                    <option value="">Bitte auswählen</option>
+
+                    <option value="available"
+                        {% if profile_data and profile_data.availability == "available" %}selected{% endif %}
+                    >Verfügbar</option>
+
+                    <option value="limited"
+                        {% if profile_data and profile_data.availability == "limited" %}selected{% endif %}
+                    >Eingeschränkt verfügbar</option>
+                    
+                    <option value="unavailable"
+                        {% if profile_data and profile_data.availability == "unavailable" %}selected{% endif %}
+                    >Nicht verfügbar</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label for="weekly_capacity" class="form-label">Wochenkapazität (Stunden)</label>
+                <input
+                    type="number"
+                    id="weekly_capacity"
+                    name="weekly_capacity"
+                    class="form-control"
+                    min="0"
+                    max="168"
+                    step="1"
+                    placeholder="z. B. 20"
+                    value="{{ profile_data.weekly_capacity if profile_data and profile_data.weekly_capacity is not none else '' }}"
+                >
+            </div>
+
+            <div class="col-md-6">
+                <label for="hourly_rate" class="form-label">Stundensatz (€)</label>
+                <input
+                    type="number"
+                    id="hourly_rate"
+                    name="hourly_rate"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    placeholder="z. B. 75"
+                    value="{{ '%.2f' | format(profile_data.hourly_rate_cents / 100) if profile_data and profile_data.hourly_rate_cents is not none else '' }}"
+                >
+            </div>
+
+        </div>
+    
+        {% if profile_data %}
+            <section class="profile-skills mb-4">
+                <h3 class="mb-3">Deine ausgewählten Fähigkeiten</h3>
+
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in freelancer_skills %}
+                        <span class="profile-skill">{{ skill.name }}</span>
+                    {% else %}
+                        <p>Keine Fähigkeiten angegeben.</p>
+                    {% endfor %}
                 </div>
+            </section>
+
+            <h3 class="mb-3">Fähigkeiten bearbeiten</h3>
+
+        {% else %}
+            <h3 class="mb-2">Fähigkeiten (Skills)</h3>
+            <p class="text-body-secondary mb-3">Wähle deine beruflichen Fähigkeiten aus.</p>
+        {% endif %}
+
+        <div class="mb-4">
+            {% for group, skills in grouped_skills.items() %}
+                <details class="profile-skill-group mb-2">
+                    <summary>{{ group }}</summary>
+
+                    <div class="d-flex flex-wrap gap-3 p-3">
+                        {% for skill in skills %}
+                            <div class="form-check">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="skill_{{ skill.id }}"
+                                    name="skills"
+                                    value="{{ skill.id }}"
+                                    {% if skill.id in selected_skill_ids %}
+                                        checked
+                                    {% endif %}
+                                >
+                                <label
+                                    class="form-check-label"
+                                    for="skill_{{ skill.id }}"
+                                >
+                                    {{ skill.name }}
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                
+                </details>
             {% endfor %}
-        </details>
-    {% endfor %}
+        </div>
 
     {% elif role == "company" %}
 
-    <label for="website">Unternehmenswebsite</label>
-    <input
-        type="url"
-        id="website"
-        name="website"
-        placeholder="https://www.beispiel.de"
-        value="{{ (profile_data.website or '') if profile_data else '' }}"
-    >
+        <div class="mb-4">
+            <label for="website" class="form-label">Unternehmenswebsite</label>
+            <input
+                type="url"
+                id="website"
+                name="website"
+                class="form-control"
+                placeholder="https://www.beispiel.de"
+                value="{{ (profile_data.website or '') if profile_data else '' }}"
+            >
+        </div>
 
     {% endif %}
     
@@ -188,41 +255,52 @@
         {% endif %}
 
         {% if current_image %}
-            <img
-                src="{{ url_for('static', filename=current_image) }}"
-                alt="Aktuelles Profilbild"
-                class="profile-image"
-            >
-
-            <div>
-                <input
-                    type="checkbox"
-                    id="remove_profile_image"
-                    name="remove_profile_image"
-                    value="1"
+            <div class="mb-3">
+                <img
+                    src="{{ url_for('static', filename=current_image) }}"
+                    alt="Aktuelles Profilbild"
+                    class="profile-image mb-3"
                 >
-                <label for="remove_profile_image">
-                    Aktuelles Bild entfernen
-                </label>
+
+                <div class="form-check">
+                    <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="remove_profile_image"
+                        name="remove_profile_image"
+                        value="1"
+                    >
+                    <label
+                        for="remove_profile_image"
+                        class="form-check-label"
+                    >
+                        Aktuelles Bild entfernen
+                    </label>
+                </div>
             </div>
         {% endif %}
 
     {% endif %}
 
-    <label for="profile_image">
-        {% if role == "freelancer" %}
-            Profilbild
-        {% elif role == "company" %}
-            Unternehmenslogo
-        {% endif %}
-    </label>
+    <div class="mb-4">
+        <label for="profile_image" class="form-label">
+            {% if role == "freelancer" %}
+                Profilbild
+            {% elif role == "company" %}
+                Unternehmenslogo
+            {% endif %}
+        </label>
 
-    <input
-        type="file"
-        id="profile_image"
-        name="profile_image"
-        accept="image/jpeg,image/png,image/webp"
-    >
+        <input
+            type="file"
+            id="profile_image"
+            name="profile_image"
+            class="form-control"
+            accept="image/jpeg,image/png,image/webp"
+        >
+    </div>
 
-    <button type="submit">Profil speichern</button>
+    <button type="submit" class="btn btn-primary w-100">
+        Profil speichern
+    </button>
 </form>

@@ -2,16 +2,34 @@
 
 {% block title %}Profil bearbeiten | SkillBridge{% endblock %}
 
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
 {% block content %}
 
-    <h1>Profil bearbeiten</h1>
+    <section class="card p-4 mb-4 mx-3 profile-edit-card">
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+        <h1 class="mb-2">Profil bearbeiten</h1>
 
-    {% include "profile_form.html" %}
+        <p class="text-body-secondary mb-5">
+            Aktualisiere deine Profilinformationen.
+        </p>
 
-    <a href="{{ url_for('profile') }}">Abbrechen</a>
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% include "profile_form.html" %}
+
+        <a href="{{ url_for('profile') }}"
+           class="btn btn-outline-secondary w-100 mt-3">
+            Abbrechen
+        </a>
+
+    </section>
 
 {% endblock %}

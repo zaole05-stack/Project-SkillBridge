@@ -1,12 +1,32 @@
 import os
-from flask import Flask, render_template, redirect, url_for, session, request, abort, flash
-import db
-from fuzzy_search import fuzzy_search
-from werkzeug.security import check_password_hash, generate_password_hash
-from dotenv import load_dotenv
-from functools import wraps
 import sqlite3
-import project_logic, profile_logic
+from functools import wraps
+
+from dotenv import load_dotenv
+from externe_api import create_api_key, externe_api 
+from flask import (
+    Flask,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+from werkzeug.security import check_password_hash, generate_password_hash
+
+import db
+import profile_logic
+import project_logic
+import application_logic
+from fuzzy_search import fuzzy_search
+from flask_wtf import FlaskForm
+from wtforms import TextAreaField
+from wtforms.validators import DataRequired, Length
+
+
+
 
 INDUSTRIES = [
     "Bau & Immobilien",
@@ -29,6 +49,9 @@ load_dotenv() # für Session um den Secret Key aus der .env Datei zu laden
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"] #setzt den Secret Key aus der .env Datei
+
+#API Blueprint registrieren
+app.register_blueprint(externe_api)
 
 # App-Konfiguration
 app.config.from_mapping(
@@ -447,20 +470,55 @@ def project_new():
         skill_gruppen=skill_gruppen,
     )
 
-@app.route("/project_detail/<int:project_id>")
+
+@app.route("/project_detail/<int:project_id>", methods=["GET", "POST"])
 @login_required
 @profile_required
 def project_detail(project_id):
-    project = project_logic.project_after_id(project_id)
+    ist_freelancer = session["role"] == "freelancer"
 
+    if request.method == "POST" and not ist_freelancer:
+        abort(403)
+
+    project = project_logic.project_after_id(project_id)
     if project is None:
         abort(404)
 
-    return render_template("project_details.html", project=project)
+    user_id = session["user_id"]
+    formular = FlaskForm()
+    anschreiben = ""
+    fehler = None
 
+    if request.method == "POST":
+        if project["status"] != "open":
+            abort(409, description="Dieses Projekt nimmt aktuell keine Bewerbungen an.")
 
+        if not formular.validate_on_submit():
+            abort(400, description="Bitte lade die Seite neu und sende die Bewerbung erneut.")
 
+        anschreiben = request.form.get("cover_letter", "").strip()
 
+        if not anschreiben:
+            fehler = "Schreib einen kurzen Bewerbungstext."
+        elif len(anschreiben) > 1000:
+            fehler = "Das Anschreiben darf höchstens 1.000 Zeichen lang sein."
+        else:
+            application_logic.save_application(user_id, project_id, anschreiben)
+            return redirect(url_for("project_detail", project_id=project_id), code=303)
+
+    schon_beworben = ist_freelancer and application_logic.has_application(
+        user_id, project_id
+    )
+
+    return render_template(
+        "project_details.html",
+        project=project,
+        ist_freelancer=ist_freelancer,
+        schon_beworben=schon_beworben,
+        formular=formular,
+        anschreiben=anschreiben,
+        fehler=fehler,
+    )
 
 
 
@@ -474,7 +532,14 @@ def chat():
 @login_required
 @profile_required
 def settings():
-    if request.method == "POST":
+    api_key = None
+    user_id = session.get("user_id")
+    is_company = session["role"] == "company"
+    if request.method == "POST" and request.form.get("action") == "generate_api_key":
+        if is_company:
+            api_key = create_api_key(user_id)
+            flash("Ein neuer API Key wurde erfolgreich generiert.", "success")
+    elif request.method == "POST":
         theme = request.form.get("theme")
 
         if theme in {"light", "dark"}:
@@ -486,6 +551,8 @@ def settings():
         "settings.html",
         datenschutz_url=url_for("datenschutz"),
         impressum_url=url_for("impressum"),
+        api_key=api_key,
+        is_company=is_company,
     )
 
 

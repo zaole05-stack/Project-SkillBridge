@@ -1,117 +1,165 @@
 {% extends "layoutApp.html" %}
 
+{% block title %}Profil | SkillBridge{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
 {% block content %}
 
-    {% if is_own_profile %}
-        <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">
-            Profil bearbeiten
-        </a>
-    {% endif %}
+    <div class="px-3">
+    
+        <section class="profile-header card p-4 mb-4">
 
-    <!-- Freelancer -->
-    {% if role == "freelancer" %}
-        <section class="profile-header">
+            <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
 
-        {% if profile_data.profile_image %}
-            <img 
-                src="{{ url_for('static', filename=profile_data.profile_image) }}" 
-                alt="Profile Image"
-                class="profile-image"
-            >
-        {% endif %}
+                {% if role == "freelancer" %}
+                    {% set image = profile_data.profile_image %}
+                {% elif role == "company" %}
+                    {% set image = profile_data.logo %}
+                {% endif %}
 
-        <h1>{{ profile_data.display_name }}</h1>
-        <h2>{{ profile_data.job_title }}</h2>
-        <p>{{ profile_data.city }}</p>
+                {% if image %}
+                    <img
+                        src="{{ url_for('static', filename=image) }}"
+                        alt="Profilbild"
+                        class="profile-image flex-shrink-0"
+                    >
+                {% endif %}
+
+                <div class="flex-grow-1 text-break">
+                    {% if role == "freelancer" %}
+                        <h1 class="mb-1">{{ profile_data.display_name }}</h1>
+                        <h2 class="fs-5 text-body-secondary">
+                            {{ profile_data.job_title }}
+                        </h2>
+                    {% elif role == "company" %}
+                        <h1 class="mb-1">{{ profile_data.company_name }}</h1>
+                        <h2 class="fs-5 text-body-secondary">
+                            {{ profile_data.industry }}
+                        </h2>
+                    {% endif %}
+
+                    <p class="text-body-secondary mb-0">
+                        {{ profile_data.city }}
+                    </p>
+                </div>
+
+                {% if is_own_profile %}
+                    <a href="{{ url_for('edit_profile') }}"
+                    class="btn btn-outline-secondary">
+                        Profil bearbeiten
+                    </a>
+                {% endif %}
+
+            </div>
 
         </section>
 
-        <section class="profile-description">
-            <h3>Über mich</h3>
-            <p>{{ profile_data.description or "Keine Beschreibung vorhanden." }}</p>
+        <section class="profile-description card p-4 mb-4">
+            <h3 class="mb-3">
+                {% if role == "freelancer" %}
+                    Über mich
+                {% elif role == "company" %}
+                    Über das Unternehmen
+                {% endif %}
+            </h3>
+
+            <p class="mb-0 text-break">{{ profile_data.description or "Keine Beschreibung vorhanden." }}</p>
         </section>
 
-        <section class="profile-details">
-            <h3>Verfügbarkeit</h3>
+
+        <!-- Freelancer -->
+        {% if role == "freelancer" %}
             
-            {% if profile_data.availability == "available" %}
-                <p>Verfügbar</p>
-            {% elif profile_data.availability == "limited" %}
-                <p>Eingeschränkt verfügbar</p>
-            {% elif profile_data.availability == "unavailable" %}
-                <p>Nicht verfügbar</p>
-            {% else %}
-                <p>Keine Angabe</p>
-            {% endif %}
-          
-            <h3>Wochenkapazität</h3>
+            <section class="profile-details card p-4 mb-4">
+                <h3 class="mb-4">Berufliche Informationen</h3>
 
-            {% if profile_data.weekly_capacity is not none %}
-                <p>{{ profile_data.weekly_capacity }} Stunden</p>
-            {% else %}
-                <p>Keine Angabe</p>
-            {% endif %}
+                <div class="row g-4">
 
-            <h3>Stundensatz</h3>
+                    <div class="col-lg-4">
+                        <h4 class="fs-6 text-body-secondary">Verfügbarkeit</h4>
 
-            {% if profile_data.hourly_rate_cents is not none %}
-                <p>{{ "%.2f" | format(profile_data.hourly_rate_cents / 100) }} €</p>
-            {% else %}
-                <p>Keine Angabe</p>
-            {% endif %}
+                        {% if profile_data.availability == "available" %}
+                            <p class="text-success fw-semibold mb-0">Verfügbar</p>
+                        {% elif profile_data.availability == "limited" %}
+                            <p class="text-warning-emphasis fw-semibold mb-0">
+                                Eingeschränkt verfügbar
+                            </p>
+                        {% elif profile_data.availability == "unavailable" %}
+                            <p class="text-danger fw-semibold mb-0">Nicht verfügbar</p>
+                        {% else %}
+                            <p class="text-body-secondary mb-0">Keine Angabe</p>
+                        {% endif %}
+                    </div>
 
-        </section>
+                    <div class="col-lg-4">
+                        <h4 class="fs-6 text-body-secondary">Wochenkapazität</h4>
 
-        <section class="profile-skills">
-            <h3>Fähigkeiten</h3>
+                        {% if profile_data.weekly_capacity is not none %}
+                            <p class="fs-5 fw-semibold mb-0">
+                                {{ profile_data.weekly_capacity }} Stunden
+                            </p>
+                        {% else %}
+                            <p class="text-body-secondary mb-0">Keine Angabe</p>
+                        {% endif %}
+                    </div>
 
-            {% for skill in skills %}
-                <span class="profile-skill">{{ skill.name }}</span>
-            {% else %}
-                <p>Keine Fähigkeiten angegeben.</p>
-            {% endfor %}
+                    <div class="col-lg-4">
+                        <h4 class="fs-6 text-body-secondary">Stundensatz</h4>
 
-        </section>
-    
+                        {% if profile_data.hourly_rate_cents is not none %}
+                            <p class="fs-5 fw-semibold mb-0">
+                                {{ "%.2f" | format(profile_data.hourly_rate_cents / 100) }} €
+                            </p>
+                        {% else %}
+                            <p class="text-body-secondary mb-0">Keine Angabe</p>
+                        {% endif %}
+                    </div>
 
-    <!-- Unternehmen -->
-    {% elif role == "company" %}
+                </div>
+            </section>
 
-        <section class="profile-header">
-        
-        {% if profile_data.logo %}
-            <img 
-                src="{{ url_for('static', filename=profile_data.logo) }}" 
-                alt="Unternehmenslogo"
-                class="profile-image"
-            >
+            <section class="profile-skills card p-4 mb-4">
+                <h3 class="mb-3">Fähigkeiten</h3>
+
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in skills %}
+                        <span class="profile-skill">{{ skill.name }}</span>
+                    {% else %}
+                        <p class="text-body-secondary mb-0">
+                            Keine Fähigkeiten angegeben.
+                        </p>
+                    {% endfor %}
+                </div>
+            </section>
+
+        <!-- Unternehmen -->
+        {% elif role == "company" %}
+
+            <section class="profile-details card p-4 mb-4">
+                <h3 class="mb-3">Unternehmenswebsite</h3>
+
+                {% if profile_data.website %}
+                    <a
+                        href="{{ profile_data.website }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-break"
+                    >
+                        {{ profile_data.website }}
+                    </a>
+                {% else %}
+                    <p class="text-body-secondary mb-0">
+                        Keine Website angegeben.
+                    </p>
+                {% endif %}
+            </section>
+
         {% endif %}
-
-        <h1>{{ profile_data.company_name }}</h1>
-        <h2>{{ profile_data.industry }}</h2>
-        <p>{{ profile_data.city }}</p>
-
-        </section>
-
-        <section class="profile-description">
-            <h3>Über das Unternehmen</h3>
-            <p>{{ profile_data.description or "Keine Beschreibung vorhanden." }}</p>
-        </section>
-
-        <section class="profile-details">
-            <h3>Website</h3>
-            {% if profile_data.website %}
-                <a  href="{{ profile_data.website }}" 
-                    target="_blank">
-                    {{ profile_data.website }}
-                </a>
-            {% else %}
-                <p>Keine Website angegeben</p>
-            {% endif %}
-
-        </section>
-
-    {% endif %}
     
-
+    </div>
+    
 {% endblock %}
