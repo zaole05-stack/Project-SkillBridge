@@ -37,3 +37,12 @@
 .profile-description p {
     white-space: pre-wrap;
 }
+
+.profile-edit-card .btn-primary {
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-bg: #054550;
+    --bs-btn-hover-border-color: #054550;
+    --bs-btn-active-bg: #043943;
+    --bs-btn-active-border-color: #043943;
+}
