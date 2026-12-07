@@ -33,3 +33,7 @@
     border: 1px solid var(--bs-border-color);
     display: block;
 }
+
+.profile-description p {
+    white-space: pre-wrap;
+}
