@@ -3,35 +3,49 @@
 {% block title %}Profil einrichten | SkillBridge{% endblock %}
 
 {% block head %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/setprofilestyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
 {% endblock %}
 
-{% block body %}
+{% block body_class %}auth-body{% endblock %}
 
-    {% if role == "freelancer" %}
-        <header>
-            <h1>Freelancer | Profil einrichten | SkillBridge</h1>
-        </header>
-    {% elif role == "company" %}
-        <header>
-            <h1>Unternehmen | Profil einrichten | SkillBridge</h1>
-        </header>
-    {% endif %}
+{% block body %}
+<main class="auth-card profile-setup-card">
+
+    <div class="auth-brand mb-4">
+        <img
+            src="{{ url_for('static', filename='img/SkillBridge_logo.png') }}"
+            alt="SkillBridge-Logo"
+            class="auth-logo"
+        >
+        <p class="mb-0">SkillBridge</p>
+    </div>
+
+    <h1 class="text-center">Profil einrichten</h1>
+
+    <p class="text-center text-body-secondary mb-5">
+        {% if role == "freelancer" %}
+            Vervollständige dein Profil als Freelancer.
+        {% elif role == "company" %}
+            Vervollständige dein Profil als Unternehmen.
+        {% endif %}
+    </p>
 
     {% for category, message in get_flashed_messages(with_categories=true) %}
-    <div class="alert alert-{{ category }}" role="alert">
-        {{ message }}
-    </div>
+        <div class="alert alert-{{ category }}" role="alert">
+            {{ message }}
+        </div>
     {% endfor %}
     
     {% if error %}
-        <p class="error">{{ error }}</p>
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
     {% endif %}
 
     {% include "profile_form.html" %}
 
-    <form method="POST" action="{{ url_for('logout') }}">
-        <button type="submit">Abbrechen & abmelden</button>
+    <form method="POST" action="{{ url_for('logout') }}" class="mt-3">
+        <button type="submit" class="btn btn-outline-secondary w-100">Abbrechen & abmelden</button>
     </form>
 
+</main>
 {% endblock %}

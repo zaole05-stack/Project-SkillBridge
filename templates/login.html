@@ -3,42 +3,57 @@
 {% block title %}Anmelden | SkillBridge{% endblock %}
 
 {% block head %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/loginstyle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
 {% endblock %}
 
-{% block body %}
-<main>
-    <p>SkillBridge</p>
+{% block body_class %}auth-body{% endblock %}
 
-    <h1>Willkommen</h1>
-    <p>Bitte melde dich mit deinem Konto an</p>
+{% block body %}
+<main class="auth-card">
+    <div class="auth-brand mb-4">
+        <img
+            src="{{ url_for('static', filename='img/SkillBridge_logo.png') }}"
+            alt="SkillBridge-Logo"
+            class="auth-logo"
+        >
+        <p class="mb-0">SkillBridge</p>
+    </div>
+
+    <h1 class="text-center">Willkommen</h1>
+    <p class="text-center text-body-secondary mb-4">Bitte melde dich mit deinem Konto an.</p>
 
     {% if error %}
-        <p class="error">{{ error }}</p>
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
     {% endif %}
 
     <form method="post">
-        <label for="email">E-Mail-Adresse</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="max.mustermann@email.com"
-            required
-        >
+        <div class="mb-3">
+            <label for="email" class="form-label">E-Mail-Adresse</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="max.mustermann@email.com"
+                required
+            >
+        </div>
+        
+        <div class="mb-4">
+            <label for="password" class="form-label">Passwort</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                required
+            >
+        </div>
 
-        <label for="password">Passwort</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            required
-        >
-
-        <button type="submit">Anmelden</button>
+        <button type="submit" class="btn btn-primary w-100">Anmelden</button>
     </form>
     
-    <p>Noch kein Konto? 
+    <p class="text-center mt-4 mb-0">Noch kein Konto? 
         <a href="{{ url_for('register') }}">Jetzt registrieren</a>
     </p>
 </main>

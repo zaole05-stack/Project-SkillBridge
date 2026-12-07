@@ -1,0 +1,48 @@
+/* Styling für Profileinrichtung, Profilansicht und Profilbearbeitung */
+
+/* breitere Karte für Profileinrichtung */
+.auth-card.profile-setup-card {
+    max-width: 52rem;
+}
+
+/* Skills und Skill-Groups */
+.profile-skill-group summary {
+    padding: 0.75rem 1rem;
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+}
+
+.profile-skill-group[open] summary {
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.profile-skill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    font-size: 0.875rem;
+}
+
+.profile-image {
+    width: 8rem;
+    height: 8rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid var(--bs-border-color);
+    display: block;
+}
+
+.profile-description p {
+    white-space: pre-wrap;
+}
+
+.profile-edit-card .btn-primary {
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-bg: #054550;
+    --bs-btn-hover-border-color: #054550;
+    --bs-btn-active-bg: #043943;
+    --bs-btn-active-border-color: #043943;
+}
