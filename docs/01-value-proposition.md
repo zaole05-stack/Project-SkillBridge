@@ -1,64 +1,64 @@
 [← Documentation Home](README.md)
 
-# Value Proposition
+# Value Proposition: SkillBridge
 
-## Target Users and Their Problems
+## 1. Hinführung zum Projekt
 
-A platform serves two distinct user groups, each with their own needs and motivations.
+Viele kleine und mittelständische Unternehmen (KMU) haben IT-Vorhaben, für die ihnen intern das Personal oder das passende Spezialwissen fehlt. Eine Festanstellung lohnt sich für solche zeitlich begrenzten Aufgaben oft nicht, zumal Unternehmen bei der aktuellen Lage am Arbeitsmarkt vorsichtiger investieren. Es wird deshalb immer üblicher, externe Fachkräfte projektweise zu beauftragen. Auf der anderen Seite gibt es viele selbstständige IT-Fachkräfte, die genau solche Projekte suchen, aber einen großen Teil ihrer Zeit mit Akquise und Bewerbungen verbringen statt mit ihrer eigentlichen Arbeit.
 
-### Demand Side: Unternehmen (KMU)
+Beide Seiten brauchen also einander, finden aber nur mühsam zueinander: Projekte sind über viele Kanäle verstreut, Anforderungen und Budgets bleiben oft unklar, und Suche und Auswahl kosten auf beiden Seiten viel Zeit. Daraus ergibt sich unsere Design Challenge:
 
-Unternehmen, die professionelle Freelancer für konkrete IT-Projekte suchen. Sie wollen ihre IT-Projekte umsetzen und dabei Ressourcen sparen, ohne jemanden langfristig einzustellen.
+> **Wie können wir IT-Freelancern und KMU helfen, mit weniger Aufwand zueinanderzufinden?**
 
-Probleme:
-- Schwierigkeit, passende Freelancer zu finden
-- unpassende und/oder unqualifizierte Bewerbungen
-- hoher Zeitaufwand für Suche und Auswahl
-- Unsicherheit über Qualität und Zuverlässigkeit
-- unklare Preise und Verfügbarkeiten
+Unsere Antwort darauf ist **SkillBridge**, eine Web-App, die als Vermittlungsplattform beide Gruppen zusammenbringt. Unternehmen veröffentlichen Projekte mit klaren Anforderungen, Budget und Frist. Freelancer präsentieren sich mit einem Profil, finden passende Projekte und bewerben sich direkt. Beide Seiten kommunizieren anschließend über die Plattform.
 
-> "Ich wünsche mir eine zentrale Lösung, auf der ich Projekte veröffentlichen, qualifizierte Bewerbungen vergleichen und geeignete Freelancer kontaktieren kann."
+Die folgenden Abschnitte beschreiben, für wen wir SkillBridge bauen, welche Probleme diese Nutzer haben und wie die Plattform sie löst. Grundlage sind unsere [Personas](product-discovery/02-users-problems.md) und die beiden Value Proposition Canvases aus der [Product Discovery](product-discovery/03-solution-elements.md).
 
-Persona: [Unternehmen](product-discovery/02-users-problems.md)
+## 2. Zielgruppen und ihre Probleme
 
-### Supply Side: Freelancer
+SkillBridge ist eine zweiseitige Plattform: Sie funktioniert nur, wenn sowohl Unternehmen als auch Freelancer einen klaren Nutzen davon haben.
 
-Selbstständige IT-Fachkräfte, die neue Projekte und Auftraggeber finden möchten. Unsere Persona ist Peter Silie, der vor allem für KMU arbeitet. Er bietet seine Fähigkeiten für einzelne Projekte an und will flexibel bleiben, aber regelmäßig Aufträge zu einer marktüblichen Vergütung bekommen.
+### Nachfrageseite: Unternehmen (KMU)
 
-Probleme:
-- schwieriger Zugang zu neuen Kunden
-- unklare Anforderungen und intransparente Vergütung
-- zeitaufwendige Bewerbungen
-- hohe Konkurrenz
-- schwer, den Überblick über Projekte und Bewerbungen zu behalten
+Die erste Zielgruppe sind Unternehmen, die für ein konkretes IT-Projekt vorübergehend Unterstützung brauchen. Sie wollen ihr Projekt im geplanten Zeit- und Budgetrahmen umsetzen, ohne dafür jemanden langfristig einzustellen. Dazu müssen sie ein Projekt ausschreiben, die Anforderungen festlegen, Bewerbungen vergleichen und sich für einen Kandidaten entscheiden.
 
-> "Ich suche eine zentrale Anlaufstelle, auf der ich passende Projekte finden, mich unkompliziert bewerben und mit dem Auftraggeber kommunizieren kann. Ich schätze meine Flexibilität möchte aber weniger Zeit mit Akquise und mehr Zeit mit meiner eigentlichen Arbeit verbringen."
+Genau dieser Weg ist heute mühsam. Passende Freelancer sind schwer zu finden, gleichzeitig gehen viele unpassende oder unqualifizierte Bewerbungen ein. Suche und Auswahl kosten viel Zeit, und oft bleibt unklar, wie gut und zuverlässig jemand arbeitet, was er kostet und wann er verfügbar ist. Was sich Unternehmen stattdessen wünschen, ist ein schneller Zugang zu qualifizierten Fachkräften und Transparenz über deren Kompetenzen, Erfahrung und Preise.
 
-Persona: [Freelancer](product-discovery/02-users-problems.md)
+> „Ich wünsche mir eine zentrale Lösung, auf der ich Projekte veröffentlichen, qualifizierte Bewerbungen vergleichen und geeignete Freelancer kontaktieren kann."
 
-## Our Platform Solution
+### Angebotsseite: Freelancer
 
-SkillBridge ist eine Vermittlungsplattform für IT-Projekte. Unternehmen schreiben dort Projekte mit Anforderungen, Budget und Frist aus, Freelancer finden diese Projekte und bewerben sich direkt. Beide Seiten können über die Plattform miteinander kommunizieren.
+Die zweite Zielgruppe sind selbstständige IT-Fachkräfte. Unsere Persona Peter Silie arbeitet vor allem für KMU. Er schätzt seine Flexibilität, möchte aber regelmäßig Projekte bekommen, die zu seinen Fähigkeiten passen und marktüblich bezahlt werden, und daraus im besten Fall langfristige Kundenbeziehungen aufbauen.
 
-### Solution for the Demand Side
+Sein Problem ist, dass er dafür viel Aufwand betreiben muss. Neue Kunden zu erreichen ist schwierig, bei attraktiven Projekten ist die Konkurrenz groß, und viele Ausschreibungen haben unklare Anforderungen oder unrealistische Budgets. Bewerbungen kosten Zeit und bleiben oft ohne Rückmeldung, und über mehrere Kanäle hinweg verliert er leicht den Überblick über Projekte und laufende Bewerbungen.
 
-- Projektanzeigen mit Beschreibung, Anforderungen, Budget und Frist. Pflichtfelder sorgen dafür, dass Ausschreibungen nicht unklar bleiben.
-- Freelancer-Profile mit Skills, Erfahrung und Referenzen, die sich miteinander vergleichen lassen
-- Such-, Filter- und Sortierfunktion, um passende Freelancer zu finden
-- Nachrichtenfunktion, damit man nicht zwischen verschiedenen Tools wechseln muss
+> „Ich suche eine zentrale Anlaufstelle, auf der ich passende Projekte finden, mich unkompliziert bewerben und mit dem Auftraggeber kommunizieren kann. Ich schätze meine Flexibilität, möchte aber weniger Zeit mit Akquise und mehr Zeit mit meiner eigentlichen Arbeit verbringen."
 
-Damit haben Unternehmen einen einfachen Zugang zu qualifizierten Fachkräften und mehr Transparenz über Kompetenzen, Erfahrung und Preise.
+## 3. Unser Wertversprechen
 
-### Solution for the Supply Side
+Die ausführlichen Canvases mit allen Stichpunkten liegen unter [Solution Elements](product-discovery/03-solution-elements.md). Hier fassen wir zusammen, wie SkillBridge die oben beschriebenen Probleme konkret löst.
 
-- persönliches Profil mit Skills und Portfolio, das die eigenen Kompetenzen für Unternehmen sichtbar macht
-- Projektübersicht mit Budget, Anforderungen und Fristen
-- Suchfilter für Fachgebiet, Vergütung, Arbeitsmodell usw.
-- einfache Bewerbungsfunktion
-- Dashboard für eigene Bewerbungen und deren Status
-- Unternehmensprofile, um potentielle Auftraggeber besser einschätzen zu können
+### Für Unternehmen
 
-Freelancer finden so schneller passende Projekte, sparen Zeit bei Bewerbungen und vermeiden unnötige Bewerbungen, weil Budget und Fristen vorher sichtbar sind.
+SkillBridge gibt Unternehmen einen zentralen Ort, an dem sie Projekte ausschreiben und passende Freelancer finden. Jede Projektanzeige enthält Pflichtfelder für Beschreibung, Anforderungen, Budget und Frist. Dadurch sind Ausschreibungen von Anfang an klar, und es gehen passendere Bewerbungen ein. Freelancer-Profile zeigen Skills, Erfahrung und Referenzen in einheitlicher Form, sodass sich Bewerber direkt vergleichen lassen. Das verringert die Unsicherheit über Qualität und Zuverlässigkeit. Mit der Such-, Filter- und Sortierfunktion finden Unternehmen auch selbst geeignete Kandidaten, statt nur auf Bewerbungen zu warten. Über die integrierte Nachrichtenfunktion stimmen sie sich direkt mit Freelancern ab, ohne zwischen verschiedenen Tools zu wechseln.
+
+Unterm Strich bekommen Unternehmen flexibel Zugriff auf Spezialwissen, ohne eine langfristige und teure Festanstellung einzugehen.
+
+> **Kurz gesagt:** Für KMU, die IT-Projekte ohne Festanstellung umsetzen wollen, ist SkillBridge die zentrale Plattform, auf der sie Projekte klar ausschreiben, qualifizierte Freelancer vergleichen und direkt kontaktieren können.
+
+### Für Freelancer
+
+Für Freelancer ist SkillBridge ein zentraler Marktplatz für IT-Projekte und damit ein einfacher Zugang zu neuen Auftraggebern. In ihrem persönlichen Profil zeigen sie Skills, Portfolio und Projekthistorie, sodass Unternehmen ihre Kompetenzen auf einen Blick sehen. Die Projektübersicht zeigt Anforderungen, Budget und Fristen schon vor der Bewerbung. Freelancer können so unpassende Projekte direkt aussortieren und sparen sich unnötige Bewerbungen. Filter nach Fachgebiet, Vergütung oder Arbeitsmodell helfen, schnell die Projekte zu finden, die zu den eigenen Fähigkeiten passen. Die Bewerbung selbst ist mit wenigen Schritten erledigt, und ein Dashboard zeigt jederzeit, wo welche Bewerbung steht. Unternehmensprofile helfen außerdem dabei, potenzielle Auftraggeber vorab einzuschätzen.
+
+So verbringen Freelancer weniger Zeit mit Akquise und können sich gezielt die Projekte aussuchen, die sie wirklich machen wollen.
+
+> **Kurz gesagt:** Für IT-Freelancer, die regelmäßig passende Projekte suchen, ist SkillBridge die zentrale Anlaufstelle, auf der sie transparente Projekte finden, sich unkompliziert bewerben und ihre Bewerbungen im Blick behalten.
+
+### Warum die Plattform für beide Seiten funktioniert
+
+Viele Funktionen von SkillBridge helfen beiden Seiten gleichzeitig. Klare Projektanzeigen sorgen bei Unternehmen für passendere Bewerbungen und ersparen Freelancern unnötige Bewerbungen. Aussagekräftige Profile machen Freelancer sichtbar und geben Unternehmen eine verlässliche Grundlage für ihre Auswahl. Die Nachrichtenfunktion verkürzt die Abstimmung für beide. Je mehr Unternehmen Projekte einstellen, desto attraktiver wird SkillBridge für Freelancer, und je mehr Freelancer aktiv sind, desto größer ist die Auswahl für Unternehmen.
+
+---
 
 ## Happy Paths
 
