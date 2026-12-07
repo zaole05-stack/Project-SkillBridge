@@ -51,7 +51,14 @@
                          <ul class="list-group list-group-flush">
                             {% for projekt in laufende %}
                                 <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 px-3 px-md-4">
-                                    <span class="fw-semibold text-break">{{ projekt["title"] }}</span>
+                                    {% if projekt["status"] == "open" %}
+                                        <a class="fw-semibold text-break"
+                                              href="{{ url_for('project_detail', project_id=projekt['id']) }}">
+                                                 {{ projekt["title"] }}
+                                         </a>
+                                        {% else %}
+                                             <span class="fw-semibold text-break">{{ projekt["title"] }}</span>
+                                        {% endif %}
                                     <span class="badge rounded-pill bg-body-secondary text-body text-wrap text-break border px-3 py-2">
                                         {{ projekt["status"] }}
                                     </span>

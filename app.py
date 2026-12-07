@@ -509,6 +509,11 @@ def project_detail(project_id):
     schon_beworben = ist_freelancer and application_logic.has_application(
         user_id, project_id
     )
+        # Nur das Unternehmen, dem das Projekt gehört, sieht die Bewerbungen
+    ist_eigentuemer = (not ist_freelancer) and project["company_id"] == user_id
+    bewerbungen = []
+    if ist_eigentuemer:
+        bewerbungen = application_logic.bewerbungen_zum_projekt(project_id)
 
     return render_template(
         "project_details.html",
@@ -518,9 +523,40 @@ def project_detail(project_id):
         formular=formular,
         anschreiben=anschreiben,
         fehler=fehler,
+        ist_eigentuemer=ist_eigentuemer,
+        bewerbungen=bewerbungen,
+
     )
 
+@app.route("/project_detail/<int:project_id>/application/<int:application_id>",methods=["POST"],)
+@login_required
+@profile_required
+def bewerbung_entscheiden(project_id, application_id):
+    # Nur Unternehmen dürfen über Bewerbungen entscheiden
+    if session["role"] != "company":
+        abort(403)
 
+    # Prüft den CSRF-Token aus dem Formular (wie beim Bewerben)
+    formular = FlaskForm()
+    if not formular.validate_on_submit():
+        abort(400, description="Bitte lade die Seite neu und versuche es erneut.")
+
+    entscheidung = request.form.get("entscheidung", "")
+    if entscheidung not in ("accepted", "rejected"):
+        abort(400)
+
+    geaendert = application_logic.bewerbung_status_setzen(
+        application_id, project_id, session["user_id"], entscheidung
+    )
+    if not geaendert:
+        abort(404)
+
+    if entscheidung == "accepted":
+        flash("Die Bewerbung wurde angenommen.", "success")
+    else:
+        flash("Die Bewerbung wurde abgelehnt.", "info")
+
+    return redirect(url_for("project_detail", project_id=project_id), code=303)
 
 @app.route("/chat")
 @login_required

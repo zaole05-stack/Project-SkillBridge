@@ -5,6 +5,12 @@
 {% endblock title %}
 
 {% block content %}
+    {% set status_text = {
+        "pending": "Offen",
+        "accepted": "Angenommen",
+        "rejected": "Abgelehnt",
+        "withdrawn": "Zurückgezogen"
+    } %}
     <article class="card">
         <div class="card-body">
             <h1 class="h3">{{ project.title }}</h1>
@@ -54,6 +60,53 @@
                         </button>
                     </form>
                 </details>
+            {% endif %}
+            {% if ist_eigentuemer %}
+                <section class="mt-4" aria-labelledby="bewerbungen-titel">
+                    <h2 class="h5" id="bewerbungen-titel">
+                        Bewerbungen ({{ bewerbungen | length }})
+                    </h2>
+                    {% if bewerbungen %}
+                        <ul class="list-group">
+                            {% for bewerbung in bewerbungen %}
+                                <li class="list-group-item py-3">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <a class="fw-semibold"
+                                               href="{{ url_for('profile', user_id=bewerbung.freelancer_id) }}">
+                                                {{ bewerbung.display_name }}
+                                            </a>
+                                            <div class="small text-muted">{{ bewerbung.job_title }}</div>
+                                        </div>
+                                        <span class="badge rounded-pill bg-body-secondary text-body border px-3 py-2">
+                                            {{ status_text[bewerbung.status] }}
+                                        </span>
+                                    </div>
+
+                                    <p class="mt-2 mb-2">{{ bewerbung.cover_letter }}</p>
+
+                                    {% if bewerbung.status == "pending" %}
+                                        <form method="post"
+                                              action="{{ url_for('bewerbung_entscheiden', project_id=project.id, application_id=bewerbung.id) }}"
+                                              class="d-flex gap-2">
+                                            {{ formular.hidden_tag() }}
+                                            <button type="submit" name="entscheidung" value="accepted"
+                                                    class="btn btn-success btn-sm">
+                                                Annehmen
+                                            </button>
+                                            <button type="submit" name="entscheidung" value="rejected"
+                                                    class="btn btn-outline-danger btn-sm">
+                                                Ablehnen
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted mb-0">Für dieses Projekt sind noch keine Bewerbungen eingegangen.</p>
+                    {% endif %}
+                </section>
             {% endif %}
         </div>
     </article>
