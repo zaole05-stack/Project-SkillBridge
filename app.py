@@ -475,8 +475,10 @@ def project_new():
 @login_required
 @profile_required
 def project_detail(project_id):
+    user_id = session["user_id"]
+    role=session["role"]
     ist_freelancer = session["role"] == "freelancer"
-
+    
     if request.method == "POST" and not ist_freelancer:
         abort(403)
 
@@ -484,12 +486,17 @@ def project_detail(project_id):
     if project is None:
         abort(404)
 
-    user_id = session["user_id"]
-    formular = FlaskForm()
+    schon_beworben = ist_freelancer and application_logic.has_application(
+            user_id, project_id
+        )
+
     anschreiben = ""
     fehler = None
 
     if request.method == "POST":
+        if schon_beworben:
+            return redirect(url_for("project_detail", project_id=project_id), code=303)
+        
         if project["status"] != "open":
             abort(409, description="Dieses Projekt nimmt aktuell keine Bewerbungen an.")
 
@@ -506,11 +513,9 @@ def project_detail(project_id):
             application_logic.save_application(user_id, project_id, anschreiben)
             return redirect(url_for("project_detail", project_id=project_id), code=303)
 
-    schon_beworben = ist_freelancer and application_logic.has_application(
-        user_id, project_id
-    )
+   
         # Nur das Unternehmen, dem das Projekt gehört, sieht die Bewerbungen
-    ist_eigentuemer = (not ist_freelancer) and project["company_id"] == user_id
+    ist_eigentuemer = role == "company" and project["company_id"] == user_id
     bewerbungen = []
     if ist_eigentuemer:
         bewerbungen = application_logic.bewerbungen_zum_projekt(project_id)
@@ -520,7 +525,6 @@ def project_detail(project_id):
         project=project,
         ist_freelancer=ist_freelancer,
         schon_beworben=schon_beworben,
-        formular=formular,
         anschreiben=anschreiben,
         fehler=fehler,
         ist_eigentuemer=ist_eigentuemer,
