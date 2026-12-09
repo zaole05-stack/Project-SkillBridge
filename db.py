@@ -54,6 +54,66 @@ def import_locations(db_con):
             
     db_con.commit()
 
+def import_companys(db_con):
+    
+    csv_path = os.path.join(current_app.root_path, 'example-company-data.csv')
+    
+    with open(csv_path, encoding='utf-8-sig', newline='') as file:
+        reader = csv.DictReader(file, delimiter=';')
+        
+        for row in reader:
+            db_con.execute(
+                """
+                INSERT OR IGNORE INTO company
+                    (name, email, password_hash, location_id)
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    
+                    row['id'].strip(),
+                    row['company_name'].strip(),
+                    row['industry'].strip(),
+                    row['description'].strip(),
+                    row['website'].strip(),
+                    row['city'].strip(),    
+                    row['logo'].strip()
+                )
+            )
+            
+    db_con.commit()
+
+def import_projects(db_con):
+    csv_path = os.path.join(current_app.root_path, 'example-project-data.csv')
+    
+    with open(csv_path, encoding='utf-8-sig', newline='') as file:
+        reader = csv.DictReader(file, delimiter=';')
+        
+        for row in reader:
+            db_con.execute(
+                """
+                INSERT OR IGNORE INTO project
+                    (company_id, title, description, location_id, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    #id;company_id;title;description;start_date;end_date;status;full_remote;city;compensation_type;budget_min_cents;budget_max_cents
+                    row['id'].strip(),
+                    row['company_id'].strip(),
+                    row['title'].strip(),
+                    row['description'].strip(),
+                    row['start_date'].strip(),
+                    row['end_date'].strip(),
+                    row['status'].strip(),
+                    row['full_remote'].strip(),
+                    row['city'].strip(),
+                    row['compensation_type'].strip(),
+                    row['budget_min_cents'].strip(),
+                    row['budget_max_cents'].strip()
+                    
+                )
+            )
+            
+    db_con.commit()
 
 @click.command('init-db')
 def init_db():
