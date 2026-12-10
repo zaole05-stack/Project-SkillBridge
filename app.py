@@ -3,6 +3,7 @@ import sqlite3
 from functools import wraps
 
 from dotenv import load_dotenv
+import chat_logic
 from externe_api import create_api_key, externe_api 
 from flask import (
     Flask,
@@ -560,11 +561,6 @@ def bewerbung_entscheiden(project_id, application_id):
 
     return redirect(url_for("project_detail", project_id=project_id), code=303)
 
-@app.route("/chat")
-@login_required
-@profile_required
-def chat():
-    return render_template("chat.html")
 
 @app.route("/settings", methods=["GET", "POST"])
 @login_required
@@ -592,7 +588,68 @@ def settings():
         api_key=api_key,
         is_company=is_company,
     )
+@app.route("/chat")
+@app.route("/chat/<int:conversation_id>", methods=["GET", "POST"])
+@login_required
+@profile_required
+def chat(conversation_id=None):
+    user_id = session["user_id"]
+    role = session["role"]
+    conversations = chat_logic.get_conversations(user_id, role)
 
+    if conversation_id is None:
+        active_conversation = (
+            chat_logic.get_conversation_by_id(conversations[0]["id"], user_id)
+            if conversations
+            else None
+        )
+    else:
+        active_conversation = chat_logic.get_conversation_by_id(
+            conversation_id, user_id
+        )
+        if active_conversation is None:
+            abort(404)
+
+    formular = FlaskForm()
+    fehler = None
+    nachricht_text = ""
+
+    if request.method == "POST":
+        if not formular.validate_on_submit():
+            abort(400)
+
+        if active_conversation["company_id"] is None or active_conversation["freelancer_id"] is None:
+            fehler = "Der Gesprächspartner existiert nicht mehr."
+        else:
+            nachricht_text = request.form.get("body", "").strip()
+            if not nachricht_text:
+                fehler = "Bitte gib eine Nachricht ein."
+            elif len(nachricht_text) > 2000:
+                fehler = "Die Nachricht darf höchstens 2000 Zeichen lang sein."
+            else:
+                chat_logic.post_message(
+                    active_conversation["id"], user_id, nachricht_text
+                )
+                return redirect(
+                    url_for("chat", conversation_id=active_conversation["id"]),
+                    code=303,
+                )
+
+    messages = (
+        chat_logic.get_messages(active_conversation["id"])
+        if active_conversation
+        else []
+    )
+
+    return render_template(
+        "chat.html",
+        conversations=conversations,
+        active_conversation=active_conversation,
+        messages=messages,
+        formular=formular,
+        fehler=fehler,
+        nachricht_text=nachricht_text,
+    )
 
 @app.route("/data_protection")
 def datenschutz():
