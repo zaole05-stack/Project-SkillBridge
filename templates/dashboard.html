@@ -6,6 +6,7 @@
 
 {% block content %}
     <section class="dashboard container-fluid px-3 px-lg-4" aria-label="Dashboard">
+        <p>Dashboard-Test</p>
         <div class="row g-4 gx-lg-5">
             <div class="col-12 col-lg-7">
                 {# Großer Kasten oben links #}
@@ -13,7 +14,7 @@
                     <section class="card rounded-4" aria-labelledby="dashboard-projekte-titel">
                         <div class="card-body overflow-auto">
                             <h2 class="h5 card-title" id="dashboard-projekte-titel">
-                                {{ "Meine Ausschreibungen" if ist_firma else "Letzte Bewerbungen" }}
+                                {{ "Meine Ausschreibungen" if is_company else "Letzte Bewerbungen" }}
                             </h2>
 
                             {% if dashboard_projekte %}
@@ -21,7 +22,7 @@
                                     {% for projekt in dashboard_projekte %}
                                         <li class="list-group-item px-0">
                                             <div class="fw-semibold">{{ projekt.title }}</div>
-                                            {% if not ist_firma %}
+                                            {% if not is_company %}
                                                 <small class="text-muted">
                                                     {{ projekt.company_name }}
                                                     {% if projekt.full_remote %}
@@ -37,12 +38,12 @@
                             {% else %}
                                 <p class="text-muted">
                                     {{ "Du hast aktuell keine offenen Ausschreibungen."
-                                       if ist_firma else
+                                       if is_company else
                                        "Du hast aktuell keine ausstehenden oder angenommenen Bewerbungen." }}
                                 </p>
                             {% endif %}
 
-                            {% if ist_firma %}
+                            {% if is_company %}
                                 <a href="{{ url_for('projects') }}" class="btn btn-outline-secondary btn-sm">
                                     Projekte verwalten
                                 </a>
@@ -57,9 +58,13 @@
                         <div class="ratio" style="--bs-aspect-ratio: 116%;">
                             <div class="card rounded-4">
                                 <div class="card-body">
-                                    {% if ist_firma %}
+                                    {% if is_company %}
                                         <a href="{{ url_for('project_new') }}" class="btn btn-primary">
                                             Projekt erstellen
+                                        </a>
+                                    {% else %}
+                                        <a href="{{ url_for('search') }}" class="btn btn-primary">
+                                            Projekte finden
                                         </a>
                                     {% endif %}
                                 </div>
@@ -70,7 +75,14 @@
                     {# Unterer Kasten rechts #}
                     <div class="col-6 col-lg-5 offset-lg-1 d-flex">
                         <div class="card rounded-4 w-100">
-                            <div class="card-body"></div>
+                            <div class="card-body">
+                                {% if not is_company %}
+                                    <h2 class="h5 card-title">Mein Profil</h2>
+                                    <a href="{{ url_for('edit_profile') }}" class="btn btn-outline-secondary">
+                                        Profil bearbeiten
+                                    </a>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
                 </div>
