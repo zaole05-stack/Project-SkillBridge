@@ -12,7 +12,7 @@ def has_application(freelancer_id, project_id):
 
 def save_application(freelancer_id, project_id, cover_letter):
     db_con = get_db_con()
-    db_con.execute(
+    cursor = db_con.execute(
         """
         INSERT INTO application (freelancer_id, project_id, cover_letter, cv_file)
         SELECT ?, id, ?, '' FROM project
@@ -21,6 +21,28 @@ def save_application(freelancer_id, project_id, cover_letter):
         """,
         (freelancer_id, cover_letter, project_id),
     )
+    if cursor.rowcount == 0:
+        conversation_cursor = db_con.execute(
+            "SELECT company_id FROM project WHERE id = ?",
+            (project_id,),
+        )
+        conversation = conversation_cursor.fetchone()
+
+        conversation_cursor = db_con.execute(
+            """
+            INSERT INTO conversation (company_id, freelancer_id, project_id)
+            VALUES (?, ?, ?)
+            """,
+            (conversation["company_id"], freelancer_id, project_id),
+        )
+        db_con.execute(
+            """
+            INSERT INTO conversation (company_id, freelancer_id, project_id)
+            VALUES (?, ?, ?)
+            """,
+            
+            (conversation["company_id"], freelancer_id, project_id),
+        )
     db_con.commit()
 
 def bewerbungen_zum_projekt(project_id):

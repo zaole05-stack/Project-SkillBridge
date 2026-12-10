@@ -500,9 +500,7 @@ def project_detail(project_id):
         if project["status"] != "open":
             abort(409, description="Dieses Projekt nimmt aktuell keine Bewerbungen an.")
 
-        if not formular.validate_on_submit():
-            abort(400, description="Bitte lade die Seite neu und sende die Bewerbung erneut.")
-
+    
         anschreiben = request.form.get("cover_letter", "").strip()
 
         if not anschreiben:
