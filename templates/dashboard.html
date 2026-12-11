@@ -1,121 +1,220 @@
-<!-- Dieses Design dient erst einmal nur zur visulaisierung und wurde von KI erstellt -->
+<!-- Dieses Design dient erst einmal nur zur Visualisierung und wurde von KI erstellt -->
 
 {% extends "layoutApp.html" %}
 
 {% block title %}Dashboard | SkillBridge{% endblock %}
 
 {% block content %}
-    <section class="dashboard container-fluid px-3 px-lg-4" aria-label="Dashboard">
-        <p>Dashboard-Test</p>
-        <div class="row g-4 gx-lg-5">
-            <div class="col-12 col-lg-7">
-                {# Großer Kasten oben links #}
-                <div class="ratio ratio-4x3">
-                    <section class="card rounded-4" aria-labelledby="dashboard-projekte-titel">
-                        <div class="card-body overflow-auto">
-                            <h2 class="h5 card-title" id="dashboard-projekte-titel">
-                                {{ "Meine Ausschreibungen" if is_company else "Letzte Bewerbungen" }}
-                            </h2>
+    <section class="dashboard container-fluid px-3 px-lg-4"
+             aria-label="Dashboard">
 
-                            {% if dashboard_projekte %}
-                                <ul class="list-group list-group-flush mb-3">
-                                    {% for projekt in dashboard_projekte %}
-                                        <li class="list-group-item px-0">
-                                            <div class="fw-semibold">{{ projekt.title }}</div>
-                                            {% if not is_company %}
-                                                <small class="text-muted">
-                                                    {{ projekt.company_name }}
-                                                    {% if projekt.full_remote %}
-                                                        · Remote
-                                                    {% elif projekt.city %}
-                                                        · {{ projekt.city }}
-                                                    {% endif %}
-                                                </small>
-                                            {% endif %}
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            {% else %}
-                                <p class="text-muted">
-                                    {{ "Du hast aktuell keine offenen Ausschreibungen."
-                                       if is_company else
-                                       "Du hast aktuell keine ausstehenden oder angenommenen Bewerbungen." }}
-                                </p>
-                            {% endif %}
+        <div class="row" style="--bs-gutter-x: 2rem; --bs-gutter-y: 2rem;">
 
-                            {% if is_company %}
-                                <a href="{{ url_for('projects') }}" class="btn btn-outline-secondary btn-sm">
+            {# Linke Dashboard-Seite #}
+            <div class="col-12 col-lg-8">
+
+                {# Oberer Kasten: Projekte und Bewerbungen #}
+                <section class="card rounded-4"
+                         style="min-height: 45vh;"
+                         aria-labelledby="dashboard-projekte-titel">
+
+                    <div class="card-body p-4 d-flex flex-column">
+
+                        <h2 class="h4 fw-semibold mb-4"
+                            id="dashboard-projekte-titel">
+                            {{ "Meine Ausschreibungen" if is_company else "Letzte Bewerbungen" }}
+                        </h2>
+
+                        {% if dashboard_projekte %}
+                            <ul class="list-group list-group-flush mb-3">
+
+                                {% for projekt in dashboard_projekte %}
+                                    <li class="list-group-item px-0 py-3">
+
+                                        <div class="fw-semibold">
+                                            {{ projekt.title }}
+                                        </div>
+
+                                        {% if not is_company %}
+                                            <small class="text-muted">
+                                                {{ projekt.company_name }}
+
+                                                {% if projekt.full_remote %}
+                                                    · Remote
+                                                {% elif projekt.city %}
+                                                    · {{ projekt.city }}
+                                                {% endif %}
+                                            </small>
+                                        {% endif %}
+
+                                    </li>
+                                {% endfor %}
+
+                            </ul>
+                        {% else %}
+                            <p class="text-muted">
+                                {{ "Du hast aktuell keine offenen Ausschreibungen."
+                                   if is_company else
+                                   "Du hast aktuell keine ausstehenden oder angenommenen Bewerbungen." }}
+                            </p>
+                        {% endif %}
+
+                        {% if is_company %}
+                            <div class="mt-auto">
+                                <a href="{{ url_for('projects') }}"
+                                   class="btn btn-primary rounded-3 px-4 py-2">
                                     Projekte verwalten
                                 </a>
-                            {% endif %}
-                        </div>
-                    </section>
-                </div>
+                            </div>
+                        {% endif %}
 
-                <div class="row gx-4 gx-lg-5 mt-4 mt-lg-5">
+                    </div>
+                </section>
+
+                {# Untere Kästen: Schnellzugriffe #}
+                <div class="row mt-0"
+                     style="--bs-gutter-x: 2rem; --bs-gutter-y: 2rem;">
+
                     {# Unterer Kasten links #}
-                    <div class="col-6">
-                        <div class="ratio" style="--bs-aspect-ratio: 116%;">
-                            <div class="card rounded-4">
-                                <div class="card-body">
-                                    {% if is_company %}
-                                        <a href="{{ url_for('project_new') }}" class="btn btn-primary">
+                    <div class="col-12 {% if not is_company %}col-md-6{% endif %}">
+
+                        <section class="card rounded-4 h-100"
+                                 style="min-height: 28vh;">
+
+                            <div class="card-body p-4 d-flex flex-column">
+
+                                {% if is_company %}
+
+                                    <h2 class="h4 fw-semibold mb-3">
+                                        Neues Projekt
+                                    </h2>
+
+                                    <p class="text-muted mb-4">
+                                        Erstelle eine neue Projektausschreibung
+                                        und finde passende Freelancer für dein
+                                        nächstes Projekt.
+                                    </p>
+
+                                    <div class="mt-auto">
+                                        <a href="{{ url_for('project_new') }}"
+                                           class="btn btn-primary rounded-3 px-4 py-2">
                                             Projekt erstellen
                                         </a>
-                                    {% else %}
-                                        <a href="{{ url_for('search') }}" class="btn btn-primary">
-                                            Projekte finden
+                                    </div>
+
+                                {% else %}
+
+                                    <h2 class="h4 fw-semibold mb-3">
+                                        Projekte finden
+                                    </h2>
+
+                                    <p class="text-muted mb-4">
+                                        Entdecke neue Projekte, die zu deinen
+                                        Fähigkeiten und Interessen passen.
+                                    </p>
+
+                                    <div class="mt-auto">
+                                        <a href="{{ url_for('search') }}"
+                                           class="btn btn-primary rounded-3 px-4 py-2">
+                                            Projekte suchen
                                         </a>
-                                    {% endif %}
-                                </div>
+                                    </div>
+
+                                {% endif %}
+
                             </div>
-                        </div>
+                        </section>
                     </div>
 
                     {# Unterer Kasten rechts #}
-                    <div class="col-6 col-lg-5 offset-lg-1 d-flex">
-                        <div class="card rounded-4 w-100">
-                            <div class="card-body">
-                                {% if not is_company %}
-                                    <h2 class="h5 card-title">Mein Profil</h2>
-                                    <a href="{{ url_for('edit_profile') }}" class="btn btn-outline-secondary">
-                                        Profil bearbeiten
-                                    </a>
-                                {% endif %}
-                            </div>
+                    {% if not is_company %}
+                        <div class="col-12 col-md-6">
+
+                            <section class="card rounded-4 h-100"
+                                     style="min-height: 28vh;">
+
+                                <div class="card-body p-4 d-flex flex-column">
+
+                                    <h2 class="h4 fw-semibold mb-3">
+                                        Mein Profil
+                                    </h2>
+
+                                    <p class="text-muted mb-4">
+                                        Aktualisiere deine persönlichen Angaben,
+                                        Fähigkeiten und beruflichen Erfahrungen.
+                                    </p>
+
+                                    <div class="mt-auto">
+                                        <a href="{{ url_for('edit_profile') }}"
+                                           class="btn btn-primary rounded-3 px-4 py-2">
+                                            Profil bearbeiten
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </section>
+
                         </div>
-                    </div>
+                    {% endif %}
+
                 </div>
             </div>
 
-            {# Hoher Kasten rechts #}
-            <div class="col-12 col-lg-4 offset-lg-1 d-flex">
-                <section class="card rounded-4 w-100" aria-labelledby="dashboard-chats-titel">
-                    <div class="card-body d-flex flex-column">
-                        <h2 class="h5 card-title" id="dashboard-chats-titel">Letzte Nachrichten</h2>
+            {# Rechter Kasten: Nachrichten #}
+            <div class="col-12 col-lg-4 d-flex">
+
+                <section class="card rounded-4 w-100"
+                         aria-labelledby="dashboard-chats-titel">
+
+                    <div class="card-body p-4 d-flex flex-column">
+
+                        <h2 class="h4 fw-semibold mb-4"
+                            id="dashboard-chats-titel">
+                            Letzte Nachrichten
+                        </h2>
 
                         {% if dashboard_chats %}
-                            <div class="list-group list-group-flush mb-3">
+
+                            <div class="list-group list-group-flush mb-4">
+
                                 {% for chat in dashboard_chats %}
+
                                     <a href="{{ url_for('chat', conversation_id=chat.id) }}"
-                                       class="list-group-item list-group-item-action px-0">
-                                        <div class="fw-semibold">{{ chat.partner_name }}</div>
+                                       class="list-group-item list-group-item-action px-0 py-3">
+
+                                        <div class="fw-semibold">
+                                            {{ chat.partner_name }}
+                                        </div>
+
                                         <small class="text-muted">
                                             {{ chat.project_title or "Projekt entfernt" }}
                                         </small>
+
                                     </a>
+
                                 {% endfor %}
+
                             </div>
+
                         {% else %}
-                            <p class="text-muted">Noch keine Nachrichten vorhanden.</p>
+
+                            <p class="text-muted">
+                                Noch keine Nachrichten vorhanden.
+                            </p>
+
                         {% endif %}
 
                         <div class="mt-auto">
-                            <a href="{{ url_for('chat') }}" class="btn btn-outline-secondary btn-sm">
+                            <a href="{{ url_for('chat') }}"
+                               class="btn btn-primary rounded-3 px-4 py-2">
                                 Postfach öffnen
                             </a>
                         </div>
+
                     </div>
                 </section>
+
             </div>
+        </div>
+    </section>
 {% endblock %}
