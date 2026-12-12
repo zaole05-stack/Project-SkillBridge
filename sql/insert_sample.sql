@@ -555,23 +555,4 @@ INSERT INTO message (id, conversation_id, sender_id, body) VALUES
     (9, 5, 1, 'Hallo, bieten Sie auch Projekte fuer Flask-Entwickler an?'),
     (10, 5, 6, 'Ja, wir planen gerade ein entsprechendes Projekt.');
 
--- 12. Berufserfahrungen
-INSERT INTO work_experience
-    (id, freelancer_id, job_title, company_name, description, start_date, end_date)
-VALUES
-    (1, 1, 'Python-Entwicklerin', 'WebWerk Berlin', 'Backend- und API-Entwicklung.', '2022-04-01', '2025-12-31'),
-    (2, 1, 'Werkstudentin Softwareentwicklung', 'Digitalwerk', 'Interne Tools entwickelt.', '2020-06-01', '2022-03-31'),
-    (3, 2, 'Frontend Developer', 'PixelFactory', 'React-basierte Webanwendungen.', '2021-01-01', NULL),
-    (4, 3, 'UX Designerin', 'Studio Nord', 'Research und Prototyping.', '2023-02-01', NULL),
-    (5, 4, 'Data Analyst', 'DataWorks', 'BI-Reports und Datenmodelle.', '2020-09-01', '2025-08-31');
-
--- 13. Ausbildungen
-INSERT INTO education
-    (id, freelancer_id, institution, degree, field_of_study, start_date, end_date)
-VALUES
-    (1, 1, 'Hochschule fuer Wirtschaft und Recht Berlin', 'Bachelor of Science', 'Wirtschaftsinformatik', '2018-10-01', '2022-03-31'),
-    (2, 2, 'HAW Hamburg', 'Bachelor of Science', 'Informatik', '2017-10-01', '2021-09-30'),
-    (3, 3, 'Hochschule Muenchen', 'Bachelor of Arts', 'Kommunikationsdesign', '2018-10-01', '2022-09-30'),
-    (4, 4, 'Universitaet zu Koeln', 'Master of Science', 'Data Science', '2018-10-01', '2020-09-30');
-
 COMMIT;

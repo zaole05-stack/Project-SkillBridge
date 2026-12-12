@@ -2,172 +2,192 @@
 
 ## Overview
 
-[Briefly describe what data your app stores and how the data model supports the platform's core functionality. In particular, explain how the two user groups and their interactions are represented.]
+SkillBridge ist eine Plattform, die Freelancer und Unternehmen zusammenbringt. Das Datenmodell basiert auf einer relationalen SQLite-Datenbank und bildet die zentralen Funktionen der Anwendung ab: Benutzerverwaltung, rollenabhängige Profile, Projektausschreibungen, Skills, Bewerbungen und den Nachrichtenaustausch. Zusätzlich werden Standortdaten für die Auswahl und Suche nach Städten sowie API-Schlüssel für den externen Zugriff durch Unternehmen verwaltet.
+
+Die beiden Benutzergruppen besitzen eine gemeinsame Grundlage in der Tabelle `user`, werden jedoch durch separate, rollenspezifische Profiltabellen ergänzt. Unternehmen stellen Projekte bereit, auf die sich Freelancer bewerben können. Die Zuordnung von Skills unterstützt die Suche nach passenden Projekten und Freelancern.
 
 ## Entity-Relationship Diagram
+
+Das folgende ER-Diagramm bildet die Tabellen, Attribute und Fremdschlüsselbeziehungen der implementierten Datenbank ab. Die Tabellen- und Attributnamen entsprechen den Bezeichnungen im SQL-Schema. Die Datentypen orientieren sich an den dort deklarierten SQLite-Datentypen.
 
 ```mermaid
 erDiagram
     direction TB
 
-    USERS ||--o{ FREELANCER_PROFILES : has
-    USERS ||--o{ COMPANY_PROFILES : has
-    USERS ||--o{ MESSAGES : "sends"
+    user ||--o| freelancer : has
+    user ||--o| company : has
+    user o|--o{ message : sends
 
-    COMPANY_PROFILES ||--o{ PROJECTS : creates
-    COMPANY_PROFILES ||--o{ CONVERSATIONS : "participates in"
+    company ||--o{ project : creates
+    company o|--o{ conversation : "participates in"
+    company ||--o| api_key : owns
 
-    FREELANCER_PROFILES ||--o{ FREELANCER_SKILLS : "has"
-    FREELANCER_PROFILES ||--o{ APPLICATIONS : "submits"
-    FREELANCER_PROFILES ||--o{ CONVERSATIONS : "participates in"
-    FREELANCER_PROFILES ||--o{ WORK_EXPERIENCES : "has"
-    FREELANCER_PROFILES ||--o{ EDUCATION_ENTRIES : "has"
+    freelancer ||--o{ freelancer_skill : has
+    freelancer ||--o{ application : submits
+    freelancer o|--o{ conversation : "participates in"
 
-    PROJECTS ||--o{ PROJECT_SKILLS : "requires"
-    PROJECTS ||--o{ APPLICATIONS : "receives"
-    PROJECTS o|--o{ CONVERSATIONS : "related to"
+    project ||--o{ project_skill : requires
+    project ||--o{ application : receives
+    project o|--o{ conversation : "related to"
 
-    SKILLS ||--o{ FREELANCER_SKILLS : "assigned to"
-    SKILLS ||--o{ PROJECT_SKILLS : "assigned to"
+    skill ||--o{ freelancer_skill : "assigned to"
+    skill ||--o{ project_skill : "assigned to"
+    skill_group ||--o{ skill : contains
 
-    SKILL_GROUPS ||--o{ SKILLS : "contains"
+    conversation ||--o{ message : contains
 
-    CONVERSATIONS ||--o{ MESSAGES : "contains"
-
-
-    USERS {
-        int id PK
-        string email UK
-        string password_hash
-        string role
-        datetime created_at
+    user {
+        INTEGER id PK
+        TEXT email UK
+        TEXT password_hash
+        TEXT role
+        TEXT created_at
     }
 
-    FREELANCER_PROFILES {
-        int user_id PK,FK
-        string display_name
-        string profile_image
-        string job_title
-        string description
-        string city
-        string country
-        string availability
-        int weekly_capacity
-        int hourly_rate
+    freelancer {
+        INTEGER id PK,FK
+        TEXT display_name
+        TEXT profile_image
+        TEXT job_title
+        TEXT description
+        TEXT city
+        TEXT availability
+        INTEGER weekly_capacity
+        INTEGER hourly_rate_cents
     }
 
-    COMPANY_PROFILES {
-        int id PK,FK
-        string company_name
-        string industry
-        string description
-        string website
-        string city
-        string country
-        string logo
+    company {
+        INTEGER id PK,FK
+        TEXT company_name
+        TEXT industry
+        TEXT description
+        TEXT website
+        TEXT city
+        TEXT logo
     }
 
-    PROJECTS {
-        int id PK
-        int company_id FK
-        string title
-        string description
-        date start_date
-        date end_date
-        string status
-        boolean remote
-        string city
-        string country
-        string compensation_type
-        int budget_min
-        int budget_max
-        datetime created_at
+    project {
+        INTEGER id PK
+        INTEGER company_id FK
+        TEXT title
+        TEXT description
+        TEXT start_date
+        TEXT end_date
+        TEXT status
+        BOOLEAN full_remote
+        TEXT city
+        TEXT compensation_type
+        INTEGER budget_min_cents
+        INTEGER budget_max_cents
+        TEXT created_at
     }
 
-    APPLICATIONS {
-        int id PK
-        int freelancer_id FK
-        int project_id FK
-        string cover_letter
-        string cv_file
-        string status
-        datetime created_at
+    application {
+        INTEGER id PK
+        INTEGER freelancer_id FK
+        INTEGER project_id FK
+        TEXT cover_letter
+        TEXT cv_file
+        TEXT status
+        TEXT created_at
     }
 
-    SKILLS {
-        int id PK
-        string name
-        int group_id FK
+    skill {
+        INTEGER id PK
+        TEXT name UK
+        INTEGER group_id FK
     }
 
-    SKILL_GROUPS {
-        int id PK
-        string name
+    skill_group {
+        INTEGER id PK
+        TEXT name UK
     }
 
-    FREELANCER_SKILLS {
-        int freelancer_id PK, FK
-        int skill_id PK, FK
-        string experience_level
+    freelancer_skill {
+        INTEGER freelancer_id PK,FK
+        INTEGER skill_id PK,FK
+        TEXT experience_level
     }
 
-    PROJECT_SKILLS {
-        int project_id PK, FK
-        int skill_id PK, FK
-        boolean is_required
+    project_skill {
+        INTEGER project_id PK,FK
+        INTEGER skill_id PK,FK
+        BOOLEAN is_required
     }
 
-    WORK_EXPERIENCES {
-        int id PK
-        int freelancer_id FK
-        string job_title
-        string company_name
-        text description
-        date start_date
-        date end_date
+    conversation {
+        INTEGER id PK
+        INTEGER company_id FK
+        INTEGER freelancer_id FK
+        INTEGER project_id FK
+        TEXT company_last_read_at
+        TEXT freelancer_last_read_at
+        TEXT created_at
     }
 
-    EDUCATION_ENTRIES {
-        int id PK
-        int freelancer_id FK
-        string institution
-        string degree
-        string field_of_study
-        date start_date
-        date end_date
+    message {
+        INTEGER id PK
+        INTEGER conversation_id FK
+        INTEGER sender_id FK
+        TEXT body
+        TEXT created_at
     }
 
-    CONVERSATIONS {
-        int id PK
-        int company_id FK
-        int freelancer_id FK
-        int project_id FK
-        datetime created_at
+    location {
+        INTEGER id PK
+        TEXT ags
+        TEXT stadt
+        TEXT plz
+        TEXT bundesland
+        TEXT landkreis
     }
 
-    MESSAGES {
-        int id PK
-        int conversation_id FK
-        int sender_user_id FK
-        text body
-        datetime created_at
-        datetime read_at
+    api_key {
+        INTEGER id PK
+        INTEGER company_id FK,UK
+        TEXT key_hash UK
+        TEXT created_at
     }
-
-
-
 ```
 
 ## Entities and Relationships
 
-[Briefly explain the purpose of the main entities and how they relate to each other. Focus on aspects that aren't immediately obvious from the diagram. In particular, explain how your data model represents the two user groups, the offered products or services, and the interactions between supply and demand.
+### Benutzerverwaltung und Profile
 
-Do not simply repeat attribute definitions or relationship cardinalities already visible in the ERD.
+Die Tabelle `user` enthält die gemeinsamen Account- und Authentifizierungsdaten beider Benutzergruppen. Passwörter werden ausschließlich als Hash gespeichert. Über das Attribut `role` wird zwischen Freelancern und Unternehmen unterschieden.
+
+Die Tabellen `freelancer` und `company` enthalten die jeweiligen profilspezifischen Informationen. Ihre Primärschlüssel sind gleichzeitig Fremdschlüssel auf `user.id`. Dadurch kann jeder Benutzer höchstens ein Freelancer-Profil und höchstens ein Unternehmensprofil besitzen. Die Anwendung stellt anhand der Benutzerrolle sicher, dass nur das zur Rolle passende Profil eingerichtet und verwendet wird. Da Registrierung und Profileinrichtung getrennte Schritte sind, kann ein Account zunächst ohne Profil existieren.
+
+### Projekte und Bewerbungen
+
+Unternehmen veröffentlichen Projektausschreibungen über die Tabelle `project`. Neben der Projektbeschreibung werden unter anderem der Projektzeitraum, der Status, der Arbeitsort und die Vergütungsart abgebildet. Geldbeträge wie Stundenlohn und Projektbudget werden als ganzzahlige Centbeträge gespeichert, um Rundungsprobleme bei der Speicherung zu vermeiden.
+
+Die Tabelle `application` bildet die Verbindung zwischen Freelancern und ausgeschriebenen Projekten. Sie ermöglicht es, Bewerbungen zu speichern und ihren Bearbeitungsstatus nachzuvollziehen. Die Kombination aus `freelancer_id` und `project_id` ist eindeutig, sodass sich ein Freelancer nur einmal auf dasselbe Projekt bewerben kann.
+
+### Skills und Zuordnung
+
+Skills werden zentral in `skill` verwaltet und über `skill_group` thematisch gruppiert. Freelancer und Projekte greifen auf denselben Skill-Katalog zurück. Dadurch können angebotene Fähigkeiten und gesuchte Anforderungen einheitlich erfasst und für die Suche verwendet werden.
+
+Die Zwischentabellen `freelancer_skill` und `project_skill` lösen die jeweiligen n:m-Beziehungen auf. Zusammengesetzte Primärschlüssel verhindern doppelte Skill-Zuordnungen. Das Datenmodell sieht darüber hinaus ein Erfahrungsniveau für Freelancer-Skills und eine Kennzeichnung verpflichtender Projekt-Skills vor.
+
+### Konversationen und Nachrichten
+
+Die Tabelle `conversation` bildet den Austausch zwischen einem Unternehmen und einem Freelancer ab. Eine Konversation kann zusätzlich einem Projekt zugeordnet werden. Die Zeitpunkte des jeweils letzten Lesezugriffs werden getrennt für beide Teilnehmer gespeichert.
+
+Die eigentlichen Nachrichten werden in `message` gespeichert und jeweils einer Konversation sowie, sofern der Account noch existiert, einem Absender zugeordnet. Durch `ON DELETE SET NULL` bleiben die Konversationen und Nachrichten bei der Löschung eines referenzierten Teilnehmers, Absenders oder Projekts grundsätzlich erhalten, soweit keine anderen Datenbankbedingungen die Löschung verhindern. Wird eine Konversation gelöscht, werden ihre Nachrichten durch `ON DELETE CASCADE` ebenfalls entfernt.
+
+### Standortdaten
+
+Die Tabelle `location` enthält deutsche Standortdaten und dient als Grundlage für die Städteauswahl, Validierung und Suche innerhalb der Plattform. Die Ortsangaben der Profile und Projekte werden als Text in `city` gespeichert. Da keine direkten Fremdschlüssel auf `location` bestehen, wird diese Tabelle im ER-Diagramm ohne Beziehung zu den übrigen Entitäten dargestellt.
+
+### API-Zugriff
+
+Die Tabelle `api_key` ermöglicht die Zuordnung eines API-Schlüssels zu einem Unternehmen. Durch eine Eindeutigkeitsbedingung auf `company_id` kann pro Unternehmen höchstens ein API-Schlüssel hinterlegt werden. Gespeichert wird der Hash des Schlüssels, nicht der Schlüssel im Klartext.
+
+### Datenintegrität
+
+Die Datenbank verwendet Primär- und Fremdschlüssel, Eindeutigkeitsbedingungen (`UNIQUE`), Pflichtfelder (`NOT NULL`) sowie `CHECK`-Constraints, um die Datenintegrität sicherzustellen. Unter anderem werden zulässige Benutzerrollen und Statuswerte, nichtnegative Geldbeträge sowie die Reihenfolge von Start- und Enddatum und von Mindest- und Höchstbudget geprüft. Die Fremdschlüsselprüfung wird bei regulären Datenbankverbindungen in `db.py` aktiviert. Indizes auf `message.conversation_id` und `location.stadt` unterstützen häufig verwendete Abfragen.
 
 ## Related Design Decisions
 
-[Link to the Design Decisions that explain important choices in your data model, such as the representation of user roles, relationships between entities, or data integrity constraints. Keep the rationale in those documents rather than duplicating it here. Use relative links for referencing, like so:
-
-- [01: How to access the database - SQL or SQLAlchemy](design-decisions/dd-01.md)
-
-[**Important:** The documented data model, including related Design Decisions, must reflect your app's actual implementation.]
+Design Decision verlinken
