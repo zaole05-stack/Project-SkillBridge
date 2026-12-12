@@ -22,10 +22,6 @@ import profile_logic
 import project_logic
 import application_logic
 from fuzzy_search import fuzzy_search
-from flask_wtf import FlaskForm
-from wtforms import TextAreaField
-from wtforms.validators import DataRequired, Length
-
 
 
 
@@ -538,11 +534,7 @@ def bewerbung_entscheiden(project_id, application_id):
     if session["role"] != "company":
         abort(403)
 
-    # Prüft den CSRF-Token aus dem Formular (wie beim Bewerben)
-    formular = FlaskForm()
-    if not formular.validate_on_submit():
-        abort(400, description="Bitte lade die Seite neu und versuche es erneut.")
-
+  
     entscheidung = request.form.get("entscheidung", "")
     if entscheidung not in ("accepted", "rejected"):
         abort(400)
