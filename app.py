@@ -477,58 +477,57 @@ def project_new():
 @profile_required
 def project_detail(project_id):
     user_id = session["user_id"]
-    role=session["role"]
-    ist_freelancer = session["role"] == "freelancer"
-    
-    if request.method == "POST" and not ist_freelancer:
+    role = session["role"]
+    is_freelancer = role == "freelancer"
+
+    if request.method == "POST" and not is_freelancer:
         abort(403)
 
     project = project_logic.project_after_id(project_id)
     if project is None:
         abort(404)
 
-    schon_beworben = ist_freelancer and application_logic.has_application(
-            user_id, project_id
-        )
+    already_applied = is_freelancer and application_logic.has_application(
+        user_id, project_id
+    )
 
-    anschreiben = ""
-    fehler = None
+    cover_letter = ""
+    error = None
 
     if request.method == "POST":
-        if schon_beworben:
+        if already_applied:
             return redirect(url_for("project_detail", project_id=project_id), code=303)
-        
+
         if project["status"] != "open":
             abort(409, description="Dieses Projekt nimmt aktuell keine Bewerbungen an.")
 
-    
-        anschreiben = request.form.get("cover_letter", "").strip()
+        cover_letter = request.form.get("cover_letter", "").strip()
 
-        if not anschreiben:
-            fehler = "Schreib einen kurzen Bewerbungstext."
-        elif len(anschreiben) > 1000:
-            fehler = "Das Anschreiben darf höchstens 1.000 Zeichen lang sein."
+        if not cover_letter:
+            error = "Schreib einen kurzen Bewerbungstext."
+        elif len(cover_letter) > 1000:
+            error = "Das Anschreiben darf höchstens 1.000 Zeichen lang sein."
         else:
-            application_logic.save_application(user_id, project_id, anschreiben)
+            application_logic.save_application(user_id, project_id, cover_letter)
             return redirect(url_for("project_detail", project_id=project_id), code=303)
 
-   
-        # Nur das Unternehmen, dem das Projekt gehört, sieht die Bewerbungen
-    ist_eigentuemer = role == "company" and project["company_id"] == user_id
-    bewerbungen = []
-    if ist_eigentuemer:
-        bewerbungen = application_logic.bewerbungen_zum_projekt(project_id)
+    # Nur das Unternehmen, dem das Projekt gehört, sieht die Bewerbungen
+    is_project_owner = role == "company" and project["company_id"] == user_id
+
+    applications = []
+
+    if is_project_owner:
+        applications = application_logic.bewerbungen_zum_projekt(project_id)
 
     return render_template(
         "project_details.html",
         project=project,
-        ist_freelancer=ist_freelancer,
-        schon_beworben=schon_beworben,
-        anschreiben=anschreiben,
-        fehler=fehler,
-        ist_eigentuemer=ist_eigentuemer,
-        bewerbungen=bewerbungen,
-
+        is_freelancer=is_freelancer,
+        already_applied=already_applied,
+        cover_letter=cover_letter,
+        error=error,
+        is_project_owner=is_project_owner,
+        applications=applications,
     )
 
 @app.route("/project_detail/<int:project_id>/application/<int:application_id>",methods=["POST"],)
