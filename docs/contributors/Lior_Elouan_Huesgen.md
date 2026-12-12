@@ -1,12 +1,14 @@
 # Profil: Hüsgen, Lior Elouan
 
-Diese Contributor-Datei wurde mit ChatGPT überarbeitet.
+> **Arbeitsfassung zur persönlichen Prüfung.** Erstellt mit ChatGPT im Codex/Work-Modus. Die Verwendung für die Abgabe ist mit der Lehrperson zu klären.
 
-**Projekt-Repository** – [zaole05-stack/StudyBees](https://github.com/zaole05-stack/StudyBees.git)  
-**Anwendung** – SkillBridge  
-**Stand der Arbeitsfassung** – 06.12.2026
+**Projekt-Repository** – [zaole05-stack/StudyBees](https://github.com/zaole05-stack/StudyBees.git)
 
-Die Arbeitsfassung stützt sich auf meine Entwurfsnotizen, gezeigte Codeausschnitte und meine Rückmeldungen zur Anwendung. Die markierten Commit-Links, Testdaten und offenen Funktionen sind am Abgabestand zu prüfen.
+**Anwendung** – SkillBridge
+
+**Stand der Arbeitsfassung** – 11.12.2026
+
+Der Funktionsstand beruht auf meinen Angaben und den besprochenen Codeausschnitten. Der finale Git-Stand wurde noch nicht abgeglichen.
 
 ## Allgemeine Informationen
 
@@ -26,132 +28,194 @@ Am Beispiel der Suche habe ich den Weg von einer Anforderung über ein Jinja-For
 
 ### Eidesstattliche Erklärung
 
-**Lior Elouan Hüsgen, Matrikelnr.: 77206090745**
-
-**[OFFEN – vor der Abgabe klären]**
-
-Hier ist der verbindliche Wortlaut der Erklärung aus der Modulvorlage einzusetzen und mit der tatsächlichen Arbeitsweise abzugleichen. An der Erstellung und Überarbeitung dieser Arbeitsfassung war ChatGPT im Codex/Work-Modus mit selbstständigen Recherche- und Dateischritten beteiligt. Das AI Directory enthält den bisherigen Dokumentationsstand. Die Modulvorgaben führen Codex und agentische KI als untersagte Werkzeuge auf. Die Zulässigkeit der Unterstützung ist mit der Lehrperson zu klären. [Generative AI Use Policy des Moduls](https://hwrberlin.github.io/fswd/assessment.html#generative-ai-use-policy)
-
----
+**Offen.** Der verbindliche Wortlaut der Modulvorlage fehlt. Diese Arbeitsfassung wurde mit ChatGPT im Codex/Work-Modus erstellt. Vor einer Erklärung ist mit der Lehrperson zu klären, wie die im AI Directory beschriebenen Nutzungen zu behandeln sind. Diese Datei enthält keine unterschriebene Erklärung.
 
 ## Vertical Feature Ownership
 
-### Eigenes vertikales Feature
+Meine beiden vertikalen Features sind die **rollenabhängige Suche** und die **Bewerbung auf ein Projekt**. Sie verbinden zwei Schritte der Vermittlung auf SkillBridge. Freelancer finden passende Projekte und können sich direkt bewerben. Unternehmen können ihrerseits nach geeigneten Freelancern suchen.
 
-**Feature** – Rollenabhängige Suche mit Standort- und Skillfiltern.
+### 1. Rollenabhängige Suche
 
-**Nutzen für die Zielgruppe** – Freelancer grenzen offene Projekte anhand ihres Standorts und passender Skills ein. Unternehmen suchen nach Freelancern mit den für ein Projekt benötigten Kenntnissen. Kompakte Trefferkarten zeigen zentrale Informationen, damit Nutzer die Treffer schnell sichten können.
+Ich habe die Suche für beide Rollen umgesetzt. Die angemeldete Rolle entscheidet, ob die Ergebnisliste Projekte oder Freelancer zeigt. Ein Beispiel verdeutlicht den Unterschied zwischen Vorschlag und Filterung. Bei der Eingabe von `Berln` kann die Oberfläche `Berlin` vorschlagen. Erst wenn der Nutzer den Ort übernimmt und filtert, wird der gewählte Stadtname für die Trefferabfrage verwendet.
 
-**Mein eigener Verantwortungsumfang**
+| Ebene | Mein Beitrag | Nachweis im Projekt |
+| --- | --- | --- |
+| Oberfläche | Ich habe Eingabefelder für Standort und Skills, Vorschläge, entfernbare Skill-Chips und die Trefferkarten umgesetzt. | `search.html`, `parts/filter.html` |
+| Geschäftslogik | In `/search` verarbeite ich GET-Parameter. Die Aktionen `suggest` und `filter` trennen Vorschläge von der eigentlichen Suche. Ich behalte die Auswahl bei, prüfe Skill-IDs und begrenze sie auf drei verschiedene Skills. | `app.py`, Route `/search` |
+| Standortvorschläge | Für die Vorschläge verwende ich RapidFuzz mit `WRatio`, einer Mindestpunktzahl von 80 und höchstens drei Vorschlägen. Ole stellte die Städte-CSV bereit. | `location.stadt`, Vorschlagsfunktion |
+| Datenabfrage | Für Freelancer frage ich offene Projekte und die zugehörigen Unternehmen ab. Für Unternehmen liefert die Suche passende Freelancerprofile. | `project_logic.py`, `filter_projects()` und Abfrage für Freelancer |
 
-| Ebene | Mein Beitrag |
-| :-- | :-- |
-| Oberfläche | Ich habe die Suche als Filteransicht mit Standortfeld, Skillfeld, auswählbaren Vorschlägen und entfernbaren Skill-Chips ausgearbeitet. „Filtern“ löst die eigentliche Suche aus. Die Treffer werden in `search.html` dargestellt. |
-| Geschäftslogik | Ich habe an `/search` die Verarbeitung der GET-Parameter, die Übernahme eines Vorschlags und das Beibehalten der Skill-Auswahl umgesetzt. Die Route prüft eingegebene Skill-IDs, vermeidet doppelte Einträge und begrenzt die Auswahl auf drei Skills. Die angemeldete Rolle entscheidet, welche Trefferart abgefragt wird. |
-| Datenverarbeitung | Standortvorschläge greifen auf `location.stadt` zu. Ole hat die CSV mit deutschen Städten bereitgestellt. Die Skillvorschläge greifen auf `skill` zu. Die gezeigte Projektsuche filtert offene Projekte nach dem gewählten Stadtnamen und verlangt für jeden ausgewählten Skill eine Zuordnung in `project_skill`. |
+Bei der Projektsuche ergänze ich die SQL-Bedingungen abhängig von der Auswahl. Der Stadtvergleich verwendet `TRIM` und `COLLATE NOCASE`. Für jeden gewählten Skill prüft eine eigene `EXISTS`-Bedingung die Zuordnung in `project_skill`. Die Bedingungen sind mit `AND` verbunden. Wer beispielsweise Python und SQL auswählt, erhält nur Projekte mit beiden Anforderungen. Die Werte werden als SQL-Parameter übergeben.
 
-**Umsetzungsstand** – In meinem zuletzt beschriebenen Test lieferte die Suche abhängig von der Rolle Projekte oder Freelancer. Der gezeigte Code und die fertige Abgabe können voneinander abweichen. Vor der Abgabe prüfe ich den Erstaufruf und beide Rollenpfade. In einem gezeigten Zwischenstand war `freelancer_treffer` außerhalb des Unternehmenspfads noch nicht initialisiert. Die Projektkarten zeigten im gezeigten Template Projekttitel, Unternehmen, gegebenenfalls Stadt und Beschreibung.
+### 2. Bewerbung auf ein Projekt
 
-**Ausblick** – Die Detailansichten für Projekte und Freelancer sollen nach der kompakten Trefferliste die vollständigen Angaben zeigen. Die Übergabe der Projekt-ID aus einer Trefferkarte an eine Detailroute ist Teil dieses Entwurfs. Personalisierte Projektvorschläge anhand des Freelancerprofils sind als spätere Erweiterung vorgesehen. [Vertical Feature and Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership)
+Für die Projektdetailansicht habe ich das HTML-/Jinja-Template entworfen. Es zeigt Titel, Unternehmen, Beschreibung und je nach Projekt den Standort oder die Remote-Angabe. Mein Anteil an der allgemeinen Detailansicht beschränkt sich auf dieses Template. Den Bewerbungsprozess habe ich über alle drei Ebenen umgesetzt.
 
-### Walkthrough meines fertigen vertikalen Features
+| Ebene | Mein Beitrag | Nachweis im Projekt |
+| --- | --- | --- |
+| Oberfläche | Auf der Detailseite können Freelancer das Bewerbungsformular öffnen und ein Anschreiben eingeben. Bei einer vorhandenen Bewerbung erscheint ein entsprechender Hinweis. | Projekt-Template, Feld `cover_letter` |
+| Geschäftslogik | Ich habe die Verarbeitung der Bewerbung per POST eingebunden. Die Anwendung prüft Rolle, Projektstatus und Anschreiben. Das Anschreiben ist erforderlich und darf höchstens 1.000 Zeichen enthalten. Die Prüfung erfolgt über `request.form` ohne WTForms. | Bewerbungszweig in `project_detail` |
+| Datenverarbeitung | Ich prüfe, ob bereits eine Bewerbung vorliegt, und speichere neue Bewerbungen für offene Projekte. Die Kombination aus Freelancer und Projekt identifiziert eine Bewerbung eindeutig. | `has_application()`, `save_application()`, Tabelle `application` |
 
-**[Vor der Abgabe am eingereichten Stand durchlaufen und Testdaten ergänzen.]**
+Die Prüfung vor der Anzeige steuert, ob das Formular sichtbar ist. Beim Speichern greift zusätzlich die Eindeutigkeitsbedingung der Datenbank. Das ist wichtig, wenn ein Formular aus einem älteren Browser-Tab erneut abgeschickt wird. Die Entwicklung des Datenbankschemas gehörte nicht zu meinem Aufgabenbereich.
 
-1. Die Anwendung gemäß `README.md` starten und mit einem Freelancer-Testkonto anmelden.
-2. In der Sidebar „Suche“ öffnen. Standort- und Skillfelder sollten sichtbar sein.
-3. `Hamburg` als Standort eingeben und „Filtern“ wählen. In früheren Testdaten war „UX-Redesign Online-Shop“ das offene Projekt in Hamburg. **[Bestätigen oder durch einen Treffer aus der Abgabedatenbank ersetzen.]**
-4. Einen zum Projekt gehörenden Skill eingeben, den Vorschlag auswählen und erneut filtern. Der Skill bleibt als Chip sichtbar. **[Konkreten Skill aus der Abgabedatenbank ergänzen.]**
-5. Den Chip über `×` entfernen und prüfen, ob der Standort erhalten bleibt. Mit einer Kriterienkombination ohne Treffer die Leermeldung prüfen.
-6. Den Unternehmenspfad mit einem Unternehmens-Testkonto wiederholen. Als Ergebnis erscheinen Freelancerprofile, die den gewählten Kriterien entsprechen. **[Konkreten Testfall mit erwartetem Treffer ergänzen.]**
+### Walkthrough für die Prüfung
 
-Für die Standortvorschläge nutze ich zusätzlich den Testfall `Berln` → `Berlin`, sofern Berlin in den eingereichten Standortdaten enthalten ist.
+Der beschriebene Ablauf bezieht sich auf die Beispieldaten der Anwendung. Die Suche für beide Rollen und der Bewerbungsablauf funktionieren laut meinem letzten Stand. Die folgenden Schritte nennen die erwarteten Ergebnisse. Einzelne Grenzfälle sind noch am Abgabestand zu protokollieren.
 
-### Nachweise für mein vertikales Feature
+#### A. Als Freelancer ein Projekt finden und sich bewerben
 
-| Activities | Proof, e.g., git commits | Sources used |
-| :-- | :-- | :-- |
-| Filteroberfläche und Trefferkarten ausgearbeitet. | **[Commit zu `search.html` und `parts/filter.html` ergänzen.]** | Eigene Search-Page-Notizen, Bootstrap-Klassen im Projekt. |
-| Vorschläge und Verarbeitung der Skill-Auswahl in `/search` umgesetzt. | **[Commit zur Route in `app.py` und zur Fuzzy Search ergänzen.]** | Eigene Entwurfsnotizen, RapidFuzz im Projekt. |
-| Standort- und Skilldaten mit der rollenabhängigen Suche verbunden. | **[Commit zu `project_logic.py` und gegebenenfalls Datenimport ergänzen. Eigenen Anteil am Import prüfen.]** | Oles Städte-CSV, Skillkatalog und SQLite-Schema des Projekts. |
+1. Anwendung nach der README starten und mit einem Freelancer-Testkonto anmelden. Ein offenes Projekt wählen, für das dieses Konto noch keine Bewerbung hat.
+2. In der Sidebar die Suche öffnen. Den Standort des Projekts eingeben, den passenden Vorschlag übernehmen und einen zugeordneten Skill auswählen.
+3. **Filtern** wählen. Das erwartete Projekt erscheint in der Trefferliste. Den Skill mit dem Kreuz entfernen und prüfen, ob der Ort erhalten bleibt.
+4. Die Projektkarte öffnen. Titel und Unternehmen mit der Trefferkarte vergleichen.
+5. Das Bewerbungsformular öffnen. Zuerst ein leeres Anschreiben absenden und die Rückmeldung prüfen. Anschließend ein gültiges Anschreiben eingeben und absenden.
+6. Das Projekt erneut öffnen. Die Seite soll auf die vorhandene Bewerbung hinweisen. Im Dashboard die letzten Bewerbungen prüfen.
 
-### Zusätzliche Beiträge: Layout, Styles und Navigation
+#### B. Als Unternehmen Freelancer finden
 
-| Activities | Proof, e.g., git commits | Sources used |
-| :-- | :-- | :-- |
-| Globale CSS-Variablen für Farbpalette und Typografie ausgearbeitet. Nunito für Überschriften und Inter für Fließtext lokal über `fonts.css` eingebunden. Inkonsistente Font-Pfade anhand der Flask-Requests nachvollzogen. | Historischer Hinweis `0ad584e` für die Grundstile. **[Endgültige Commits für Styles und Schriftpfade ergänzen.]** | Eigene Farb- und Typografievorgaben, lokale Schriftdateien, `Design_rules.md`. |
-| Gemeinsames Jinja-Layout mit `base.html`, `layoutApp.html` und dem Sidebar-Teiltemplate aufgebaut. Früh am Login-Template gearbeitet. | **[Eigene Commits und Pfad des Login-Templates ergänzen.]** | Eigene Layoutentwürfe und Jinja-Templates im Projekt. |
-| Sidebar mit Icons für Dashboard, Suche, Projekte, Chat, Einstellungen und Profil ausgearbeitet. Dashboard-Link auf dem SkillBridge-Logo sowie gleichmäßigen Abstand zu den Bildschirmrändern vorgesehen. | Historische Hinweise `7c9dd0c` für `sidebar.css` und `3d63d4e` für die Einbindung. **[Endgültige Links und Stand des Logo-Links prüfen.]** | Eigene Sidebar-Entwürfe, Icon- und Logo-Dateien, `Design_rules.md`. |
-| Vier Dashboard-Kacheln nach meiner Goodnotes-Skizze im Bootstrap-Raster angeordnet. Den Schnellzugriff „Projekt erstellen“ zur Unternehmensfunktion ausgearbeitet. | **[Eigene Skizze, Template-Commit und Stand des Schnellzugriffs verlinken.]** | Goodnotes-Skizze, Jinja und Bootstrap im Projekt. |
-| Gemeinsame Gestaltung für Karten, Buttons und Abstände festgehalten. Für Außenecken von Karten und Sidebar `rounded-4` vorgesehen. Einstellungsansicht in Darstellung, Benachrichtigungen und Datenschutz/Impressum gegliedert. | **[Pfad zu `Design_rules.md` im Projekt und exemplarische Template-Änderungen verlinken.]** | Eigene Designregeln und gezeigte Ansichten der App. |
-| In der Entwurfsphase die benötigten Informationen für Konten, Freelancerprofile, Unternehmen, Projekte, Bewerbungen, Chats und Benachrichtigungen skizziert. Die fachliche Trennung zwischen Konto, Rollenprofil und Projekt beschrieben. | **[Eigene Design-Thinking-Notizen oder Datenmodell-Skizze verlinken.]** | Eigene Notizen „Design Thinking Full Stack“ und Teamdiskussion zum Skillkatalog. |
+1. Abmelden und ein Unternehmens-Testkonto verwenden.
+2. Die Suche öffnen. Einen Standort und einen Skill aus einem vorhandenen Freelancerprofil auswählen.
+3. **Filtern** wählen. Das passende Profil soll mit Anzeigename und Berufsbezeichnung erscheinen.
+4. Einen weiteren Skill ergänzen und die Treffer vergleichen. Bei einer Kombination ohne Treffer die Rückmeldung prüfen.
 
-In meiner Datenmodell-Skizze verknüpft eine Bewerbung einen Freelancer mit einem Projekt und hält den Bearbeitungsstatus fest. Nachrichten gehören zu einem Chat und einem Absender. Benachrichtigungen brauchen eine Zuordnung zum Empfänger. Für die spätere Projekthistorie bleibt zu klären, wie die Plattform tatsächliche Mitarbeit und externe Referenzprojekte erfasst.
+#### C. Gemeinsame Navigation prüfen
 
-Die drei kurzen Commit-Hashes stammen aus einem früheren Rebase von `feature/sidebar`. Für die Abgabe ersetze ich sie durch erreichbare Links zu den endgültigen Commits.
+1. Über das Logo zum Dashboard wechseln. Als Unternehmen den Schnellzugriff zur Projekterstellung prüfen.
+2. In den Einstellungen das Theme wechseln und eine weitere Seite öffnen. Datenschutz und Impressum über die jeweiligen Links aufrufen.
+3. Vorhandene Beispielchats können für die Navigation genutzt werden. Die Chatfunktion gehört zum Beitrag anderer Teammitglieder.
 
-### Layout und Navigation in der Anwendung nachvollziehen
+**Offene Testdaten** – Für A und B jeweils Testkonto oder README-Verweis, konkreten Standort, Skill und erwarteten Treffer ergänzen. Die bisherige Suchlogik verwendet Städte. Ob zusätzliche Länderfilter verfügbar sind, ist noch zu bestätigen.
 
-1. Das Dashboard öffnen und Schriftarten, Seitenabstände und Kachelanordnung prüfen.
-2. Von der Sidebar zum Dashboard, zur Suche und zu den Einstellungen wechseln. Prüfen, ob das gemeinsame Layout erhalten bleibt.
-3. Das Logo und als Unternehmen den Schnellzugriff „Projekt erstellen“ prüfen.
-4. Die verbleibenden Punkte abgleichen. Im zuletzt gezeigten Stand blieb die Sidebar dauerhaft aufgeklappt. Die Einstellungen waren wieder erreichbar, die Links zu Datenschutz und Impressum führten zuletzt zu Fehlern.
+### Nachweise für die vertikalen Features
 
----
+| Kürzel | Was der Nachweis zeigen soll | Beleg |
+| --- | --- | --- |
+| S1 | Sucheingaben, Vorschläge, Chips und beide Ergebnisansichten | Offen – Template-Commit |
+| S2 | Verarbeitung in Flask und rollenabhängige Abfragen | Offen – Commits zur Suche und SQL-Logik |
+| B1 | HTML der Projektdetails und Einbindung des Formulars | Offen – Template-Commit |
+| B2 | Validierung, Prüfung und Speicherung der Bewerbung | Offen – Commits zur Formularverarbeitung und zu den Hilfsfunktionen |
 
 ## Portfolio Ownership
 
-Ich übernehme Portfolio **C** in unserem **vierköpfigen Team**. Mein Schwerpunkt liegt auf der Nutzerführung, dem gemeinsamen Seitenaufbau und der Konsistenz der Oberfläche. Portfolio C umfasst laut Kurs auch gemeinsame Codekonventionen und die Integration der Teambeiträge. [Portfolio-Aufteilung des Moduls](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership)
+Ich übernehme in unserem vierköpfigen Team **Portfolio C**. Ich habe das Frontend-Design in Absprache mit meinen Teamkollegen festgelegt. Für die Orientierung ist besonders wichtig, dass die Navigation beim Wechsel zwischen Dashboard, Suche, Detailansicht und Einstellungen erhalten bleibt.
 
-| Portfolio Task | Proof |
-| :-- | :-- |
-| Zentralen Nutzerablauf ausarbeiten. | Dashboard → Suche → Filter → Trefferkarte. **[Dashboard-Skizze, Filterstand und exemplarischen Walkthrough verlinken.]** |
-| Navigation und Seitenstruktur integrieren. | Gemeinsames App-Layout, Sidebar, Seitenabstände und wiederverwendbare Karten. **[Template-Commit und Screenshot verlinken.]** |
-| Formulare, Rückmeldungen und UI-Begriffe abstimmen. | Beschriftung „Filtern“, sichtbare Skill-Auswahl mit Entfernen-Funktion und Rückmeldung bei leerer Ergebnisliste. Regeln für Karten und Buttons in `Design_rules.md`. **[Designregeln und Umsetzung verlinken.]** |
-| Code- und Designkonsistenz koordinieren. | Jinja-Vererbung und Ablage der Stylesheets. **[Eigenen Review oder konkrete Änderung für gemeinsame Konventionen ergänzen.]** |
-| Branch-Integration begleiten. | Rebase von `feature/sidebar` und Konflikt in `styles.css` bearbeitet. **[Erreichbaren Git-Nachweis und Ergebnis für den integrierten Stand ergänzen.]** |
+### Eigene Beiträge und Arbeitsteilung
+
+| Bereich | Mein Anteil | Abgrenzung und Stand |
+| --- | --- | --- |
+| Gemeinsames Layout | Ich habe am Aufbau mit `base.html` und `layoutApp.html` gearbeitet und die Gestaltung von Typografie, Karten, Buttons und Abständen festgelegt. | Die Gestaltungsregeln für Karten und Sidebar sehen `rounded-4` vor und sind in `Design_rules.md` dokumentiert. |
+| Sidebar | Ich habe die Sidebar umgesetzt und das Logo mit dem Dashboard verlinkt. | Navigation und Logo-Link funktionieren. Das Aufklappen bei Hover wurde nicht umgesetzt. |
+| Dashboard | Ich habe die rollenabhängigen Dashboard-Inhalte und Schnellzugriffe umgesetzt. Freelancer sehen unter anderem ihre letzten Bewerbungen, Unternehmen ihre Ausschreibungen. | Die Inhalte funktionieren. Chat und Scrollfunktion sind ausgenommen. |
+| Einstellungen | Ich habe Einstellungen, Theme-Wechsel und die Verlinkung zu Datenschutz und Impressum umgesetzt. | Diese Funktionen sind erreichbar. Der API-Bereich ist ausgenommen. |
+| Skillkatalog | Ich habe das Konzept und die fachliche Gruppierung des Katalogs entworfen. | ChatGPT erzeugte auf Basis meiner Vorgaben eine Ausarbeitung mit 16 Gruppen und 400 Skills sowie einen SQL-Entwurf. Siehe AI Directory 08–10. |
+| Datenbank | Ich habe in der Design-Thinking-Phase erste Anforderungen an Konten, Rollenprofile, Projekte und Bewerbungen skizziert. | Die Implementierung des Schemas und die Erstellung der neuen Unternehmens- und Projekt-CSV waren keine eigenen Beiträge. Der CSV-Import funktioniert inzwischen. |
+
+### Gemeinsame Design- und Codekonventionen
+
+Ich habe dem Team Vorgaben für die Gestaltung und die Entwicklung der Seiten gegeben. Die folgenden Beispiele zeigen, wie ich diese Regeln in meinen eigenen Beiträgen angewendet habe.
+
+| Bereich | Meine Vorgabe für das Team | Beispiel aus SkillBridge |
+| --- | --- | --- |
+| Farben und Schriften | Ich habe die Farbpalette sowie Nunito für Überschriften und Inter für Fließtext festgelegt. | Die Farbwerte stehen zentral in `styles.css`. Die Schriftarten werden lokal über `fonts.css` eingebunden. |
+| Seitenaufbau | Für die HTML-Seiten habe ich die Verwendung von Jinja-Templates vorgegeben. | Das Dashboard und die Projektdetailansicht erben von `layoutApp.html`. Damit verwenden beide Seiten dieselbe Navigation. |
+| Code-Sprache | Ich habe Englisch als einheitliche Sprache für den Quellcode festgelegt. | Im Bewerbungsprozess heißen die Variablen beispielsweise `already_applied`, `is_freelancer` und `cover_letter_text`. Die sichtbaren Hinweise können auf Deutsch bleiben. |
+| Formulare | Ich habe vorgegeben, auf WTForms zu verzichten. | Beim Bewerbungsformular lese ich das Anschreiben über `request.form` aus und prüfe in Python, ob es ausgefüllt ist und die maximale Länge einhält. |
+
+**Datenbankzugriff** – Im Projekt verwenden wir kein SQLAlchemy. Bei der Suche arbeite ich direkt mit parametrisierten SQL-Abfragen für SQLite. Mein Beitrag betrifft hier die Abfragelogik. Die technische Umsetzung des Datenbankschemas lag bei anderen Teammitgliedern.
+
+### Integration im Team
+
+Beim Rebase von `feature/sidebar` habe ich einen Konflikt in `styles.css` bearbeitet. Bei der Integration der Beispieldaten habe ich untersucht, warum nach einer Erfolgsmeldung neue Datensätze fehlten. Die Ursache und den abschließenden Fix ordne ich ohne weiteren Nachweis keiner Person zu.
+
+**Offen P1** – Eigene Designregeln, Dashboard-Skizze und endgültige Commits zu Layout, Sidebar, Dashboard und Einstellungen verlinken.
+
+**Offen P2** – Die vereinbarten Konventionen durch ein Beispiel aus einer weiteren Teamseite oder eine dokumentierte Absprache belegen. Für die Integration einen erreichbaren Commit oder Pull Request nach dem Rebase verlinken.
 
 ### Laufende Dokumentation der Portfolio-Arbeit
 
-| Datum | Konkrete eigene Tätigkeit | Ergebnis / Nachweis |
-| :-- | :-- | :-- |
-| November 2026 | Branch `feature/sidebar` rebased und einen Konflikt in `styles.css` gelöst. | **[Endgültigen Git-Nachweis ergänzen.]** |
-| 29.11.2026 | Standortvorschläge, Skill-Chips und Filteraktion auf der Suchseite zusammengeführt. Den Entwurf für den Budgetregler aus dem ersten Suchumfang genommen, weil er die Ergebnisliste noch nicht beeinflusste. | **[Filter-Commit und älteren HTML-Stand verlinken.]** |
-| 30.11.–02.12.2026 | Dashboard-Kacheln aus der Goodnotes-Skizze in Bootstrap übertragen und Schnellzugriff für Unternehmen ausgearbeitet. | **[Skizze und Template-Nachweis ergänzen.]** |
-| 05.–06.12.2026 | Font-Einbindung, Sidebar-Icons, Logo und Rundungen abgeglichen. Gemeinsame UX/UI-Regeln gebündelt. | **[`Design_rules.md`, Screenshot und geeigneten Commit verlinken.]** |
+Die Daten bezeichnen Bearbeitungszeiträume aus den Projektgesprächen. Die Git-Nachweise folgen separat.
 
----
+| Zeitraum 2026 | Tätigkeit | Ergebnis oder Bezug |
+| --- | --- | --- |
+| 05.–07.11. | Farbpalette, Schriftarten und Jinja-Vererbung ausgearbeitet | Gemeinsames Basistemplate und Grundstile |
+| 12.11. | Sidebar-Branch auf den gemeinsamen Stand gebracht | Konflikt in `styles.css` bearbeitet |
+| 15.11. | Fachbereiche für Skills gruppiert und Katalogentwurf konkretisiert | Gemeinsame Begriffe für Projektanforderungen und Profile |
+| 29.11. | Standortvorschläge, Skill-Chips und Filteraktion verbunden | Budgetregler ohne Filterwirkung aus dem Entwurf entfernt |
+| 30.11.–02.12. | Goodnotes-Skizze des Dashboards in ein Bootstrap-Raster übertragen | Kacheln und Schnellzugriff zur Projekterstellung |
+| 05.–06.12. | Schriftpfade, Icons, Logo, Rundungen und Einstellungen bearbeitet | Gestaltungsregeln zusammengeführt |
+| 07.–08.12. | Bewerbungsformular in die Detailseite eingebunden und die Verarbeitung überarbeitet | Validierung und Speicherung der Bewerbung |
+| 09.–10.12. | Rollenabhängige Dashboard-Inhalte und Formularabhängigkeiten geprüft | Fehlende Inhalte untersucht und auf verbliebene WTForms-Nutzung geprüft |
+| 11.12. | Flächennutzung des Dashboards beurteilt und Importprobleme untersucht | Anpassungsmöglichkeiten für Kacheln und Buttons verglichen. CSV-Import inzwischen funktionsfähig. |
 
 ## Design Decisions that I led
 
-| Design Decision | Dokumentation | Eigener Beitrag / Nachweise für betrachtete Alternativen |
-| :-- | :-- | :-- |
-| Suchumfang der ersten Version | Eigene Notizen „Design Thinking – Search Page“ und Beschreibung unten. | Ich habe den Suchumfang während der Implementierung eingegrenzt. **[Frühe Suchansicht oder Skizze und finalen Filterstand verlinken.]** |
-| Gemeinsamer Skillkatalog | Eigene Notizen „Was sind Skills und wie sehen diese aus?“ und Beschreibung unten. | Ich habe Fachbereiche für die Gruppierung vorgeschlagen und die Gründe für eine einheitliche Auswahl festgehalten. Die Entscheidung fiel im Team. **[Eigene Rolle bei der Leitung sowie die Belege für beide Optionen ergänzen.]** |
+### 01 – Welche Suchkriterien gehören in die erste Version?
 
-### 1. Suchumfang der ersten Version
+#### Meta
 
-**Meta** – Entschieden. **[Entscheidungsdatum bestätigen.]**
+- **Status** – Decided
+- **Updated** – 11-Dec-2026
+- **Verantwortung** – Ich habe den Umfang bei der Umsetzung der Suche eingegrenzt.
 
-**Problem statement** – Freelancer sollen schnell passende Projekte finden. Die Oberfläche soll außerdem Unternehmen bei der Suche nach geeigneten Freelancern unterstützen. Der erste Entwurf sah eine freie Stichwortsuche für Titel und Beschreibungen sowie Filter für Standort, Vergütung und Arbeitsmodell vor.
+#### Problem statement
 
-**Decision** – Die erste Version bietet Standort und bis zu drei Skills. Ich habe mich beim Implementieren darauf konzentriert, für eingegebene Städte und Skills passende Katalogwerte vorzuschlagen. Die Trefferabfrage verwendet die gewählte Stadt und die Skill-IDs. So lassen sich die Kriterien direkt in SQL prüfen. Die freie, fehlertolerante Suche über mehrere Wörter in Titeln und Beschreibungen erwies sich für die erste Version als aufwendiger. Den Budgetslider habe ich entfernt, da er im Entwurf noch keine Filterwirkung hatte. Empfehlungen anhand des Nutzerprofils bleiben eine spätere Erweiterung.
+Freelancer sollen offene Projekte nach Ort und Fähigkeiten eingrenzen können. Unternehmen benötigen vergleichbare Kriterien für die Suche nach Freelancern. Im ersten Entwurf waren auch Freitext, Vergütung und Arbeitsmodell vorgesehen.
 
-**Regarded options** – In den Entwurfsnotizen habe ich reine Filter, eine reine Suchleiste, getrennte Bedienung von Suchleiste und Filtern sowie eine vollständig integrierte Suche betrachtet. Der Entwurf mit Freitext und Filtern bot mehr Spielraum für individuelle Eingaben. Die gewählte Variante nutzt klar definierte Kriterien, die sich mit dem vorhandenen Datenmodell reproduzierbar verarbeiten lassen. **[Greifbare Entwurfsstände verlinken.]**
+#### Decision
 
-### 2. Gemeinsamer Skillkatalog für Profile und Projekte
+Ich habe die erste Version auf Standort und höchstens drei Skills begrenzt. Die Vorschläge erleichtern die Eingabe. Die eigentliche Abfrage verwendet den übernommenen Ort und eindeutige Skill-IDs. Den Budgetregler habe ich aus dem Entwurf entfernt, weil seine Bedienung die Ergebnisliste noch nicht veränderte.
 
-**Meta** – Im Team entschieden. **[Entscheidungsdatum und eigenen Leitungsanteil ergänzen.]**
+#### Regarded options
 
-**Problem statement** – Freelancer sollen ihre Fähigkeiten sichtbar machen. Unternehmen sollen Skills als Anforderungen für einzelne Projekte angeben können. Für Suche und Vergleich brauchen beide Seiten gemeinsame Bezeichnungen für dieselbe Fähigkeit.
+| Variante | Vorteil | Nachteil |
+| --- | --- | --- |
+| Freie Suche in Titel und Beschreibung | Individuelle Suchbegriffe möglich | Mehrere Wörter und Schreibvarianten erschweren eine nachvollziehbare Trefferlogik. |
+| Freitext und zusätzliche Filter | Mehr Kriterien für die Eingrenzung | Freitext und Filter müssen konsistent zusammenwirken. Der frühe Regler hatte noch keine Wirkung. |
+| Standort und Skills mit Vorschlägen | Katalogwerte lassen sich direkt prüfen und als aktive Auswahl zeigen. | Andere Kriterien wie das Budget bleiben vorerst außerhalb der Suche. |
 
-**Decision** – Das Team hat sich für einen vorgegebenen, nach IT-Fachbereichen gegliederten Katalog entschieden. Ich habe Themenbereiche wie Frontend, Backend, Datenanalyse und UI/UX für die Gruppierung vorgeschlagen. Profile und Projekte können denselben Skill über seine ID zuordnen. Das Datenmodell sieht dafür `skill_group`, `skill` und die Zuordnungen zu Profilen und Projekten vor. Für den Entwurf entstand ein Katalog mit 16 Gruppen und 400 Skills. Der Katalog soll beim Einrichten der Datenbank über SQL-Startdaten geladen werden. Die Übernahme des vorbereiteten Imports in die Projektdatenbank ist am Abgabestand zu prüfen.
+**Offen D1** – Eigene Notizen „Design Thinking – Search Page“, frühen Entwurf mit Budgetregler und umgesetzte Filteransicht verlinken.
 
-**Regarded options** – Frei angelegte Skills wären flexibel, könnten aber durch Schreibvarianten wie „JavaScript“ und „JS“ mehrdeutige Einträge erzeugen. Ein gemeinsamer Katalog erleichtert den Vergleich und die Filterung. Neue Skills müssen in den Katalog aufgenommen werden, bevor sie ausgewählt werden können. **[Eigene Diskussionsnotizen, Entwurfsartefakt und den verwendeten Katalog verlinken.]**
+### 02 – Wie viel Platz soll die Sidebar einnehmen?
 
-[Format für Design Decisions im Modul](https://hwrberlin.github.io/fswd/design-decisions.html)
+#### Meta
+
+- **Status** – Decided für die aktuelle Version
+- **Updated** – 11-Dec-2026
+- **Verantwortung** – Ich habe die Sidebar umgesetzt und das Frontend-Design im Team abgestimmt.
+
+#### Problem statement
+
+Die Navigation soll auf den internen Seiten verständlich bleiben. Auf dem Dashboard konkurriert sie mit den Kacheln um die verfügbare Breite.
+
+#### Decision
+
+In der aktuellen Version bleibt die Navigation ohne Hover-Mechanismus nutzbar. Das Logo führt zum Dashboard. Der frühere Entwurf, Beschriftungen erst beim Überfahren mit der Maus anzuzeigen, wurde nicht umgesetzt.
+
+#### Regarded options
+
+| Variante | Vorteil | Nachteil |
+| --- | --- | --- |
+| Sichtbare Icons und Beschriftungen | Die Bedeutung der Einträge ist unmittelbar erkennbar. | Die Sidebar beansprucht dauerhaft Breite. |
+| Kompakte Sidebar mit Beschriftungen bei Hover | Mehr Platz für Inhalte im Ruhezustand | Bei Touch- und Tastaturbedienung wäre ein weiterer Zugang zu den Beschriftungen erforderlich. |
+
+**Offen D2** – Frühe Sidebar-Version und aktuellen Screenshot verlinken. Den tatsächlichen Grund für den Verzicht auf Hover ergänzen. Die Tabelle beschreibt die Abwägung und belegt keinen durchgeführten Nutzertest.
+
+### Gemeinsame Entscheidung zum Skillkatalog
+
+Ich habe in der Entwurfsphase Fachbereiche wie Frontend, Backend, Datenanalyse und UI/UX vorgeschlagen. Im Team fiel die Entscheidung für gemeinsame Katalogwerte. Freie Eingaben hätten neue Fähigkeiten sofort zugelassen, aber auch unterschiedliche Schreibweisen wie „JS“ und „JavaScript“. Ein gemeinsamer Katalog ermöglicht die Zuordnung über dieselbe ID und muss bei neuen Skills gepflegt werden. Meine Rolle lag im Entwurf des Katalogs. Die Ausarbeitung mit KI ist in den Einträgen 08–10 dokumentiert.
 
 ---
+
+## Offene Prüfung vor der Abgabe
+
+- **Eigenanteil** – Commit-Links für S1, S2, B1, B2 und P1–P2 ergänzen. Die Zuordnung von Scrollfunktion und API-Bereich bestätigen.
+- **Walkthrough** – Mit neuen Beispieldaten je einen reproduzierbaren Test für beide Rollen festhalten. Eine erneute Bewerbung gesondert testen.
+- **Designentscheidungen** – D1 und D2 durch eigene Entwürfe und Versionsstände belegen. Den Grund für die Sidebar-Variante präzisieren.
+- **KI-Nutzung** – Das ursprüngliche Verzeichnis ist unvollständig. Weitere Nutzungen einschließlich der Bearbeitung dieser Datei im Codex/Work-Modus vor der Abgabe mit der Lehrperson klären und vollständig dokumentieren.
+- **Erklärung** – Verbindliche Modulvorlage und Rückmeldung der Lehrperson berücksichtigen.
+
+[Bewertung und KI-Richtlinie der HWR](https://hwrberlin.github.io/fswd/assessment.html) · [Vorlage für Designentscheidungen](https://hwrberlin.github.io/fswd/design-decisions.html)
 
 ## AI Directory
 
@@ -170,3 +234,4 @@ Jede Nutzung ist konkret zu dokumentieren. Die folgenden offenen Einträge sind 
 | 09 | ChatGPT, 15.11.2026 | Einen gemeinsamen Skillkatalog erstellen, aus dem Freelancer ihre Kenntnisse und Unternehmen ihre Projektanforderungen auswählen können. | Dateien `SkillBridge-Skillkatalog-400.md` und `SkillBridge-Skillkatalog-400.json`; inhaltliche Grundlage für die Tabelle `skill`. | Ich verlangte mindestens 300 konkrete Skills passend zu den zuvor festgelegten Gruppen. ChatGPT erstellte 400 Skills mit Beschreibungen, eindeutigen IDs und Schlüsseln. Auf meine anschließende Vorgabe wurden alternative Schreibweisen und zusätzliche Gruppenzuordnungen entfernt. Die überarbeitete Fassung enthält genau eine Gruppe pro Skill und jeweils 25 Skills pro Gruppe. Anzahl, eindeutige Einträge und gültige Gruppenzuordnungen wurden programmatisch geprüft. |
 | 10 | ChatGPT, 15.11.2026 | SQL-Code zum Eintragen der Skillgruppen und Skills erstellen und dessen Ausführbarkeit prüfen. | Datei `SkillBridge-Skills-Import.sql`; INSERT-Anweisungen für `skill_group (id, name)` und `skill (id, name, group_id)`. | Ich stellte beispielhafte INSERT-Anweisungen bereit und bat um entsprechenden Code für den vollständigen Katalog. ChatGPT erzeugte eine SQL-Datei mit 16 Skillgruppen und 400 Skills sowie den passenden Fremdschlüsselzuordnungen. Der Import wurde in einer separaten SQLite-Testdatenbank ausgeführt und auf vollständige Datensätze, jeweils 25 Skills pro Gruppe und gültige Fremdschlüssel geprüft. Die Datei setzt bereits angelegte, leere Zieltabellen voraus. Eine Übernahme in das Projekt-Repository oder die eigentliche Projektdatenbank ist im Chat nicht dokumentiert. |
 | 11 | ChatGPT, 02.12.2026 | Einen Schnellzugriff zum Erstellen eines Projekts in das SkillBridge-Dashboard einbauen und die Verlinkung mit Flask und Jinja verstehen. | HTML- und Jinja-Codebeispiel für den Schnellzugriff „Projekt erstellen“ in der vorhandenen Bootstrap-Karte. | Ich schlug vor, für den Schnellzugriff ein `div` für „Projekt erstellen“ anzulegen und darin einen Button mit einem Jinja-Ausdruck einzufügen. Anschließend zeigte ich meine vorhandene Bootstrap-Karte. ChatGPT griff meinen Vorschlag auf, setzte einen als Button gestalteten Link in den vorhandenen `card-body` ein und erklärte, wie Flask über `url_for('project_new')` den Pfad zum Projektformular liefert und Jinja ihn in das `href` einsetzt. |
+| 12 | ChatGPT, 11.12.2026 | Schwächen des bestehenden Dashboard-Designs identifizieren und Möglichkeiten zur Verbesserung der Benutzeroberfläche nachvollziehen. | Codebeispiele für `templates/dashboard.html`, insbesondere Bootstrap-Klassen, Panelgrößen, Abstände und Buttons. | Ich stellte meinen bestehenden Dashboard-Code bereit und beschrieb die aus meiner Sicht vorhandenen Schwächen hinsichtlich der Flächennutzung, Panelgrößen, Abstände und uneinheitlichen Buttons. Außerdem schlug ich vor, die Schnellzugriffe durch kurze Beschreibungstexte zu ergänzen. Ich fragte, an welchen Stellen des Codes und mit welchen Bootstrap-Klassen beziehungsweise CSS-Eigenschaften ich diese Anpassungen vornehmen kann. ChatGPT erklärte die entsprechenden Gestaltungsmöglichkeiten und lieferte Codebeispiele bis hin zu einer vollständigen beispielhaften Überarbeitung des Templates. |
