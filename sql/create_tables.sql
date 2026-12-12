@@ -103,34 +103,6 @@ CREATE TABLE application (
     FOREIGN KEY (project_id) REFERENCES project(id)
 );
 
-CREATE TABLE education (
-    id INTEGER PRIMARY KEY,
-    freelancer_id INTEGER NOT NULL,
-    institution TEXT NOT NULL,
-    degree TEXT NOT NULL,
-    field_of_study TEXT NOT NULL,
-    start_date TEXT NOT NULL,
-    end_date TEXT,
-
-    CHECK (end_date >= start_date),
-
-    FOREIGN KEY (freelancer_id) REFERENCES freelancer(id) ON DELETE CASCADE
-);
-
-CREATE TABLE work_experience (
-    id INTEGER PRIMARY KEY,
-    freelancer_id INTEGER NOT NULL,
-    job_title TEXT NOT NULL,
-    company_name TEXT NOT NULL,
-    description TEXT,
-    start_date TEXT NOT NULL,
-    end_date TEXT,
-
-    CHECK (end_date >= start_date),
-
-    FOREIGN KEY (freelancer_id) REFERENCES freelancer(id) ON DELETE CASCADE
-);
-
 CREATE TABLE conversation (
     id INTEGER PRIMARY KEY,
     company_id INTEGER,
