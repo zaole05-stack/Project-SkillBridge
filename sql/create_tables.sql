@@ -136,6 +136,8 @@ CREATE TABLE conversation (
     company_id INTEGER,
     freelancer_id INTEGER,
     project_id INTEGER,
+    company_last_read_at TEXT,
+    freelancer_last_read_at TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (company_id) REFERENCES company(id) ON DELETE SET NULL,
@@ -153,6 +155,7 @@ CREATE TABLE message (
     FOREIGN KEY (conversation_id) REFERENCES conversation(id) ON DELETE CASCADE,
     FOREIGN KEY (sender_id) REFERENCES user(id) ON DELETE SET NULL
 );
+CREATE INDEX idx_message_conversation ON message(conversation_id);
 
 CREATE TABLE location (
     id INTEGER PRIMARY KEY,

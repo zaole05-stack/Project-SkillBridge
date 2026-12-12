@@ -1,0 +1,31 @@
+id;company_name;industry;description;website;city;logo
+8;Rheinwerk Logistik AG;Logistik & Transport;Kontraktlogistik und Stückgutverkehr für Industrie und Handel.;https://rheinwerk-logistik.example;Köln;uploads/company_logos/rheinwerk-logistik.png
+9;MediCura Health GmbH;Gesundheitswesen;Software für Kliniken und Arztpraxen.;https://medicura-health.example;Leipzig;
+10;Mainufer Privatbank AG;Finanzdienstleistungen;Privatbank für vermögende Kunden und Mittelstand.;https://mainufer-bank.example;Frankfurt am Main;uploads/company_logos/mainufer-bank.png
+11;Neckarmobil GmbH;Automobil & Mobilität;Software und Services rund um Elektromobilität.;https://neckarmobil.example;Stuttgart;uploads/company_logos/neckarmobil.png
+12;Elbmarkt Handelsgruppe GmbH;Handel & E-Commerce;Regionale Supermarktkette mit Online-Shop.;https://elbmarkt.example;Dresden;
+13;Weserblick Versicherung AG;Versicherungen;Sach- und Kfz-Versicherer für Privat- und Gewerbekunden.;https://weserblick-versicherung.example;Bremen;uploads/company_logos/weserblick-versicherung.png
+14;Lernwerk EduTech GmbH;Bildung & E-Learning;Digitale Lernplattformen für Schulen und Hochschulen.;https://lernwerk.example;Dortmund;uploads/company_logos/lernwerk.png
+15;Präzitech Maschinenbau GmbH;Maschinenbau & Industrie;Hersteller von CNC-Werkzeugmaschinen.;https://praezitech.example;Essen;
+16;Rheinblick Media GmbH;Medien & Verlag;Regionaler Zeitungsverlag mit Digitalangeboten.;https://rheinblick-media.example;Düsseldorf;uploads/company_logos/rheinblick-media.png
+17;FeldFrisch Foods GmbH;Lebensmittel & Landwirtschaft;Erzeugung und Vertrieb regionaler Lebensmittel.;https://feldfrisch.example;Hannover;uploads/company_logos/feldfrisch.png
+18;Spreeware Software GmbH;IT & Software;SaaS-Lösungen für mittelständische Unternehmen.;https://spreeware.example;Berlin;
+19;Alster Reisen GmbH;Tourismus & Reisen;Online-Reiseveranstalter für Städte- und Pauschalreisen.;https://alster-reisen.example;Hamburg;uploads/company_logos/alster-reisen.png
+20;Isar Immobilien Gruppe GmbH;Immobilien;Verwaltung und Vermietung von Wohn- und Gewerbeimmobilien.;https://isar-immobilien.example;München;uploads/company_logos/isar-immobilien.png
+21;Elbkontor Steuerberatung PartG;Steuer- & Rechtsberatung;Steuerberatung für Selbstständige und kleine Unternehmen.;https://elbkontor.example;Hamburg;
+22;Kiezrad Sharing GmbH;Mobilität & Sharing;E-Bike- und E-Scooter-Sharing in deutschen Großstädten.;https://kiezrad.example;Berlin;uploads/company_logos/kiezrad.png
+23;Isarstrom Energie GmbH;Energie & Versorgung;Regionaler Strom- und Gasversorger.;https://isarstrom.example;München;uploads/company_logos/isarstrom.png
+24;Ruhrbau Projekt GmbH;Bauwesen;Planung und Ausführung von Wohn- und Gewerbebauten.;https://ruhrbau.example;Dortmund;
+25;Domnetz Telekommunikation GmbH;Telekommunikation;Glasfaser- und Mobilfunkanbieter im Rheinland.;https://domnetz.example;Köln;uploads/company_logos/domnetz.png
+26;Pharmalux Labor GmbH;Pharma & Life Sciences;Auftragslabor für klinische Studien.;https://pharmalux.example;Frankfurt am Main;uploads/company_logos/pharmalux.png
+27;Neckartal Chemie AG;Chemie;Herstellung von Spezialchemikalien für die Industrie.;https://neckartal-chemie.example;Stuttgart;
+28;Messewerk Leipzig GmbH;Veranstaltungen & Messen;Organisation von Fach- und Publikumsmessen.;https://messewerk.example;Leipzig;uploads/company_logos/messewerk.png
+29;KommunalDigital eG;Öffentliche Verwaltung;IT-Dienstleister für Städte und Gemeinden.;https://kommunaldigital.example;Hannover;uploads/company_logos/kommunaldigital.png
+30;Hafenkante Fashion GmbH;Mode & Lifestyle;Modelabel mit eigenem Online-Shop.;https://hafenkante.example;Hamburg;
+31;FitWerk Studios GmbH;Sport & Fitness;Fitnessstudio-Kette mit digitalen Kursangeboten.;https://fitwerk.example;Düsseldorf;uploads/company_logos/fitwerk.png
+32;Weser Windkraft GmbH;Erneuerbare Energien;Betrieb von On- und Offshore-Windparks.;https://weser-windkraft.example;Bremen;uploads/company_logos/weser-windkraft.png
+33;Sachsenpflege GmbH;Pflege & Soziales;Ambulante und stationäre Pflegeeinrichtungen.;https://sachsenpflege.example;Dresden;
+34;Ruhrgenuss Gastro GmbH;Gastronomie & Hotellerie;Restaurants und Hotels im Ruhrgebiet.;https://ruhrgenuss.example;Essen;uploads/company_logos/ruhrgenuss.png
+35;Kiezkasse Payments GmbH;FinTech;Zahlungslösungen für Online-Händler.;https://kiezkasse.example;Berlin;uploads/company_logos/kiezkasse.png
+36;Isarpixel Games GmbH;Games & Unterhaltung;Entwicklung von Mobile- und PC-Spielen.;https://isarpixel.example;München;
+37;Westfalen Personalservice GmbH;Personal & Recruiting;Personalvermittlung für IT- und Ingenieurberufe.;https://westfalen-personal.example;Dortmund;uploads/company_logos/westfalen-personal.png

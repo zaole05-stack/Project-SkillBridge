@@ -88,3 +88,13 @@ select,
 textarea {
     font: inherit;
 }
+
+
+/* Dashboard-spezifische Stile */
+.dashboard .card {
+    background-color: #d6eef2;
+}
+
+.dashboard .list-group {
+    --bs-list-group-bg: transparent;
+}

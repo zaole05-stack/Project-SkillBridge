@@ -3,6 +3,7 @@ import sqlite3
 from functools import wraps
 
 from dotenv import load_dotenv
+import chat_logic
 from externe_api import create_api_key, externe_api 
 from flask import (
     Flask,
@@ -21,10 +22,6 @@ import profile_logic
 import project_logic
 import application_logic
 from fuzzy_search import fuzzy_search
-from flask_wtf import FlaskForm
-from wtforms import TextAreaField
-from wtforms.validators import DataRequired, Length
-
 
 
 
@@ -475,58 +472,86 @@ def project_new():
 @login_required
 @profile_required
 def project_detail(project_id):
-    ist_freelancer = session["role"] == "freelancer"
+    user_id = session["user_id"]
+    role = session["role"]
+    is_freelancer = role == "freelancer"
 
-    if request.method == "POST" and not ist_freelancer:
+    if request.method == "POST" and not is_freelancer:
         abort(403)
 
     project = project_logic.project_after_id(project_id)
     if project is None:
         abort(404)
 
-    user_id = session["user_id"]
-    formular = FlaskForm()
-    anschreiben = ""
-    fehler = None
+    already_applied = is_freelancer and application_logic.has_application(
+        user_id, project_id
+    )
+
+    cover_letter = ""
+    error = None
 
     if request.method == "POST":
+        if already_applied:
+            return redirect(url_for("project_detail", project_id=project_id), code=303)
+
         if project["status"] != "open":
             abort(409, description="Dieses Projekt nimmt aktuell keine Bewerbungen an.")
 
-        if not formular.validate_on_submit():
-            abort(400, description="Bitte lade die Seite neu und sende die Bewerbung erneut.")
+        cover_letter = request.form.get("cover_letter", "").strip()
 
-        anschreiben = request.form.get("cover_letter", "").strip()
-
-        if not anschreiben:
-            fehler = "Schreib einen kurzen Bewerbungstext."
-        elif len(anschreiben) > 1000:
-            fehler = "Das Anschreiben darf höchstens 1.000 Zeichen lang sein."
+        if not cover_letter:
+            error = "Schreib einen kurzen Bewerbungstext."
+        elif len(cover_letter) > 1000:
+            error = "Das Anschreiben darf höchstens 1.000 Zeichen lang sein."
         else:
-            application_logic.save_application(user_id, project_id, anschreiben)
+            application_logic.save_application(user_id, project_id, cover_letter)
             return redirect(url_for("project_detail", project_id=project_id), code=303)
 
-    schon_beworben = ist_freelancer and application_logic.has_application(
-        user_id, project_id
-    )
+    # Nur das Unternehmen, dem das Projekt gehört, sieht die Bewerbungen
+    is_project_owner = role == "company" and project["company_id"] == user_id
+
+    applications = []
+
+    if is_project_owner:
+        applications = application_logic.bewerbungen_zum_projekt(project_id)
 
     return render_template(
         "project_details.html",
         project=project,
-        ist_freelancer=ist_freelancer,
-        schon_beworben=schon_beworben,
-        formular=formular,
-        anschreiben=anschreiben,
-        fehler=fehler,
+        is_freelancer=is_freelancer,
+        already_applied=already_applied,
+        cover_letter=cover_letter,
+        error=error,
+        is_project_owner=is_project_owner,
+        applications=applications,
     )
 
-
-
-@app.route("/chat")
+@app.route("/project_detail/<int:project_id>/application/<int:application_id>",methods=["POST"],)
 @login_required
 @profile_required
-def chat():
-    return render_template("chat.html")
+def bewerbung_entscheiden(project_id, application_id):
+    # Nur Unternehmen dürfen über Bewerbungen entscheiden
+    if session["role"] != "company":
+        abort(403)
+
+  
+    entscheidung = request.form.get("entscheidung", "")
+    if entscheidung not in ("accepted", "rejected"):
+        abort(400)
+
+    geaendert = application_logic.bewerbung_status_setzen(
+        application_id, project_id, session["user_id"], entscheidung
+    )
+    if not geaendert:
+        abort(404)
+
+    if entscheidung == "accepted":
+        flash("Die Bewerbung wurde angenommen.", "success")
+    else:
+        flash("Die Bewerbung wurde abgelehnt.", "info")
+
+    return redirect(url_for("project_detail", project_id=project_id), code=303)
+
 
 @app.route("/settings", methods=["GET", "POST"])
 @login_required
@@ -554,7 +579,68 @@ def settings():
         api_key=api_key,
         is_company=is_company,
     )
+@app.route("/chat")
+@app.route("/chat/<int:conversation_id>", methods=["GET", "POST"])
+@login_required
+@profile_required
+def chat(conversation_id=None):
+    user_id = session["user_id"]
+    role = session["role"]
+    conversations = chat_logic.get_conversations(user_id, role)
 
+    if conversation_id is None:
+        active_conversation = (
+            chat_logic.get_conversation_by_id(conversations[0]["id"], user_id)
+            if conversations
+            else None
+        )
+    else:
+        active_conversation = chat_logic.get_conversation_by_id(
+            conversation_id, user_id
+        )
+        if active_conversation is None:
+            abort(404)
+
+    formular = FlaskForm()
+    fehler = None
+    nachricht_text = ""
+
+    if request.method == "POST":
+        if not formular.validate_on_submit():
+            abort(400)
+
+        if active_conversation["company_id"] is None or active_conversation["freelancer_id"] is None:
+            fehler = "Der Gesprächspartner existiert nicht mehr."
+        else:
+            nachricht_text = request.form.get("body", "").strip()
+            if not nachricht_text:
+                fehler = "Bitte gib eine Nachricht ein."
+            elif len(nachricht_text) > 2000:
+                fehler = "Die Nachricht darf höchstens 2000 Zeichen lang sein."
+            else:
+                chat_logic.post_message(
+                    active_conversation["id"], user_id, nachricht_text
+                )
+                return redirect(
+                    url_for("chat", conversation_id=active_conversation["id"]),
+                    code=303,
+                )
+
+    messages = (
+        chat_logic.get_messages(active_conversation["id"])
+        if active_conversation
+        else []
+    )
+
+    return render_template(
+        "chat.html",
+        conversations=conversations,
+        active_conversation=active_conversation,
+        messages=messages,
+        formular=formular,
+        fehler=fehler,
+        nachricht_text=nachricht_text,
+    )
 
 @app.route("/data_protection")
 def datenschutz():
