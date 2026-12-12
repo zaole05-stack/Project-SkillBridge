@@ -1,0 +1,8 @@
+# SkillBridge – Code-Regeln
+
+- **Formulare** ohne WTForms in HTML erstellen. POST-Daten mit `request.form` auslesen und in Flask validieren.
+- **Datenbank** ohne SQLAlchemy nutzen. SQLite-Abfragen über `get_db_con()` ausführen und Werte mit `?` als Parameter übergeben.
+- **Design** mit Bootstrap und dem gemeinsamen Basis-CSS umsetzen. Eigene Styles nur bei Bedarf ergänzen.
+- **Sprache** für Funktionen und Variablen ist Englisch (`snake_case`). Texte der Benutzeroberfläche auf Deutsch schreiben.
+- **Templates** mit Jinja und gemeinsamen Layouts erstellen. In `render_template()` und im Template dieselben Variablennamen verwenden.
+- **Tests** vor dem Commit für alle betroffenen Rollen durchführen. Bei Umbenennungen auch verknüpfte Routen und Templates prüfen.
