@@ -73,7 +73,7 @@ Das Feature bildet damit die Grundlage für die rollenabhängige Benutzerführun
 | Implementierung der Weiterleitung in Abhängigkeit vom Profileinrichtungsstatus | [8b22d7c](https://github.com/zaole05-stack/Project-SkillBridge/commit/8b22d7c) |
 | Erweiterung der Flask-Session um die Benutzerrolle und Anpassung des Zugriffsschutzes | [f40e5ed](https://github.com/zaole05-stack/Project-SkillBridge/commit/f40e5ed), [3579a1b](https://github.com/zaole05-stack/Project-SkillBridge/commit/3579a1b) |
 | Auslagerung der Profillogik einschließlich der Überprüfung des Profileinrichtungsstatus | [d333111](https://github.com/zaole05-stack/Project-SkillBridge/commit/d333111) |
-| Gestaltung der Login-Seite und der Fehlermeldungen | [431b177](https://github.com/zaole05-stack/Project-SkillBridge/commit/431b177) |
+| Gestaltung der Login-Seite und der Fehlermeldungen | [431b177](https://github.com/zaole05-stack/Project-SkillBridge/commit/431b177), [dd4102a](https://github.com/zaole05-stack/Project-SkillBridge/commit/dd4102a) | |
 | Dokumentation des Session-Managements und des Secret Keys im AI Directory | [ed2c397](https://github.com/zaole05-stack/Project-SkillBridge/commit/ed2c397) |
 
 #### Verwendete Quellen und Hilfsmittel
@@ -129,7 +129,7 @@ Durch die Registrierung und Profileinrichtung wird die Grundlage für die rollen
 | Auslagerung der Validierungs- und Speicherlogik in `profile_logic.py` | [2f8e225](https://github.com/zaole05-stack/Project-SkillBridge/commit/2f8e225), [d333111](https://github.com/zaole05-stack/Project-SkillBridge/commit/d333111) |
 | Auslagerung des gemeinsamen Profilformulars in ein wiederverwendbares Template | [cfe0d96](https://github.com/zaole05-stack/Project-SkillBridge/commit/cfe0d96) |
 | Integration von Erfolgsmeldungen für Registrierung und Profileinrichtung | [36babdc](https://github.com/zaole05-stack/Project-SkillBridge/commit/36babdc) |
-| Gestaltung der Registrierungsseite und der Profileinrichtung | [431b177](https://github.com/zaole05-stack/Project-SkillBridge/commit/431b177), [35fb7ad](https://github.com/zaole05-stack/Project-SkillBridge/commit/35fb7ad) |
+| Gestaltung der Registrierungsseite und der Profileinrichtung | [431b177](https://github.com/zaole05-stack/Project-SkillBridge/commit/431b177), [35fb7ad](https://github.com/zaole05-stack/Project-SkillBridge/commit/35fb7ad), [dd4102a](https://github.com/zaole05-stack/Project-SkillBridge/commit/dd4102a) | |
 
 #### Verwendete Quellen und Hilfsmittel
 
@@ -149,6 +149,8 @@ Darüber hinaus können bestehende Profilbilder und Unternehmenslogos ausgetausc
 
 Zusätzlich wurde eine Funktion zur eigenständigen Löschung des Benutzerkontos implementiert. Die Löschung muss durch die erneute Eingabe des Passworts bestätigt werden. Zugehörige Profildaten, Bewerbungen und gegebenenfalls Projekte werden über die Fremdschlüsselbeziehungen der Datenbank gelöscht. Bestehende Chatverläufe bleiben für die jeweiligen Gesprächspartner erhalten. Nach erfolgreicher Löschung wird die Session beendet und der Benutzer zur Login-Seite weitergeleitet.
 
+Zur Verbesserung der Benutzerfreundlichkeit wurden zusätzlich individuelle Fehlerseiten für nicht existierende Ressourcen (HTTP 404) und zu große HTTP-Anfragen (HTTP 413) implementiert. Beide Fehlerseiten verwenden ein gemeinsames HTML-Template und ermöglichen dem Benutzer die Rückkehr zur Startseite.
+
 Das Feature ermöglicht Freelancern die Präsentation ihrer beruflichen Fähigkeiten und Unternehmen die Darstellung ihres Unternehmens. Gleichzeitig behalten beide Benutzerrollen die Kontrolle über ihre Profilinformationen und ihr Benutzerkonto.
 
 #### Schritt-für-Schritt-Anleitung
@@ -161,7 +163,7 @@ Das Feature ermöglicht Freelancern die Präsentation ihrer beruflichen Fähigke
 6. **Profilbild entfernen:** Die Profilbearbeitung erneut öffnen, die Option zum Entfernen des bestehenden Bildes auswählen und die Änderungen speichern.
 7. **Fremdes Freelancer-Profil aufrufen:** Als Unternehmen die Freelancer-Suche öffnen und eines der Suchergebnisse anklicken. Das entsprechende Profil wird angezeigt. Der Button zur Profilbearbeitung ist nicht vorhanden.
 8. **Fremdes Unternehmensprofil aufrufen:** Als Freelancer ein Projekt öffnen und in der Projektdetailansicht auf den Unternehmensnamen klicken. Das zugehörige Unternehmensprofil wird angezeigt.
-9. **Nicht existierendes Profil aufrufen:** Über die Adresszeile des Browsers ein Profil mit einer nicht existierenden Benutzer-ID aufrufen, beispielsweise `/profile/999999`. Die Anwendung gibt einen HTTP-404-Fehler zurück.
+9. **Nicht existierendes Profil aufrufen:** Über die Adresszeile des Browsers ein Profil mit einer nicht existierenden Benutzer-ID aufrufen, beispielsweise `/profile/999999`. Die Anwendung zeigt eine benutzerdefinierte 404-Fehlerseite an, über die der Benutzer zur Startseite zurückkehren kann.
 10. **Account-Löschung aufrufen:** Mit einem eigens dafür angelegten Testkonto die eigene Profilbearbeitung öffnen und den Bereich „Account löschen“ aufklappen.
 11. **Fehlerhafte Bestätigung testen:** Ein falsches Passwort eingeben und die Löschung bestätigen. Der Vorgang wird abgelehnt und eine entsprechende Fehlermeldung angezeigt.
 12. **Benutzerkonto löschen:** Den Bereich erneut öffnen, das korrekte Passwort eingeben und auf „Account endgültig löschen“ klicken. Das Benutzerkonto wird gelöscht und der Benutzer zur Login-Seite weitergeleitet.
@@ -183,8 +185,9 @@ Das Feature ermöglicht Freelancern die Präsentation ihrer beruflichen Fähigke
 | Implementierung des Austauschs und der Entfernung bestehender Profilbilder einschließlich Fehlerbehandlung                                                   | [477087a](https://github.com/zaole05-stack/Project-SkillBridge/commit/477087a)                                                                                                                                                                 |
 | Beschränkung der Profilbearbeitung auf das eigene Profil und Integration des Bearbeitungsbuttons                                                             | [477087a](https://github.com/zaole05-stack/Project-SkillBridge/commit/477087a), [70ab67e](https://github.com/zaole05-stack/Project-SkillBridge/commit/70ab67e)                                                                                 |
 | Integration von Erfolgsmeldungen für die Profilverwaltung                                                                                                    | [36babdc](https://github.com/zaole05-stack/Project-SkillBridge/commit/36babdc)                                                                                                                                                                 |
-| Gestaltung einer responsiven Profilansicht und des Profilbearbeitungsformulars                                                                               | [35fb7ad](https://github.com/zaole05-stack/Project-SkillBridge/commit/35fb7ad), [88bdad2](https://github.com/zaole05-stack/Project-SkillBridge/commit/88bdad2), [2a70538](https://github.com/zaole05-stack/Project-SkillBridge/commit/2a70538) |
+| Gestaltung einer responsiven Profilansicht und des Profilbearbeitungsformulars                                                                               | [35fb7ad](https://github.com/zaole05-stack/Project-SkillBridge/commit/35fb7ad), [88bdad2](https://github.com/zaole05-stack/Project-SkillBridge/commit/88bdad2), [2a70538](https://github.com/zaole05-stack/Project-SkillBridge/commit/2a70538), [dd4102a](https://github.com/zaole05-stack/Project-SkillBridge/commit/dd4102a) |
 | Implementierung der Account-Löschung im Frontend und Backend einschließlich Passwortbestätigung, Datenbankoperation, Bildlöschung und Beendigung der Session | [fc2607f](https://github.com/zaole05-stack/Project-SkillBridge/commit/fc2607f)                                                                                                                                                                 |
+| Implementierung benutzerdefinierter Fehlerseiten für HTTP 404 und 413 unter Verwendung eines gemeinsamen Templates | [f0a9d44](https://github.com/zaole05-stack/Project-SkillBridge/commit/f0a9d44) |
 
 #### Verwendete Quellen und Hilfsmittel
 
@@ -194,6 +197,44 @@ Das Feature ermöglicht Freelancern die Präsentation ihrer beruflichen Fähigke
 
 
 ---
+
+## Additional Project Contributions
+
+### Datenmodellierung und Datenbankimplementierung
+
+Neben meinen Vertical Features war ich für die initiale Konzeption und Implementierung der relationalen Datenbank verantwortlich.
+
+Hierfür wurde zunächst ein Entity-Relationship-Modell entwickelt, welches die benötigten Entitäten, Attribute und Beziehungen abbildet. Anschließend wurde das Datenmodell in einer SQLite-Datenbank implementiert. Dabei wurden Primär- und Fremdschlüssel sowie verschiedene Constraints zur Sicherstellung der Datenintegrität definiert.
+
+Zur Unterstützung der Entwicklung und zum Testen der Anwendungsfunktionen wurden umfangreiche Beispieldaten erstellt und in die Datenbankinitialisierung integriert. Dadurch stand allen Teammitgliedern eine gemeinsame Datengrundlage zur Verfügung.
+
+Im weiteren Projektverlauf wurde das Datenmodell entsprechend den Anforderungen der implementierten Funktionen angepasst. Abschließend wurden nicht benötigte Tabellen entfernt und die Datenmodelldokumentation mit dem tatsächlichen Implementierungsstand abgeglichen.
+
+#### Nachweis
+
+| Activities | Git Commits |
+|---|---|
+| Initiale Konzeption der Datenbanktabellen und ihrer Beziehungen | [825f8b4](https://github.com/zaole05-stack/Project-SkillBridge/commit/825f8b4) |
+| Erstellung des Entity-Relationship-Modells | [e2fa91a](https://github.com/zaole05-stack/Project-SkillBridge/commit/e2fa91a) |
+| Implementierung der relationalen SQLite-Datenbank | [728c9ce](https://github.com/zaole05-stack/Project-SkillBridge/commit/728c9ce), [984042c](https://github.com/zaole05-stack/Project-SkillBridge/commit/984042c) |
+| Erstellung umfangreicher Beispieldaten | [984042c](https://github.com/zaole05-stack/Project-SkillBridge/commit/984042c) |
+| Integration der Beispieldaten in die Datenbankinitialisierung | [7078b1b](https://github.com/zaole05-stack/Project-SkillBridge/commit/7078b1b) |
+| Anpassung der Datenbankstruktur an die Anforderungen der Registrierung und Profileinrichtung | [f92b2a7](https://github.com/zaole05-stack/Project-SkillBridge/commit/f92b2a7) |
+| Bereinigung nicht benötigter Tabellen und Aktualisierung der Datenmodelldokumentation | [bf66690](https://github.com/zaole05-stack/Project-SkillBridge/commit/bf66690) |
+
+#### Zugehörige Projektdateien
+
+- [Datenmodelldokumentation einschließlich ER-Diagramm](../02-data-model.md)
+- [SQL-Datenbankschema](../../sql/create_tables.sql)
+- [SQL-Beispieldatensatz](../../sql/insert_sample.sql)
+
+#### Verwendete Quellen und Hilfsmittel
+
+- [HWR – FSWD-Vorlesungsmaterialien](https://hwrberlin.github.io/fswd/fswd-intro.html)
+- ChatGPT (siehe [AI Directory](#ai-directory), Eintrag 01)
+
+---
+
 
 ## Portfolio Ownership
 
