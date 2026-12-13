@@ -22,6 +22,12 @@
     <h1 class="text-center">Willkommen</h1>
     <p class="text-center text-body-secondary mb-4">Bitte melde dich mit deinem Konto an.</p>
 
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="alert alert-{{ category }}" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+
     {% if error %}
         <div class="alert alert-danger" role="alert">{{ error }}</div>
     {% endif %}

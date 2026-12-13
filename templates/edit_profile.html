@@ -32,4 +32,53 @@
 
     </section>
 
+    <section class="card border-danger p-4 mb-4 mx-3 profile-edit-card">
+
+        <h3 class="text-danger mb-3">Account löschen</h3>
+
+        <p class="text-body-secondary">
+            Wenn du deinen Account löschst, werden dein Profil,
+            deine Bewerbungen und gegebenenfalls deine Projekte
+            dauerhaft entfernt. Bestehende Chatverläufe bleiben
+            für deine Gesprächspartner erhalten.
+        </p>
+
+        <details>
+            <summary class="btn btn-outline-danger w-100">
+                Account löschen
+            </summary>
+
+            <form
+                method="POST"
+                action="{{ url_for('delete_account') }}"
+                class="mt-4"
+            >
+
+                <div class="alert alert-danger">
+                    Dieser Vorgang kann nicht rückgängig gemacht werden.
+                </div>
+
+                <div class="mb-3">
+                    <label for="delete_password" class="form-label">
+                        Passwort zur Bestätigung
+                    </label>
+
+                    <input
+                        type="password"
+                        id="delete_password"
+                        name="password"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100">
+                    Account endgültig löschen
+                </button>
+
+            </form>
+        </details>
+
+    </section>
+
 {% endblock %}

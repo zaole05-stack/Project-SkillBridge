@@ -1,5 +1,5 @@
 CREATE TABLE user (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     role TEXT NOT NULL CHECK(role IN('freelancer','company')),
@@ -99,8 +99,8 @@ CREATE TABLE application (
 
     UNIQUE (freelancer_id, project_id),
 
-    FOREIGN KEY (freelancer_id) REFERENCES freelancer(id),
-    FOREIGN KEY (project_id) REFERENCES project(id)
+    FOREIGN KEY (freelancer_id) REFERENCES freelancer(id) ON DELETE CASCADE,
+    FOREIGN KEY (project_id) REFERENCES project(id) ON DELETE CASCADE
 );
 
 CREATE TABLE conversation (
