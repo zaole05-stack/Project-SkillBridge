@@ -190,4 +190,6 @@ Die Datenbank verwendet Primär- und Fremdschlüssel, Eindeutigkeitsbedingungen 
 
 ## Related Design Decisions
 
-Design Decision verlinken
+- [Datenbankzugriff – SQL oder SQLAlchemy](design-decisions/dd_datenbankzugriff.md)
+- [Datenmodellierung der Benutzerrollen](design-decisions/dd_datenmodellierung_der_benutzerrollen.md)
+
