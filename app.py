@@ -601,15 +601,15 @@ def chat(conversation_id=None):
         if active_conversation is None:
             abort(404)
 
-    formular = FlaskForm()
     fehler = None
     nachricht_text = ""
 
     if request.method == "POST":
-        if not formular.validate_on_submit():
-            abort(400)
 
-        if active_conversation["company_id"] is None or active_conversation["freelancer_id"] is None:
+        if (
+            active_conversation["company_id"] is None
+            or active_conversation["freelancer_id"] is None
+        ):
             fehler = "Der Gesprächspartner existiert nicht mehr."
         else:
             nachricht_text = request.form.get("body", "").strip()
@@ -637,7 +637,6 @@ def chat(conversation_id=None):
         conversations=conversations,
         active_conversation=active_conversation,
         messages=messages,
-        formular=formular,
         fehler=fehler,
         nachricht_text=nachricht_text,
     )
