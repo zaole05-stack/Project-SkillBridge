@@ -29,7 +29,7 @@
     font-family: var(--font-heading);
     font-size: var(--font-size-xl);
     font-weight: var(--fw-extrabold);
-    color: var(--color-primary);
+    color: var(--bs-body-color);
     text-align: center;
 }
 
@@ -40,24 +40,8 @@
     margin: 0 auto 0.75rem;
 }
 
-.auth-card .btn-primary {
-    --bs-btn-bg: var(--color-primary);
-    --bs-btn-border-color: var(--color-primary);
-    --bs-btn-hover-bg: #054550;
-    --bs-btn-hover-border-color: #054550;
-    --bs-btn-active-bg: #043943;
-    --bs-btn-active-border-color: #043943;
-}
-
-.auth-card a {
-    color: var(--color-primary);
+.auth-card a:not(.btn) {
     font-weight: var(--fw-medium);
-}
-
-/* Dark Mode */
-[data-bs-theme="dark"] .auth-brand,
-[data-bs-theme="dark"] .auth-card a {
-    color: var(--color-secondary);
 }
 
 /* Responsive Design */
