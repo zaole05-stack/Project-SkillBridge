@@ -283,11 +283,13 @@ def dashboard():
         dashboard_projects = project_logic.projekte_aus_bewerbungen(
             user_id, limit=3
         )
-    
+    dashboard_chats = chat_logic.get_conversations(user_id, session["role"], limit=3)
     return render_template(
         "dashboard.html",
         is_company=is_company,
-        dashboard_projekte=dashboard_projects,)
+        dashboard_projekte=dashboard_projects,
+        dashboard_chats=dashboard_chats,
+    )
 
 @app.route("/search")
 @login_required

@@ -21,6 +21,19 @@ def save_application(freelancer_id, project_id, cover_letter):
         """,
         (freelancer_id, cover_letter, project_id),
     )
+    if cursor.rowcount == 0:
+        return False
+    conv_cursor = db_con.execute(
+        """
+        INSERT INTO conversation (company_id, freelancer_id, project_id)
+        SELECT company_id, ?, id FROM project WHERE id = ?
+        """,
+        (freelancer_id, project_id),
+    )
+    db_con.execute(
+        "INSERT INTO message (conversation_id, sender_id, body) VALUES (?, ?, ?)",
+            (conv_cursor.lastrowid, freelancer_id, cover_letter),
+        )
     db_con.commit()
     return cursor.rowcount == 1
 
