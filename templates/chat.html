@@ -76,7 +76,6 @@
                             </p>
                         {% else %}
                             <form method="post" action="{{ url_for('chat', conversation_id=active_conversation.id) }}">
-                                {{ formular.hidden_tag() }}
                                 <div class="mb-2">
                                     <label for="nachricht-body" class="form-label visually-hidden">Nachricht</label>
                                     <textarea id="nachricht-body"

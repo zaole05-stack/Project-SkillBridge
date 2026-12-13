@@ -101,7 +101,21 @@ def profile_required(view):
 
 @app.errorhandler(413)
 def request_too_large(error):
-    return "Die übermittelten Daten sind zu groß.", 413
+    return render_template(
+        "error.html",
+        error_code=413,
+        error_title="Datei zu groß",
+        error_message="Die übermittelten Daten sind zu groß. Bitte verwende eine kleinere Datei."
+    ), 413
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template(
+        "error.html",
+        error_code=404,
+        error_title="Seite nicht gefunden",
+        error_message="Die angeforderte Seite existiert nicht oder ist nicht mehr verfügbar."
+    ), 404
 
 @app.route("/")
 def index():
@@ -601,15 +615,15 @@ def chat(conversation_id=None):
         if active_conversation is None:
             abort(404)
 
-    formular = FlaskForm()
     fehler = None
     nachricht_text = ""
 
     if request.method == "POST":
-        if not formular.validate_on_submit():
-            abort(400)
 
-        if active_conversation["company_id"] is None or active_conversation["freelancer_id"] is None:
+        if (
+            active_conversation["company_id"] is None
+            or active_conversation["freelancer_id"] is None
+        ):
             fehler = "Der Gesprächspartner existiert nicht mehr."
         else:
             nachricht_text = request.form.get("body", "").strip()
@@ -637,7 +651,6 @@ def chat(conversation_id=None):
         conversations=conversations,
         active_conversation=active_conversation,
         messages=messages,
-        formular=formular,
         fehler=fehler,
         nachricht_text=nachricht_text,
     )
