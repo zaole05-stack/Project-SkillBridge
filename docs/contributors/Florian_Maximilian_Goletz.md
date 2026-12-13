@@ -238,20 +238,22 @@ Im weiteren Projektverlauf wurde das Datenmodell entsprechend den Anforderungen 
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
-
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+Ich übernehme in unserem vierköpfigen Team **Portfolio D**. Dieses umfasst die Koordination gemeinsamer Geschäftsregeln, die Sicherstellung einer konsistenten Projektdokumentation sowie die Vorbereitung des Repositorys für die Abgabe.
 
 | Portfolio Task | Proof |
-| :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+|---|---|
+| **Product Rules** | |
+| Identify shared product rules | Definition gemeinsamer Geschäftsregeln für Benutzerrollen, Authentifizierung, Zugriffsschutz, Profileinrichtung, Projekterstellung und Bewerbungen. Absicherung dieser Regeln durch serverseitige Validierung und Datenbank-Constraints. Siehe [app.py](../../app.py) und [create_tables.sql](../../sql/create_tables.sql). |
+| Integrate domain behavior | Trennung der Geschäftslogik von der Routenlogik durch thematisch getrennte Module: [profile_logic.py](../../profile_logic.py), [project_logic.py](../../project_logic.py), [application_logic.py](../../application_logic.py) und [chat_logic.py](../../chat_logic.py). Einheitlicher Datenbankzugriff über [db.py](../../db.py). |
+| Align HTML and API behavior | Die Konzeption und Implementierung der externen REST-API erfolgte im Rahmen der teaminternen Aufgabenverteilung eigenständig durch Ole. Die Integration in die bestehende Anwendung erfolgt unter Verwendung derselben Datenbank, gemeinsamer Datenbank-Constraints sowie der Wiederverwendung bestehender Geschäftslogik, beispielsweise der Funktion `eigene_projekte()`. Siehe [project_logic.py](../../project_logic.py) und [externe_api.py](../../externe_api.py). |
+| **Documentation Quality** | |
+| Maintain documentation structure | Strukturierung der [Projektdokumentation](../) in die Bereiche Product Discovery, Value Proposition, Data Model, Design Decisions und Contributors entsprechend den Vorgaben der Lehrveranstaltung. |
+| Coordinate documentation quality | Abgleich der Projektdokumentation mit dem aktuellen Implementierungsstand. Berücksichtigung einer einheitlichen Struktur, verständlicher Beschreibungen, konsistenter Begrifflichkeiten sowie nachvollziehbarer Verlinkungen innerhalb der Dokumentation. |
+| Review design decisions | Dokumentation gemeinsamer technischer und gestalterischer Entscheidungen sowie Berücksichtigung ihrer Nachvollziehbarkeit und Übereinstimmung mit der tatsächlichen Implementierung. Siehe [Design Decisions](../design-decisions/). |
+| Verify contribution documentation | Verwendung einer gemeinsamen Struktur für die [Contributor-Dokumentationen](../contributors/) mit Vertical Feature Ownership, Portfolio Ownership, Design Decisions und AI Directory. |
+| **Repository Delivery** | |
+| Coordinate release identification | Gemeinsame Integration der Entwicklungsstände über Feature-Branches und Pull Requests in den main-Branch. Siehe [Pull Requests](https://github.com/zaole05-stack/Project-SkillBridge/pulls?q=is%3Apr+is%3Amerged). |
+| Verify readme instructions | Überprüfung der README-Dateien hinsichtlich Vollständigkeit, Aktualität und korrekter Verlinkungen. Sicherstellung einer verständlichen Anleitung zur Einrichtung und Ausführung der Anwendung in der zentralen [README](../../README.md). |
 
 ---
 
