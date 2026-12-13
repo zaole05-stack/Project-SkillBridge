@@ -101,7 +101,21 @@ def profile_required(view):
 
 @app.errorhandler(413)
 def request_too_large(error):
-    return "Die übermittelten Daten sind zu groß.", 413
+    return render_template(
+        "error.html",
+        error_code=413,
+        error_title="Datei zu groß",
+        error_message="Die übermittelten Daten sind zu groß. Bitte verwende eine kleinere Datei."
+    ), 413
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template(
+        "error.html",
+        error_code=404,
+        error_title="Seite nicht gefunden",
+        error_message="Die angeforderte Seite existiert nicht oder ist nicht mehr verfügbar."
+    ), 404
 
 @app.route("/")
 def index():
