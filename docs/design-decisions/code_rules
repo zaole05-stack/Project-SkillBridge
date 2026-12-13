@@ -1,8 +1,57 @@
 # SkillBridge – Code-Regeln
+*Diese Datei wurde mithilfe von KI erstellt.*
 
-- **Formulare** ohne WTForms in HTML erstellen. POST-Daten mit `request.form` auslesen und in Flask validieren.
-- **Datenbank** ohne SQLAlchemy nutzen. SQLite-Abfragen über `get_db_con()` ausführen und Werte mit `?` als Parameter übergeben.
-- **Design** mit Bootstrap und dem gemeinsamen Basis-CSS umsetzen. Eigene Styles nur bei Bedarf ergänzen.
-- **Sprache** für Funktionen und Variablen ist Englisch (`snake_case`). Texte der Benutzeroberfläche auf Deutsch schreiben.
-- **Templates** mit Jinja und gemeinsamen Layouts erstellen. In `render_template()` und im Template dieselben Variablennamen verwenden.
-- **Tests** vor dem Commit für alle betroffenen Rollen durchführen. Bei Umbenennungen auch verknüpfte Routen und Templates prüfen.
+Diese Regeln dienen einer einheitlichen Codebasis, einer strukturierten Zusammenarbeit und der Sicherstellung der Funktionsfähigkeit unserer Anwendung.
+
+## 1. Entwicklung
+
+- **Formulare:** Formulare ohne WTForms in HTML erstellen. POST-Daten mit `request.form` auslesen und in Flask validieren.
+- **Datenbank:** Kein SQLAlchemy verwenden. SQLite-Abfragen über `get_db_con()` ausführen und Werte mit `?` als Parameter übergeben.
+- **Design:** Bootstrap und das gemeinsame Basis-CSS verwenden. Eigene Styles nur bei Bedarf ergänzen. Die gemeinsamen [Design Rules](design_rules.md) beachten.
+- **Sprache:** Funktionen und Variablen auf Englisch und in `snake_case` benennen. Texte der Benutzeroberfläche auf Deutsch schreiben.
+- **Templates:** Jinja und gemeinsame Layouts verwenden. In `render_template()` und im zugehörigen Template dieselben Variablennamen verwenden.
+- **Routing:** Interne Verlinkungen mit `url_for()` erstellen. Änderungen an Endpoints auch in den zugehörigen Templates berücksichtigen.
+- **Codequalität:** Unnötige Wiederholungen vermeiden. Komplexere Funktionen und schwer verständliche Codeabschnitte mit sinnvollen Kommentaren versehen.
+
+## 2. Git-Workflow
+
+- **Branches:** Änderungen am Anwendungscode grundsätzlich auf eigenen Branches durchführen, damit der funktionsfähige Stand des `main`-Branches erhalten bleibt.
+- **Ausnahme:** Änderungen an Dokumentationsdateien innerhalb des `docs/`-Verzeichnisses dürfen direkt auf dem `main`-Branch vorgenommen werden.
+- **Aktualisierung:** Den eigenen Branch regelmäßig mit dem aktuellen Stand des `main`-Branches synchronisieren.
+- **Commits:** Aussagekräftige Commit-Nachrichten verwenden, aus denen die vorgenommenen Änderungen hervorgehen.
+- **Merge-Konflikte:** Konflikte vor dem Zusammenführen vollständig beheben und die betroffenen Funktionen erneut testen.
+- **Abhängigkeiten:** Bei der Verwendung neuer Python-Pakete die `requirements.txt` entsprechend aktualisieren.
+
+## 3. Pull Requests und Code Reviews
+
+- Änderungen am Anwendungscode werden über Pull Requests in den `main`-Branch integriert.
+- Aufgrund des begrenzten zeitlichen Rahmens ist ein zusätzliches Code Review durch ein anderes Teammitglied nicht verpflichtend.
+- Bei komplexen Features, umfangreichen Änderungen oder Änderungen an gemeinsam genutzten Komponenten wird ein Code Review empfohlen.
+- Voraussetzung für das eigenständige Zusammenführen eines Pull Requests ohne Code Review ist die vorherige Aktualisierung und erfolgreiche Prüfung des eigenen Branches.
+
+Vor dem Merge müssen folgende Schritte durchgeführt werden:
+
+1. Den aktuellen Stand des Remote-Repositorys mit `git fetch` abrufen.
+2. Den aktuellen Stand von `origin/main` in den eigenen Feature-Branch integrieren.
+3. Eventuelle Merge-Konflikte beheben.
+4. Die Anwendung lokal starten und die betroffenen Funktionen testen.
+5. Sicherstellen, dass durch die Änderungen keine erkennbaren Fehler oder Funktionseinschränkungen entstanden sind.
+6. Den aktualisierten Branch pushen und anschließend den Pull Request zusammenführen.
+
+## 4. Fehlerkontrolle und Tests
+
+- **Terminal:** Die erste Anlaufstelle bei der Fehlersuche ist die Terminalausgabe der Flask-Anwendung.
+- **HTTP-Requests:** GET- und POST-Anfragen sowie die zurückgegebenen HTTP-Statuscodes auf Auffälligkeiten überprüfen.
+- **Fehlermeldungen:** Tracebacks und Fehlermeldungen auf die betroffenen Dateien, Funktionen und Codezeilen untersuchen.
+- **Funktionstests:** Vor jedem Commit die betroffenen Funktionen lokal testen.
+- **Rollenprüfung:** Bei rollenabhängigen Funktionen sowohl die Freelancer- als auch die Unternehmensansicht überprüfen.
+- **Verknüpfungen:** Bei Umbenennungen von Variablen, Funktionen oder Routen alle zugehörigen Templates und Verlinkungen kontrollieren.
+- **Integration:** Nach dem Zusammenführen unterschiedlicher Entwicklungsstände die Funktionsfähigkeit der betroffenen Komponenten erneut überprüfen.
+
+## 5. Zusammenarbeit
+
+- Änderungen an gemeinsam genutzten Komponenten mit den betroffenen Teammitgliedern abstimmen.
+- Änderungen an der Datenbankstruktur, gemeinsamen Templates oder grundlegenden Entwicklungsrichtlinien frühzeitig kommunizieren.
+- Festgestellte Fehler und Abweichungen von den vereinbarten Code- und Designregeln den zuständigen Teammitgliedern mitteilen.
+- Größere technische Entscheidungen nachvollziehbar dokumentieren.
+- Die Funktionsfähigkeit des gemeinsamen `main`-Branches hat Vorrang vor der Integration neuer Features.
