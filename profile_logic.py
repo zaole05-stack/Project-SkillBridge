@@ -96,6 +96,7 @@ def get_user_role(user_id):
 
     return None
 
+
 #Formularverarbeitung
 def get_common_fields(form, files):
     city = form.get("city", "").strip()
@@ -354,3 +355,12 @@ def update_company(user_id, company_name, industry, city, description, website, 
                 """,
                 (company_name, industry, city, description, website, image_path, user_id)
             )
+
+def delete_account(user_id):
+    db_con = get_db_con()
+
+    with db_con:
+        db_con.execute(
+            "DELETE FROM user WHERE id = ?",
+            (user_id,)
+        )

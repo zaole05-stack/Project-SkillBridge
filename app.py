@@ -776,6 +776,51 @@ def edit_profile():
     return render_template("edit_profile.html", profile_data=profile_data, role=role, cities=cities, grouped_skills=grouped_skills, industries=INDUSTRIES, selected_skill_ids=selected_skill_ids, freelancer_skills=freelancer_skills, error=error)
 
 
+@app.route("/account/delete", methods=["POST"])
+@login_required
+@profile_required
+def delete_account():
+    user_id = session["user_id"]
+    role = session["role"]
+
+    password = request.form.get("password", "")
+
+    db_con = db.get_db_con()
+
+    user = db_con.execute(
+        "SELECT password_hash FROM user WHERE id = ?",
+        (user_id,)
+    ).fetchone()
+
+    if user is None or not check_password_hash(user["password_hash"], password):
+        flash("Das eingegebene Passwort ist falsch.", "danger")
+        return redirect(url_for("edit_profile"))
+
+    profile_data = profile_logic.get_profile(user_id, role)
+    if role == "freelancer":
+        old_image_path = profile_data["profile_image"]
+    else:
+        old_image_path = profile_data["logo"]
+
+    try:
+        profile_logic.delete_account(user_id)
+
+    except sqlite3.Error:
+        app.logger.exception("Accountlöschung fehlgeschlagen.")
+        flash("Dein Account konnte nicht gelöscht werden.", "danger")
+        return redirect(url_for("edit_profile"))
+
+    profile_logic.delete_old_profile_image(
+        old_image_path,
+        app.config["UPLOAD_FOLDER"]
+    )
+
+    session.clear()
+
+    flash("Dein Account wurde erfolgreich gelöscht.", "success")
+
+    return redirect(url_for("login"))
+
 
 if __name__ == "__main__":
     app.run(debug=True)
