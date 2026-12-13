@@ -174,7 +174,7 @@ Die Zwischentabellen `freelancer_skill` und `project_skill` lösen die jeweilige
 
 Die Tabelle `conversation` bildet den Austausch zwischen einem Unternehmen und einem Freelancer ab. Eine Konversation kann zusätzlich einem Projekt zugeordnet werden. Die Zeitpunkte des jeweils letzten Lesezugriffs werden getrennt für beide Teilnehmer gespeichert.
 
-Die eigentlichen Nachrichten werden in `message` gespeichert und jeweils einer Konversation sowie, sofern der Account noch existiert, einem Absender zugeordnet. Durch `ON DELETE SET NULL` bleiben die Konversationen und Nachrichten bei der Löschung eines referenzierten Teilnehmers, Absenders oder Projekts grundsätzlich erhalten, soweit keine anderen Datenbankbedingungen die Löschung verhindern. Wird eine Konversation gelöscht, werden ihre Nachrichten durch `ON DELETE CASCADE` ebenfalls entfernt.
+Die eigentlichen Nachrichten werden in `message` gespeichert und jeweils einer Konversation sowie, sofern der Account noch existiert, einem Absender zugeordnet. Durch `ON DELETE SET NULL` bleiben die Konversationen und Nachrichten bei der Löschung eines Teilnehmers, Absenders oder Projekts grundsätzlich erhalten. Wird eine Konversation gelöscht, werden ihre Nachrichten durch `ON DELETE CASCADE` ebenfalls entfernt.
 
 ### Standortdaten
 
