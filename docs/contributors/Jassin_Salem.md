@@ -167,80 +167,11 @@ Die Daten stammen aus meinem Git-Verlauf.
 
 ## Design Decisions that I led
 
-### 01 – Eine rollenabhängige Seite „Projekte“ für beide Rollen
+01 - [dd_Rollenabhängige_projektseite](../design-decisions/dd_rollenabhängige_projektseite)
 
-#### Meta
+02 - [dd_projekt_anlegen_seite](../design-decisions/dd_Projekt_anlegen_Seite)
 
-- **Status** – Decided
-- **Updated** – 05-Dec-2026
-
-#### Problem statement
-
-Der Menüpunkt „Projekte“ in der Sidebar ist für beide Rollen sichtbar. Zuerst gab es dort nur eine Ansicht für Unternehmen. Freelancer sahen nur den Hinweis „Diese Seite ist nur für Unternehmen.“ Laut unserer Feature-Tabelle sollen aber auch Freelancer unter „Projekte verwalten“ ihre aktiven Projekte sehen.
-
-#### Decision
-
-Ich (Jassin Salem) habe entschieden, die vorhandene Route `/projects` und das Template `projects.html` für beide Rollen zu nutzen. Die Route prüft mit `is_company()` die Rolle und holt die passenden Daten. Das Template zeigt mit `{% if is_company %}` die passenden Kacheln. Der wichtigste Grund: Der Sidebar-Link, das Suchfeld und der Seitenaufbau bleiben für beide Rollen gleich, und es entsteht kein doppelter Code. Die Freelancer-Daten kommen aus einer eigenen Funktion (`get_freelancer_projects()`), weil sie über die Tabelle `application` laufen.
-
-#### Regarded options
-
-| Variante | Vorteil | Nachteil |
-| --- | --- | --- |
-| Seite nur für Unternehmen, Hinweis für Freelancer (vorheriger Stand) | Kein zusätzlicher Code | Freelancer haben keinen Überblick über ihre Bewerbungen, obwohl das zu unserem Wertversprechen gehört. |
-| Eigene Route und eigenes Template für Freelancer | Beide Ansichten klar getrennt | Suchfeld, Kopfzeile und Kachel-Layout wären doppelt. Die Sidebar bräuchte je nach Rolle einen anderen Link. |
-| **Eine Route, ein Template, Inhalt je nach Rolle** | Gleicher Link und gleiches Layout für alle, Logik an einer Stelle | Route und Template enthalten eine Fallunterscheidung und werden etwas länger. |
-
-**Nachweis:** Den vorherigen Stand mit dem Hinweis für Freelancer zeigt [28ae729](https://github.com/zaole05-stack/Project-SkillBridge/commit/28ae729). Die Umsetzung zeigen [7a8a75f](https://github.com/zaole05-stack/Project-SkillBridge/commit/7a8a75f) und [e9580f3](https://github.com/zaole05-stack/Project-SkillBridge/commit/e9580f3).
-
-### 02 – „Projekt anlegen“ als eigene Seite statt Pop-up
-
-#### Meta
-
-- **Status** – Decided
-- **Updated** – 29-Nov-2026
-
-#### Problem statement
-
-Unternehmen brauchen ein Formular, um Projekte anzulegen. In unseren UI-Entwürfen gibt es dafür keinen eigenen Screen, nur den Plus-Button auf „Projekte verwalten“. Das Formular hat viele Felder (Zeitraum, Budget, Vergütung, 400 Skills in 16 Gruppen) und muss bei falschen Eingaben Fehler anzeigen.
-
-#### Decision
-
-Ich (Jassin Salem) habe entschieden, „Projekt anlegen“ als eigene Seite mit eigener Route umzusetzen. Der wichtigste Grund: Die Seite funktioniert ohne JavaScript nach dem Muster aus dem Kurs. GET zeigt das Formular, POST verarbeitet es, danach folgt ein Redirect. Bei Fehlern rendert die Route einfach dieselbe Seite mit der Fehlerliste. Bei einem Pop-up wäre gerade diese Fehleranzeige nach dem Absenden umständlicher.
-
-#### Regarded options
-
-| Variante | Vorteil | Nachteil |
-| --- | --- | --- |
-| **Eigene Seite** | Kein JavaScript nötig, einfache Fehleranzeige, genug Platz für die Skill-Gruppen | Der Nutzer verlässt kurz die Projektübersicht. |
-| Pop-up mit `<dialog>` und etwas JavaScript | Der Nutzer bleibt auf der Übersicht | Nach dem Absenden lädt die Seite neu. Um Fehler im Pop-up anzuzeigen, muss es per JavaScript wieder geöffnet werden. |
-| Bootstrap-Modal | Fertige Gestaltung | Braucht ebenfalls JavaScript, gleiches Problem mit der Fehleranzeige, wenig Platz für 400 Skills. |
-
-**Nachweis:** Umsetzung als eigene Seite in [e0423c5](https://github.com/zaole05-stack/Project-SkillBridge/commit/e0423c5) und [7f6e67a](https://github.com/zaole05-stack/Project-SkillBridge/commit/7f6e67a).
-
-### 03 – Eine Entscheidung über eine Bewerbung ist endgültig
-
-#### Meta
-
-- **Status** – Decided
-- **Updated** – 07-Dec-2026
-
-#### Problem statement
-
-Unternehmen sollen Bewerbungen annehmen oder ablehnen können. Offen war, ob eine Entscheidung später geändert werden darf und ob das Annehmen weitere Folgen haben soll, z. B. das Projekt auf „in Arbeit“ setzen.
-
-#### Decision
-
-Ich (Jassin Salem) habe entschieden, dass nur Bewerbungen mit dem Status `pending` geändert werden können. Eine Entscheidung ist damit endgültig. Der wichtigste Grund: Der Freelancer sieht seinen Status in „Projekte verwalten“ und soll sich darauf verlassen können. Die Regel steht direkt im `UPDATE` (`AND status = 'pending'`) und gilt damit auch, wenn ein Formular aus einem alten Browser-Tab erneut abgeschickt wird. Das Projekt bleibt beim Annehmen bewusst auf `open`, damit Unternehmen bei Bedarf mehrere Freelancer annehmen können und bei einem Absprung weiterhin Zugriff auf die übrigen Bewerbungen behalten.
-
-#### Regarded options
-
-| Variante | Vorteil | Nachteil |
-| --- | --- | --- |
-| **Nur `pending` änderbar, Entscheidung endgültig** | Klarer, verlässlicher Status für Freelancer. Doppelte Klicks bleiben ohne Wirkung. | Ein versehentlicher Klick lässt sich nicht rückgängig machen. |
-| Status jederzeit änderbar | Fehler lassen sich korrigieren | Ein Freelancer kann eine Zusage verlieren, ohne es zu merken. |
-| Beim Annehmen Projekt auf `in_progress` setzen und andere Bewerbungen ablehnen | Bildet den echten Ablauf für Einzelvergaben direkt ab | Unternehmen können nicht mehrere Freelancer für ein Projekt annehmen, und bei einem Absprung sind alle anderen Bewerber bereits automatisch abgelehnt. |
-
-**Nachweis:** [51293f4](https://github.com/zaole05-stack/Project-SkillBridge/commit/51293f4).
+03 - [dd_entgültige_bewerbung](../design-decisions/dd_entgültige_bewerbung)
 
 ---
 
