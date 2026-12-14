@@ -167,11 +167,11 @@ Die Daten stammen aus meinem Git-Verlauf.
 
 ## Design Decisions that I led
 
-01 - [dd_Rollenabhängige_projektseite](../design-decisions/dd_rollenabhängige_projektseite)
+01 - [Rollenabhängige Projektseite](../design-decisions/dd_rollenabhängige_projektseite.md)
 
-02 - [dd_projekt_anlegen_seite](../design-decisions/dd_Projekt_anlegen_Seite)
+02 - [Seite: Projekt anlegen](../design-decisions/dd_Projekt_anlegen_Seite.md)
 
-03 - [dd_entgültige_bewerbung](../design-decisions/dd_entgültige_bewerbung)
+03 - [Endgültige Bewerbung](../design-decisions/dd_entgültige_bewerbung.md)
 
 ---
 
