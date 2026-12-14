@@ -47,7 +47,7 @@ Unternehmen können über ein Formular ein neues Projekt ausschreiben. Pflicht s
 | --- | --- | --- |
 | Oberfläche | Ich habe die erste Version des Formulars gebaut, damit das Team Projekte anlegen und die Suche damit testen konnte. Die gesuchten Skills lassen sich nach Fachbereichen aufklappen und ankreuzen. Elouan hat die Seite danach umbenannt und an die gemeinsame Gestaltung angepasst, für die er die Richtung im Projekt vorgegeben hatte. | `create_new_project.html` |
 | Geschäftslogik | Nur Unternehmen können die Seite öffnen. Freelancer werden zur Projektübersicht weitergeleitet. Vor dem Speichern prüfe ich die Eingaben: Titel und Beschreibung müssen ausgefüllt sein, das Ende darf nicht vor dem Start liegen, und das Budget muss eine Zahl sein, bei der der Höchstbetrag nicht unter dem Mindestbetrag liegt. Fehler erscheinen gesammelt über dem Formular. | `app.py`, Route zum Anlegen |
-| Datenverarbeitung | Ich speichere das Projekt zusammen mit den gewählten Skills. Budgets lege ich in Cent ab, weil Kommazahlen beim Rechnen kleine Rundungsfehler verursachen können. Leer gelassene Felder speichere ich als „kein Wert“. So greifen die Prüfregeln der Datenbank nur bei echten Angaben. | `project_logic.py`, `projekt_anlegen()` |
+| Datenverarbeitung | Ich speichere das Projekt zusammen mit den gewählten Skills. Budgets lege ich in Cent ab, weil Kommazahlen beim Rechnen kleine Rundungsfehler verursachen können. Leer gelassene Felder speichere ich als „kein Wert“. So greifen die Prüfregeln der Datenbank nur bei echten Angaben. | `project_logic.py`, `create_project()` |
 
 Ein Beispiel: Gibt ein Unternehmen ein Budget von „75,50“ € ein, wird es als 7550 Cent gespeichert und später wieder korrekt angezeigt. Gibt es „abc“ ein, erscheint der Hinweis, dass das Budget eine Zahl sein muss. Am 08.12. habe ich außerdem das Feld „Land“ aus dem Formular entfernt, weil SkillBridge auf Deutschland begrenzt ist.
 
@@ -59,7 +59,7 @@ Die Seite „Projekte“ in der Sidebar zeigt je nach Rolle einen anderen Inhalt
 | --- | --- | --- |
 | Oberfläche | Unternehmen sehen ihre Projekte getrennt nach „Laufende Projekte“ und „Alte Projekte“. Ein Klick auf ein offenes Projekt öffnet seine Detailseite. Freelancer sehen die drei Bereiche „Aktuelle Projekte“, „Bewerbungen“ und „Abgeschlossene Projekte“, jeweils mit Firmenname und Status. Beide Rollen können ihre Projekte über ein Suchfeld nach dem Titel durchsuchen. Der Button oben rechts führt Unternehmen zu „Projekt anlegen“ und Freelancer zur Projektsuche. | `projects.html` |
 | Geschäftslogik | Die Seite erkennt, ob ein Unternehmen oder ein Freelancer angemeldet ist, und ordnet die Projekte dem passenden Bereich zu. Bei Freelancern entscheidet der Stand der Bewerbung darüber: Angenommene Bewerbungen landen bei „Aktuelle Projekte“ oder, wenn das Projekt beendet ist, bei „Abgeschlossene Projekte“. Alle anderen stehen unter „Bewerbungen“. | `app.py`, Route `/projects` |
-| Datenverarbeitung | Für Unternehmen frage ich die eigenen Projekte ab. Für Freelancer habe ich eine eigene Abfrage geschrieben, die über ihre Bewerbungen die zugehörigen Projekte und Unternehmen findet. | `project_logic.py`, `eigene_projekte()`, `freelancer_projekte()` |
+| Datenverarbeitung | Für Unternehmen frage ich die eigenen Projekte ab. Für Freelancer habe ich eine eigene Abfrage geschrieben, die über ihre Bewerbungen die zugehörigen Projekte und Unternehmen findet. | `project_logic.py`, `get_company_projects()`, `get_freelancer_projects()` |
 
 Ein Beispiel: Der Freelancer Jonas Richter ist beim „Kundenportal“ angenommen und hat seine Bewerbung für das „UX-Redesign“ zurückgezogen. Er sieht deshalb das Kundenportal unter „Aktuelle Projekte“ und das UX-Redesign unter „Bewerbungen“ mit dem Status „Zurückgezogen“.
 
@@ -72,8 +72,8 @@ Bisher konnten Unternehmen eingegangene Bewerbungen weder sehen noch beantworten
 | Ebene | Mein Beitrag | Nachweis im Projekt |
 | --- | --- | --- |
 | Oberfläche | Unter der Projektbeschreibung sieht das Unternehmen alle Bewerbungen mit Name, Berufsbezeichnung, Status und Anschreiben. Ein Klick auf den Namen öffnet das Profil des Freelancers. Bei offenen Bewerbungen gibt es die Buttons „Annehmen“ und „Ablehnen“. | `project_details.html` |
-| Geschäftslogik | Nur das Unternehmen, dem das Projekt gehört, darf entscheiden. Freelancer und fremde Unternehmen werden abgewiesen. Nach der Entscheidung erscheint eine kurze Bestätigung, z. B. „Die Bewerbung wurde angenommen.“ | `app.py`, Route `bewerbung_entscheiden` |
-| Datenverarbeitung | Ich lade die Bewerbungen eines Projekts zusammen mit den Daten der Freelancer und speichere die Entscheidung als neuen Status. Eine Entscheidung ist endgültig. Nur noch offene Bewerbungen lassen sich ändern. | `application_logic.py`, `bewerbungen_zum_projekt()`, `bewerbung_status_setzen()` |
+| Geschäftslogik | Nur das Unternehmen, dem das Projekt gehört, darf entscheiden. Freelancer und fremde Unternehmen werden abgewiesen. Nach der Entscheidung erscheint eine kurze Bestätigung, z. B. „Die Bewerbung wurde angenommen.“ | `app.py`, Route `decide_application` |
+| Datenverarbeitung | Ich lade die Bewerbungen eines Projekts zusammen mit den Daten der Freelancer und speichere die Entscheidung als neuen Status. Eine Entscheidung ist endgültig. Nur noch offene Bewerbungen lassen sich ändern. | `application_logic.py`, `get_project_applications()`, `update_application_status()` |
 
 Ein Beispiel: TechNova nimmt die Bewerbung von Anna Weber für das Kundenportal an. Die Buttons verschwinden, und Anna sieht das Projekt danach in ihrer Projektübersicht unter „Aktuelle Projekte“. Der Freelancer sieht also direkt das Ergebnis der Entscheidung des Unternehmens.
 
@@ -143,7 +143,7 @@ Ich übernehme in unserem vierköpfigen Team **Portfolio B**. Dazu gehören laut
 | Portfolio Task | Mein Beitrag | Proof |
 | :-- | :-- | :-- |
 | Integrate the data model | Die Projekt-Funktion nutzt unser gemeinsames Datenmodell: Budgets in Cent, den Status eines Projekts (offen, in Arbeit, abgeschlossen) und die Bewerbungen als Verbindung zwischen Freelancer und Projekt. | `project_logic.py`, `application_logic.py`, Commits siehe oben |
-| Coordinate data constraints | Ich habe darauf geachtet, dass die Eingaben zu den Regeln der Datenbank passen. Leere Felder werden als „kein Wert“ gespeichert, damit z. B. die Regel „Ende nach Start“ nur bei echten Daten greift. Beim Annehmen und Ablehnen sorgen die Eigentümerprüfung in der Route und die Bedingung AND status = 'pending' im UPDATE dafür, dass nur offene Bewerbungen des eigenen Projekts geändert werden können. | `projekt_anlegen()`, `bewerbung_status_setzen()` |
+| Coordinate data constraints | Ich habe darauf geachtet, dass die Eingaben zu den Regeln der Datenbank passen. Leere Felder werden als „kein Wert“ gespeichert, damit z. B. die Regel „Ende nach Start“ nur bei echten Daten greift. Beim Annehmen und Ablehnen sorgen die Eigentümerprüfung in der Route und die Bedingung `AND status = 'pending'` im `UPDATE` dafür, dass nur offene Bewerbungen des eigenen Projekts geändert werden können. | `create_project()`, `update_application_status()` |
 | Review schema changes | Beim Zurücksetzen der Datenbank brach der Vorgang beim zweiten Mal ab, und die Datenbank blieb halb leer. Ursache war ein falsch geschriebener Tabellenname in `drop_tables.sql`. Den Fehler habe ich behoben. Nachdem das Land aus der Datenbank entfernt wurde, habe ich das Projektformular angepasst. | [eb04a50](https://github.com/zaole05-stack/Project-SkillBridge/commit/eb04a50), [3131c1b](https://github.com/zaole05-stack/Project-SkillBridge/commit/3131c1b), AI Directory 06 |
 | Verify database readiness | Ich habe geprüft, ob sich die Datenbank über `flask init-db` fehlerfrei aufsetzen lässt, den Fehler in `drop_tables.sql` behoben und die Datenbankzugriffe meiner Projekt-Funktionen mit den Testkonten von Anna Weber, Jonas Richter und TechNova getestet. | [eb04a50](https://github.com/zaole05-stack/Project-SkillBridge/commit/eb04a50), Walkthrough A–C |
 
@@ -180,7 +180,7 @@ Der Menüpunkt „Projekte“ in der Sidebar ist für beide Rollen sichtbar. Zue
 
 #### Decision
 
-Ich (Jassin Salem) habe entschieden, die vorhandene Route `/projects` und das Template `projects.html` für beide Rollen zu nutzen. Die Route prüft mit `ist_unternehmen()` die Rolle und holt die passenden Daten. Das Template zeigt mit `{% if ist_firma %}` die passenden Kacheln. Der wichtigste Grund: Der Sidebar-Link, das Suchfeld und der Seitenaufbau bleiben für beide Rollen gleich, und es entsteht kein doppelter Code. Die Freelancer-Daten kommen aus einer eigenen Funktion (`freelancer_projekte()`), weil sie über die Tabelle `application` laufen.
+Ich (Jassin Salem) habe entschieden, die vorhandene Route `/projects` und das Template `projects.html` für beide Rollen zu nutzen. Die Route prüft mit `is_company()` die Rolle und holt die passenden Daten. Das Template zeigt mit `{% if is_company %}` die passenden Kacheln. Der wichtigste Grund: Der Sidebar-Link, das Suchfeld und der Seitenaufbau bleiben für beide Rollen gleich, und es entsteht kein doppelter Code. Die Freelancer-Daten kommen aus einer eigenen Funktion (`get_freelancer_projects()`), weil sie über die Tabelle `application` laufen.
 
 #### Regarded options
 
