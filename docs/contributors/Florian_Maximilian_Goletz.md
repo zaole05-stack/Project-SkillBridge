@@ -1,6 +1,6 @@
 # Profil: Goletz, Florian Maximilian
 
-**Projekt-Repository:** [zaole05-stack/Project-SkillBridge](https://github.com/zaole05-stack/StudyBees.git)
+**Projekt-Repository:** [zaole05-stack/Project-SkillBridge](https://github.com/zaole05-stack/Project-SkillBridge)
 
 ## Allgemeine Informationen
 - **Matrikelnummer:** 77204407930
@@ -11,8 +11,6 @@
 ## Meta-Goals
 - Ich möchte den gesamten Entwicklungsprozess kennenlernen, von der Idee über Planung bis hin zur Umsetzung und damit weitere Erfahrungen im Rahmen eines Softwareprojekts sammeln.
 - Ich möchte lernen, wie eine Webanwendung aufgebaut ist, wie Frontend, Backend und Datenbank zusammenarbeiten sowie die dazugehörigen Technologien kennenlernen, um am Ende auch eine Idee zu bekommen, ob das ein Bereich ist, der für mich nach dem Studium interessant sein könnte.
-
----
 
 ## Eidesstattliche Erklärung
 
@@ -32,7 +30,6 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
----
 
 ## Vertical Feature Ownership
 
@@ -195,9 +192,6 @@ Das Feature ermöglicht Freelancern die Präsentation ihrer beruflichen Fähigke
 - Bootstrap
 - ChatGPT (siehe [AI Directory](#ai-directory), Einträge 07, 08, 09 und 10)
 
-
----
-
 ## Additional Project Contributions
 
 ### Datenmodellierung und Datenbankimplementierung
@@ -233,8 +227,6 @@ Im weiteren Projektverlauf wurde das Datenmodell entsprechend den Anforderungen 
 - [HWR – FSWD-Vorlesungsmaterialien](https://hwrberlin.github.io/fswd/fswd-intro.html)
 - ChatGPT (siehe [AI Directory](#ai-directory), Eintrag 01)
 
----
-
 
 ## Portfolio Ownership
 
@@ -245,17 +237,16 @@ Ich übernehme in unserem vierköpfigen Team **Portfolio D**. Dieses umfasst die
 | **Product Rules** | |
 | Identify shared product rules | Definition gemeinsamer Geschäftsregeln für Benutzerrollen, Authentifizierung, Zugriffsschutz, Profileinrichtung, Projekterstellung und Bewerbungen. Absicherung dieser Regeln durch serverseitige Validierung und Datenbank-Constraints. Siehe `app.py` und `create_tables.sql`. |
 | Integrate domain behavior | Trennung der Geschäftslogik von der Routenlogik durch thematisch getrennte Module: `profile_logic.py`, `project_logic.py`, `application_logic.py` und `chat_logic.py`. Einheitlicher Datenbankzugriff über `db.py`. |
-| Align HTML and API behavior | Die Konzeption und Implementierung der externen REST-API erfolgte im Rahmen der teaminternen Aufgabenverteilung eigenständig durch Ole. Die Integration in die bestehende Anwendung erfolgt unter Verwendung derselben Datenbank, gemeinsamer Datenbank-Constraints sowie der Wiederverwendung bestehender Geschäftslogik, beispielsweise der Funktion `eigene_projekte()`. Siehe `project_logic.py`und `externe_api.py`. |
+| Align HTML and API behavior | Die Konzeption und Implementierung der externen REST-API erfolgte im Rahmen der teaminternen Aufgabenverteilung eigenständig durch Ole. Die Integration in die bestehende Anwendung erfolgt unter Verwendung derselben Datenbank, gemeinsamer Datenbank-Constraints sowie der Wiederverwendung bestehender Geschäftslogik, beispielsweise der Funktion `get_company_projects()`. Siehe `project_logic.py`und `external_api.py`. |
 | **Documentation Quality** | |
 | Maintain documentation structure | Strukturierung der Projektdokumentation in die Bereiche Product Discovery, Value Proposition, Data Model, Design Decisions und Contributors entsprechend den Vorgaben der Lehrveranstaltung. |
 | Coordinate documentation quality | Abgleich der Projektdokumentation mit dem aktuellen Implementierungsstand. Berücksichtigung einer einheitlichen Struktur, verständlicher Beschreibungen, konsistenter Begrifflichkeiten sowie nachvollziehbarer Verlinkungen innerhalb der Dokumentation. |
-| Review design decisions | Dokumentation gemeinsamer technischer und gestalterischer Entscheidungen sowie Berücksichtigung ihrer Nachvollziehbarkeit und Übereinstimmung mit der tatsächlichen Implementierung. Siehe [Design Decisions](../design-decisions/). |
-| Verify contribution documentation | Verwendung einer gemeinsamen Struktur für die [Contributor-Dokumentationen](../contributors/) mit Vertical Feature Ownership, Portfolio Ownership, Design Decisions und AI Directory. |
+| Review design decisions | Dokumentation gemeinsamer technischer, funktionaler und gestalterischer Entscheidungen sowie Berücksichtigung ihrer Nachvollziehbarkeit und Übereinstimmung mit der tatsächlichen Implementierung. Siehe [Design Decisions](../design-decisions/). |
+| Verify contribution documentation | Überprüfung der [Contributor-Dokumentationen](../contributors/) aller vier Teammitglieder hinsichtlich ihrer Struktur, Portfolio-Zuordnung, Feature-Beschreibungen, Design Decisions und AI Directories.  |
 | **Repository Delivery** | |
 | Coordinate release identification | Gemeinsame Integration der Entwicklungsstände über Feature-Branches und Pull Requests in den main-Branch. Siehe [Pull Requests](https://github.com/zaole05-stack/Project-SkillBridge/pulls?q=is%3Apr+is%3Amerged). |
 | Verify readme instructions | Überprüfung der README-Dateien hinsichtlich Vollständigkeit, Aktualität und korrekter Verlinkungen. Sicherstellung einer verständlichen Anleitung zur Einrichtung und Ausführung der Anwendung in der zentralen [README](../../README.md). |
 
----
 
 ## Design Decisions that I led
 
@@ -267,7 +258,16 @@ Ich übernehme in unserem vierköpfigen Team **Portfolio D**. Dieses umfasst die
 - [Verpflichtende Profileinrichtung](../design-decisions/dd_verpflichtende_profileinrichtung.md)
 - [Manuelle Formularvalidierung oder WTForms](../design-decisions/dd_manuelle_formularvalidierung_oder_WTForms.md)
 
----
+## Reflexion
+
+Meine zu Beginn des Projekts definierten Lernziele konnte ich erreichen und dabei viele praktische Erfahrungen im Full-Stack-Webdevelopment sammeln.
+
+Im Laufe des Projekts wurde mir bewusst, dass die Entwicklung einer Webanwendung weit über das eigentliche Programmieren hinausgeht. Gerade die gegenseitige Abstimmung im Team und die Organisation des gesamten Projekts haben sich teilweise als größere Herausforderung erwiesen als die technische Umsetzung selbst.
+
+Für zukünftige Projekte nehme ich mit, dass der Einsatz bestehender Bibliotheken, beispielsweise WTForms, die Entwicklung eher vereinfachen als komplizierter machen kann. Auch die Einarbeitung in Git und GitHub war anfangs herausfordernd. Rückblickend war die Nutzung von GitHub für die gemeinsame Entwicklung jedoch ein absoluter Gamechanger, auf den ich bei zukünftigen Projekten nicht mehr verzichten möchte.
+
+Obwohl Git durch die nachvollziehbare Commit-Historie bereits einen großen Teil der Dokumentationsarbeit erleichtert, hat mich der Umfang der Dokumentation eines solchen Softwareprojekts überrascht. Insbesondere das schriftliche Festhalten und Begründen der vielen kleinen und großen Entscheidungen sowie der dahinterstehenden Überlegungen nimmt viel Zeit in Anspruch.
+
 
 ## AI Directory
 | #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
@@ -283,3 +283,4 @@ Ich übernehme in unserem vierköpfigen Team **Portfolio D**. Dieses umfasst die
 | 09 |ChatGPT    |Unterstützung bei der übersichtlichen und responsiven Gestaltung einer umfangreichen Skill-Mehrfachauswahl mittels CSS und Bootstrap. |templates/profile_form.html, static/css/profile.css |Die Auswahl aus über 300 beruflichen Fähigkeiten soll sowohl bei der erstmaligen Profileinrichtung als auch bei der späteren Profilbearbeitung übersichtlich gestaltet werden. Wie setze ich das mit CSS und Bootstrap am besten um? ChatGPT schlug zunächst eine zweispaltige Darstellung mithilfe des Bootstrap-Grid-Systems (col-md-6) vor. Nach einem Vergleich mit der bestehenden Projekterstellung wurde diese Variante bewusst zugunsten einer flexiblen Anordnung mittels Flexbox (d-flex flex-wrap gap-3) verworfen. Dadurch beanspruchen die einzelnen Skills nur die benötigte Breite und werden bei Platzmangel automatisch in die nächste Zeile umgebrochen. Zusätzlich wurden eigene CSS-Regeln zur Gestaltung der aufklappbaren Skill-Gruppen entwickelt. Der Attributselektor [open] ermöglicht dabei eine unterschiedliche Darstellung geöffneter und geschlossener Gruppen ohne JavaScript. Durch die Verwendung des gemeinsamen Templates profile_form.html mussten die Änderungen nur einmal implementiert werden. |
 | 10 |ChatGPT    |Unterstützung bei der Entwicklung eines responsiven und rollenübergreifenden Layouts für die Profilansicht |templates/profile.html, static/css/profile.css |Wie lassen sich die Profilinformationen übersichtlich in Karten anordnen und responsiv darstellen? ChatGPT schlug ein kartenbasiertes Layout vor, welches die Profilinformationen in Profilkopf, Beschreibung, berufliche Informationen beziehungsweise Unternehmenswebsite und Fähigkeiten unterteilt. Für die responsive Gestaltung wurden Bootstrap-Flexbox-Klassen wie flex-column und flex-md-row sowie das Grid-System mit col-lg-4 eingesetzt. Dadurch passt sich die Anordnung der Profilinformationen automatisch an die verfügbare Bildschirmbreite an. Zur Reduzierung redundanten HTML-Codes wurden die Profilköpfe und Profilbeschreibungen beider Benutzerrollen zusammengeführt. Die Einbindung der zusätzlichen profile.css erfolgte mithilfe der Jinja-Funktion super(), wodurch die Stylesheets des übergeordneten Templates erhalten bleiben.|
 | 11 | ChatGPT | Unterstützung bei der Erstellung einer vollständigen Installations- und Ausführungsanleitung für den Prüfer. | README.md | Wie muss die Installationsanleitung aufgebaut sein, damit der Prüfer die Anwendung eigenständig einrichten und ausführen kann? ChatGPT unterstützte bei der Erstellung einer schrittweisen Anleitung, insbesondere zur Einrichtung der virtuellen Python-Umgebung, Installation der Abhängigkeiten, Generierung und Konfiguration des Secret Keys in einer .env-Datei sowie zur Initialisierung der Datenbank und zum Starten der Flask-Anwendung. |
+| 12 | ChatGPT | Unterstützung bei der Bereitstellung einer initialisierten SQLite-Datenbank für die Abgabe. | instance/skillbridge.sqlite, README.md | Wie kann eine initialisierte SQLite-Datenbank trotz des Ausschlusses des instance-Verzeichnisses in der .gitignore gezielt in das Repository aufgenommen werden? ChatGPT unterstützte bei der Erstellung einer neuen Datenbank mit den vorhandenen fiktiven Beispieldaten, der Überprüfung ihrer Integrität und Fremdschlüsselbeziehungen sowie der gezielten Versionierung mittels git add -f. |
