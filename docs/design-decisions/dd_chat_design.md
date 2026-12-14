@@ -1,4 +1,4 @@
-# [Design Decision zum Chat]
+# Design Decision zum Chat
 
 | Property | Value |
 |--:|:--|
