@@ -4,9 +4,9 @@ import secrets
 from flask import Blueprint, jsonify, request
 
 from db import get_db_con
-from project_logic import eigene_projekte
+from project_logic import get_company_projects
 
-externe_api = Blueprint("external_api", __name__)
+external_api = Blueprint("external_api", __name__)
 
 # Wandelt einen Schlüssel in einen SHA256 Hash um
 def hash_key(key):
@@ -46,17 +46,17 @@ def check_api_key():
         return result[0]
     return None
 
-@externe_api.route("/api/projects", methods=["GET"])
+@external_api.route("/api/projects", methods=["GET"])
 def company_projects():
     company_id = check_api_key()
     if company_id is None:
         return jsonify({"error": "Ungueltiger API Key"}), 401
 
-    projekte = eigene_projekte(company_id, "")
-    projekt_liste = [dict(projekt) for projekt in projekte]
-    return jsonify({"projects": projekt_liste}), 200
+    projects = get_company_projects(company_id, "")
+    project_list = [dict(project) for project in projects]
+    return jsonify({"projects": project_list}), 200
 
-@externe_api.route("/api/projects", methods=["POST"])
+@external_api.route("/api/projects", methods=["POST"])
 def create_project():
     company_id = check_api_key()
     if company_id is None:

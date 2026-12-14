@@ -131,11 +131,11 @@ CREATE INDEX idx_message_conversation ON message(conversation_id);
 
 CREATE TABLE location (
     id INTEGER PRIMARY KEY,
-    ags TEXT NOT NULL,
-    stadt TEXT NOT NULL,
-    plz TEXT NOT NULL,
-    bundesland TEXT NOT NULL,
-    landkreis TEXT NOT NULL
+    municipality_code TEXT NOT NULL,
+    city TEXT NOT NULL,
+    postal_code TEXT NOT NULL,
+    federal_state TEXT NOT NULL,
+    district TEXT NOT NULL
 );
 CREATE TABLE api_key (
     id INTEGER PRIMARY KEY,
@@ -146,4 +146,4 @@ CREATE TABLE api_key (
     FOREIGN KEY (company_id) REFERENCES company(id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_location_stadt ON location(stadt);
+CREATE INDEX idx_location_city ON location(city);

@@ -40,7 +40,7 @@ def import_locations(db_con):
             db_con.execute(
                 """
                 INSERT OR IGNORE INTO location
-                    (ags, stadt, plz, bundesland, landkreis)
+                    (municipality_code, city, postal_code, federal_state, district)
                 VALUES (?, ?, ?, ?, ?)
                 """,
                 (
@@ -58,9 +58,6 @@ def import_locations(db_con):
 
 def import_csv(db_con, filename, table):
     csv_path = os.path.join(current_app.root_path, filename)
-
-    with open(csv_path, encoding='utf-8-sig', newline='') as file:
-       csv_path = os.path.join(current_app.root_path, filename)
 
     with open(csv_path, encoding='utf-8-sig', newline='') as file:
         reader = csv.DictReader(file, delimiter=';')
