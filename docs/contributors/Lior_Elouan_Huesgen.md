@@ -3,8 +3,6 @@
 # Profil: Hüsgen, Lior Elouan
 *Diese Datei wurde mithilfe von KI erstellt.*
 
-> **Arbeitsfassung zur persönlichen Prüfung.** Erstellt mit ChatGPT im Codex/Work-Modus. Die Verwendung für die Abgabe ist mit der Lehrperson zu klären.
-
 **Projekt-Repository** – [zaole05-stack/Project-SkillBridge](https://github.com/zaole05-stack/Project-SkillBridge)
 
 **Anwendung** – SkillBridge
