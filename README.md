@@ -104,6 +104,40 @@ Die Anwendung ist anschließend unter http://127.0.0.1:5000 erreichbar.
 
 Über die Registrierungsseite kann ein neues Freelancer- oder Unternehmenskonto angelegt werden.
 
+
+## Testzugänge
+
+Die mitgelieferte Datenbank enthält bereits fiktive Benutzerkonten
+mit vollständig eingerichteten Profilen.
+
+| Benutzerrolle | E-Mail-Adresse | Passwort |
+|---|---|---|
+| Freelancer | anna.weber@example.com | Demo123! |
+| Unternehmen | kontakt@technova.example | Demo123! |
+
+Alternativ können über die Registrierungsseite eigene Testkonten
+angelegt werden.
+
+## Happy Paths
+
+Die zentralen Anwendungsabläufe von SkillBridge sind aus beiden
+Benutzerperspektiven in der Value Proposition dokumentiert.
+
+- [Demand-Side Happy Path – Unternehmensperspektive](docs/01-value-proposition.md#demand-side-happy-path)
+- [Supply-Side Happy Path – Freelancerperspektive](docs/01-value-proposition.md#supply-side-happy-path)
+
+Mithilfe der bereitgestellten Testzugänge können die beschriebenen
+Anwendungsabläufe auch ohne vorherige Registrierung und
+Profileinrichtung nachvollzogen werden.
+
+## Externe REST-API
+
+Unternehmen können eigene Projekte zusätzlich über eine externe
+REST-API abrufen und erstellen.
+
+Eine Anleitung zur Verwendung und zum Testen der Schnittstelle
+befindet sich in der [API-Testdokumentation](api_tests.md).
+
 ## Projektdokumentation
 
 - [Dokumentationsübersicht](docs/README.md)
