@@ -279,124 +279,16 @@ Die Auswahl folgt den Autorendaten der Git-Historie. Durch einen Laptopwechsel e
 | 12.12. | Variablennamen für Bewerbungen abgestimmt und WTForms aus app.py entfernt | [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42), [`0b2f336`](https://github.com/zaole05-stack/Project-SkillBridge/commit/0b2f336) |
 | 13.12. | Chat-Routing und zugehöriges Template von WTForms-Verwendungen bereinigt | [`50c4e57`](https://github.com/zaole05-stack/Project-SkillBridge/commit/50c4e57) |
 
+
 ## Design Decisions that I led
 
-### 01 – Welche Suchkriterien gehören in die erste Version?
+- [Welche Suchkriterien gehören in die erste Version?](../design-decisions/dd_suchkriterien.md)
+- [Wie bleiben Navigation und Abmeldung erreichbar?](../design-decisions/dd_sidebar.md)
+- [Was soll das Dashboard nach dem Login zeigen?](../design-decisions/dd_dashboard.md)
 
-#### Meta
+### Gemeinsame Entscheidung im Team
 
-- **Status** – Decided
-- **Updated** – 13-Dec-2026
-- **Decision taken by** – Lior Elouan Hüsgen
-
-#### Problem statement
-
-Freelancer suchen Projekte, Unternehmen suchen Personen. Bei einem gemeinsamen Freitextfeld blieb unklar, ob etwa „Entwicklung“ eine Berufsbezeichnung, einen Projekttitel oder einen Begriff in der Beschreibung treffen sollte. Außerdem lassen sich der Stundensatz eines Freelancers und ein festes Projektbudget ohne Kenntnis des Aufwands kaum vergleichen.
-
-#### Decision
-
-Ich habe mich für eine Stadt und höchstens drei Skills entschieden. Die aktiven Kriterien bleiben als Auswahl überschaubar. Da jedes Projekt alle gewählten Skills erfüllen muss, kann schon ein weiteres Kriterium die Trefferliste stark verkleinern. Die Grenze von drei ist eine Gestaltungsentscheidung. Einen Geschwindigkeitsvorteil habe ich nicht gemessen.
-
-Nach dem Vergleich verschiedener Suchverfahren habe ich RapidFuzz für die Stadtvorschläge gewählt. Ich wollte lernen, wie sich Tippfehler abfangen lassen, ohne die eigentliche Filterung ungenau zu machen. Deshalb kann die Eingabe „Berln“ zu „Berlin“ führen. Erst die übernommene Stadt geht in die Abfrage ein. Den Budgetregler habe ich entfernt, weil seine Bedienung noch keine Treffer veränderte und die Beträge unterschiedliche Bezugsgrößen hatten.
-
-#### Regarded options
-
-| Variante | Vorteil | Nachteil |
-| --- | --- | --- |
-| Freitext | Flexible Eingabe für beide Rollen | Suchfelder und Gewichtung wären schwer vorhersehbar. |
-| Stadt, Skills und Budget | Finanzielle Eingrenzung wäre möglich. | Ein Gesamtbudget lässt sich ohne Aufwandsschätzung nicht in einen Stundensatz umrechnen. |
-| Stadt und bis zu drei Skills | Die Auswahl ist sichtbar und lässt sich einzeln ändern. | Weitere Anforderungen müssen Nutzer in den Details prüfen. |
-
-#### Entwurf und Umsetzung
-
-Auf den Seiten 4 und 5 der [ursprünglichen UI-Screens](../assets/pdf/Full%20Stack_ScreensV1%20.pdf) steht jeweils eine einzelne Suchleiste über einer Liste mit Platzhaltern. In der Umsetzung sehen beide Rollen denselben Filter. Die Projektkarten enthalten Titel, Auftraggeber und Beschreibung, gegebenenfalls auch den Ort. Bei Personen zeigen die Karten Name, Berufsbezeichnung und Stadt. Damit lässt sich schon in der Trefferliste einschätzen, welche Details sich zu öffnen lohnen.
-
-| Projektsuche als Freelancer | Freelancersuche als Unternehmen |
-| --- | --- |
-| ![Projektkarten unter dem Stadt- und Skillfilter](../assets/images/ui/search_freelancer.png) | ![Freelancerprofile unter demselben Filter](../assets/images/ui/search_company.png) |
-
-**Git-Nachweise** – S1 und S2. Der Budgetregler ist in diesen Skizzen nicht abgebildet.
-
-### 02 – Wie bleiben Navigation und Abmeldung erreichbar?
-
-#### Meta
-
-- **Status** – Decided
-- **Updated** – 13-Dec-2026
-- **Decision taken by** – Lior Elouan Hüsgen für den Entwurf und die Hover-Entscheidung. Über die Abmeldung stimmten Lior Elouan Hüsgen, Björn Ole Zanzig, Florian Maximilian Goletz und Jassin Salem gemeinsam ab.
-
-#### Problem statement
-
-Die Navigation soll zwischen Suche, Dashboard und Einstellungen wiedererkennbar bleiben. Gleichzeitig benötigt das Dashboard Platz für mehrere Kacheln. Bei der Abmeldung mussten wir entscheiden, ob sie zum Profil oder direkt ins Menü gehört.
-
-#### Decision
-
-In der ersten Besprechung konnten wir uns zwischen horizontaler und vertikaler Navigation noch nicht entscheiden. Für meine UI-Screens wählte ich eine Sidebar. Als Vorbild diente mir eine Webanwendung aus meinem Arbeitsumfeld. Der Entwurf überzeugte die anderen Teammitglieder, und wir übernahmen ihn.
-
-Wer die Symbole kennt, kann sich schnell daran orientieren. Wer bei einem Symbol unsicher ist, kann die Beschriftung direkt lesen. Nach Rücksprache mit Florian Goletz entschied ich mich deshalb für dauerhaft sichtbare Texte. Auch die verbleibende Zeit sprach gegen die zusätzliche Hover-Funktion.
-
-Nach unserer Abstimmung platzierte ich „Abmelden“ direkt unter „Profil“ am unteren Ende der Sidebar. Der Abstand zu den häufig verwendeten Menüpunkten soll versehentliche Abmeldungen vermeiden. Das Logo führt zum Dashboard, dem Einstiegspunkt nach dem Login.
-
-#### Regarded options
-
-| Variante | Vorteil | Nachteil |
-| --- | --- | --- |
-| Horizontale Navigation | Die gesamte Breite bleibt für Inhalte verfügbar. | Sie entsprach weniger dem von mir angestrebten Erscheinungsbild der Webanwendung. |
-| Icons mit Text bei Hover | Die Navigation benötigt im Ruhezustand weniger Platz. | Die Namen sind erst nach einer Interaktion sichtbar. |
-| Ausgeklappte Sidebar | Die Menüpunkte sind jederzeit lesbar. | Für die Kacheln bleibt weniger Breite. |
-| Abmeldung im Profil | Ein Eintrag weniger in der Sidebar | Vor dem Abmelden muss das Profil geöffnet werden. |
-| Abmeldung in der Sidebar | Direkter Zugriff von den internen Seiten | Ein zusätzlicher Menüpunkt ist dauerhaft sichtbar. |
-
-#### Entwurf und Umsetzung
-
-Auf Seite 3 der [UI-Screens](../assets/pdf/Full%20Stack_ScreensV1%20.pdf) ist die schmale Symbolleiste mit einem Profilsymbol am unteren Rand zu sehen. In der Umsetzung sind die Menüpunkte beschriftet und die Abmeldung hat einen eigenen Button. Die Hover-Variante wurde besprochen und nie implementiert.
-
-[Aktuelle Sidebar mit Profil und Abmeldung ansehen](../assets/images/ui/sidebar.png) · **Git-Nachweis** P4
-
-### 03 – Was soll das Dashboard nach dem Login zeigen?
-
-#### Meta
-
-- **Status** – Decided
-- **Updated** – 13-Dec-2026
-- **Decision taken by** – Lior Elouan Hüsgen für die finale Gestaltung. Die inhaltliche Grundlage erarbeitete ich mit Björn Ole Zanzig, Florian Maximilian Goletz und Jassin Salem.
-
-#### Problem statement
-
-Mein erster Entwurf war eine Willkommensseite mit Schnellzugriffen. Unternehmen wollen beispielsweise ein Projekt anlegen. Freelancer möchten passende Projekte finden und ihre letzten Bewerbungen wiedersehen.
-
-#### Decision
-
-Ich habe die Kacheln bereits beim Zeichnen der UI-Screens festgelegt. Die Idee stammt aus meinem beruflichen Umfeld. Die Aufgaben beider Rollen besprachen wir gemeinsam. Ich konkretisierte die Inhalte und legte die endgültige Anordnung fest.
-
-**Übersichten und Aktionen.** Links oben ist Platz für mehrere Bewerbungen oder Ausschreibungen. Der rechte Bereich erstreckt sich über beide Zeilen, weil auch eine Nachrichtenliste mit der Zeit wachsen kann. So sind die beiden Übersichten räumlich von den Schnellzugriffen getrennt.
-
-**Rollenabhängige Schnellzugriffe.** Freelancer suchen regelmäßig neue Projekte und können ihr Profil aktualisieren. Dafür habe ich zwei kleinere Kacheln vorgesehen. Unternehmen können bereits Bewerbungen auf laufende Ausschreibungen erhalten. Eine aktive Suche nach Freelancern ist deshalb nicht immer ihr nächster Schritt. Ich nutzte die gesamte untere Breite der linken Spalte für „Neues Projekt“ und ordnete „Projekte verwalten“ den bestehenden Ausschreibungen zu.
-
-**Gestaltung.** Ich verglich mit einem Farbpalettengenerator mehrere Kombinationen und wählte die Grundtöne für SkillBridge aus. Hellblaue Hintergründe heben die Kacheln vom weißen Seitenhintergrund ab. Ich überarbeitete Abstände und Rundungen und ergänzte kurze Erklärungen, damit Nutzer die Aktion vor dem Klick einschätzen können und der freie Platz innerhalb der Kacheln sinnvoll genutzt wird.
-
-#### Regarded options
-
-| Variante | Vorteil | Nachteil |
-| --- | --- | --- |
-| Willkommensseite mit Schnellzugriffen | Häufige Aktionen sind sofort erreichbar. | Für einen Überblick über bestehende Vorgänge ist ein Seitenwechsel nötig. |
-| Kacheln mit rollenabhängigen Inhalten und Schnellzugriffen | Nutzer sehen ihre letzten Vorgänge und können direkt weiterarbeiten. | Unterschiedlich lange Listen erfordern eine passende Flächenaufteilung. |
-
-#### Entwurf und Umsetzung
-
-Seite 3 der [Goodnotes-Entwürfe](../assets/pdf/Full%20Stack_ScreensV1%20.pdf) zeigt bereits eine Projektübersicht, zwei unbeschriftete Kacheln darunter und eine rechte Spalte für Mitteilungen. Die Freelanceransicht übernimmt diese Aufteilung. Für die Unternehmensansicht habe ich die beiden unteren Kacheln zusammengefasst.
-
-| Freelancer | Unternehmen |
-| --- | --- |
-| ![Letzte Bewerbungen, Projekte finden und Mein Profil](../assets/images/ui/dashboard_freelancer.png) | ![Meine Ausschreibungen, Projekte verwalten und Neues Projekt](../assets/images/ui/dashboard_company.png) |
-
-Beide Ansichten enthalten rechts „Letzte Nachrichten“ und den Zugriff auf das Postfach. Der Vergleich zeigt den Entwurf und die Umsetzung vom 13.12.2026. Weitere Zwischenstände liegen mir nicht als Screenshots vor.
-
-**Git-Nachweis** – P5.
-
-### Gemeinsame Entscheidung zum Skillkatalog
-
-Ich habe in der Entwurfsphase Fachbereiche wie Frontend, Backend, Datenanalyse und UI/UX vorgeschlagen. Im Team fiel die Entscheidung für gemeinsame Katalogwerte. Freie Eingaben hätten neue Fähigkeiten sofort zugelassen, aber auch unterschiedliche Schreibweisen wie „JS“ und „JavaScript“. Ein gemeinsamer Katalog ermöglicht die Zuordnung über dieselbe ID und muss bei neuen Skills gepflegt werden. Meine Rolle lag im Entwurf des Katalogs. Die Ausarbeitung mit KI ist in den Einträgen 08–10 dokumentiert.
+- [Gemeinsame Entscheidung zum Skillkatalog](../design-decisions/dd_skillkatalog.md)
 
 ## Reflexion
 

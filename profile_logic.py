@@ -12,8 +12,8 @@ import logging
 def get_cities():
     # aus /search übernommen
     db_con = get_db_con()
-    rows = db_con.execute("SELECT DISTINCT stadt FROM location ORDER BY stadt").fetchall()
-    cities = [row["stadt"] for row in rows]
+    rows = db_con.execute("SELECT DISTINCT city FROM location ORDER BY city").fetchall()
+    cities = [row["city"] for row in rows]
     return cities
 
 def get_skills():

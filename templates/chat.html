@@ -47,8 +47,8 @@
                     <div class="card-body overflow-auto d-flex flex-column gap-3" style="max-height: 55vh;">
                         {% if messages %}
                             {% for msg in messages %}
-                                {% set ist_eigene = msg.sender_id == session.get("user_id") %}
-                                <div class="p-3 rounded-3 {% if ist_eigene %}align-self-end bg-primary text-white{% else %}align-self-start bg-light border{% endif %}"
+                                {% set is_own_message = msg.sender_id == session.get("user_id") %}
+                                <div class="p-3 rounded-3 {% if is_own_message %}align-self-end bg-primary text-white{% else %}align-self-start bg-light border{% endif %}"
                                      style="max-width: 75%;">
                                     <div class="small fw-semibold mb-1">
                                         {{ msg.sender_name }}
@@ -66,8 +66,8 @@
                     </div>
 
                     <div class="card-footer bg-transparent py-3">
-                        {% if fehler %}
-                            <div class="alert alert-danger py-2" role="alert">{{ fehler }}</div>
+                        {% if error %}
+                            <div class="alert alert-danger py-2" role="alert">{{ error }}</div>
                         {% endif %}
 
                         {% if active_conversation.company_id is none or active_conversation.freelancer_id is none %}
@@ -77,14 +77,14 @@
                         {% else %}
                             <form method="post" action="{{ url_for('chat', conversation_id=active_conversation.id) }}">
                                 <div class="mb-2">
-                                    <label for="nachricht-body" class="form-label visually-hidden">Nachricht</label>
-                                    <textarea id="nachricht-body"
+                                    <label for="message-body" class="form-label visually-hidden">Nachricht</label>
+                                    <textarea id="message-body"
                                               name="body"
                                               rows="3"
                                               maxlength="2000"
                                               required
                                               class="form-control"
-                                              placeholder="Nachricht schreiben...">{{ nachricht_text }}</textarea>
+                                              placeholder="Nachricht schreiben...">{{ message_text }}</textarea>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Senden</button>
                             </form>
