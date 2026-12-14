@@ -1,4 +1,4 @@
-# [design decision API]
+# API
 
 | Property | Value |
 |--:|:--|
