@@ -1,13 +1,10 @@
 [← Documentation Home](../README.md) · [Contributors](README.md)
 
-# Profil: Hüsgen, Lior Elouan
-*Diese Datei wurde mithilfe von KI erstellt.*
+# SkillBridge – Lior Elouan Hüsgen
+
+*Contributor-Dokumentation · Portfolio C · Endfassung vom 14.12.2026*
 
 **Projekt-Repository** – [zaole05-stack/Project-SkillBridge](https://github.com/zaole05-stack/Project-SkillBridge)
-
-**Anwendung** – SkillBridge
-
-**Stand der Arbeitsfassung** – 13.12.2026
 
 ## Allgemeine Informationen
 
@@ -21,304 +18,217 @@
 
 ## Meta-Goals
 
-- Ich arbeite in einem IT-Unternehmen, bin dort jedoch nicht in der IT-Abteilung tätig. Durch dieses Projekt möchte ich die Entwicklung von Webanwendungen besser verstehen und einen tieferen Einblick in die Arbeit der IT-Abteilung gewinnen. Dieses Wissen möchte ich nutzen, um meine Aufgaben künftig effizienter und effektiver zu bearbeiten.
-- Ich möchte üben, Anwendungslogik strukturiert zu entwerfen und anschließend selbstständig in Code umzusetzen. Dadurch möchte ich mein logisches Denken stärken, meine Programmierkenntnisse verbessern und mich auf die Anforderungen des nächsten Semesters vorbereiten.
+Formulierung der Lernziele · KI [07](#ai-07)
 
-Am Beispiel der Suche habe ich den Weg von einer Anforderung über ein Jinja-Formular und eine Flask-Route bis zur SQLite-Abfrage nachvollzogen. Beim gemeinsamen Layout habe ich mich damit beschäftigt, wie Grundstile, Templates und einzelne Seiten zusammenwirken.
+Als Werkstudent in einem IT-Unternehmen möchte ich besser einschätzen können, wie viel Entwicklungsarbeit hinter einer Änderung der Oberfläche steckt. Außerdem möchte ich lernen, eine Anforderung selbstständig in Anwendungslogik zu übersetzen und in Python und SQL umzusetzen.
 
-## Eidesstattliche Erklärung
+## Eigenleistung und KI-Nutzung
 
-**[Lior Elouan Hüsgen, Matrikelnr.: 77206090745]**
-
-Ich erkläre an Eides statt:
-
-Diese Arbeit habe ich selbständig und eigenhändig erstellt. Die den benutzten Quellen wörtlich oder inhaltlich entnommenen Stellen habe ich als solche kenntlich gemacht. Diese Erklärung gilt für jeglichen als Projektergebnis eingereichten Inhalt, einschließlich Quellcode, Texte und Illustrationen.
-
-KI-Systeme (z.B. LLM-basierte Werkzeuge) habe ich ausschließlich als Hilfsmittel gemäß der Vorgaben im Modul eingesetzt. Insbesondere habe ich zu keiner Zeit und in keiner Weise agentische Systeme ("Agentic AI") genutzt. Jegliche Nutzung habe ich vollständig und gemäß der geltenden Regeln und Vorgaben an HWR Berlin und Fachbereich 1 dokumentiert.
-
-Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu einer Beurteilung der Modulleistung mit "nicht ausreichend" führt:
-
-- Die wörtliche oder nahezu wörtliche Wiedergabe von fremden Inhalten - einschließlich KI-generierte Inhalte - ohne Quellenangabe;
-- Die nicht vollständige Offenlegung genutzter KI-Systeme;
-- Jegliche Nutzung von Agentic AI.
-
-Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
-
----
+Die folgenden Abschnitte beschreiben meine Beiträge und die Arbeitsteilung im Team. Für die Ausarbeitung der Dokumentation nutzte ich ChatGPT und Codex. Codex verglich die Contributor-Dateien, bearbeitete meine Markdown-Datei und verknüpfte die Nachweise. Die einzelnen Arbeitsschritte sind im [AI Directory](#ai-directory) unter [06](#ai-06), [15](#ai-15) und [18](#ai-18) beschrieben.
 
 ## Vertical Feature Ownership
 
-### Relevance to the Value Proposition
+Die [Design Challenge](../product-discovery/01-design-challenge.md) fragt, wie IT-Freelancer und KMU mit weniger Aufwand zueinanderfinden. Für die [Persona Peter Silie](../product-discovery/02-users-problems.md) habe ich den Weg von der Projektsuche bis zur Bewerbung umgesetzt. Unternehmen können über dieselbe Suche passende Freelancer finden. Die Suche unterstützt Stadt und Skills. Die in der [Value Proposition](../01-value-proposition.md) genannten Filter für Vergütung und Arbeitsmodell gehören nicht zum umgesetzten Funktionsumfang.
 
-Unsere [Design Challenge](../product-discovery/01-design-challenge.md) lautet „Wie können wir IT-Freelancern und KMU helfen, mit weniger Aufwand zueinanderzufinden?“ Mit der rollenabhängigen Suche und der Bewerbung auf ein Projekt habe ich zwei aufeinanderfolgende Schritte dieses Vermittlungsprozesses umgesetzt.
+Für Peter ist die Akquise zeitaufwendig. Der Weg von der Trefferliste zur Detailseite verbindet die Informationen zum ausschreibenden Unternehmen mit der Möglichkeit, direkt ein Anschreiben einzureichen. Ein KMU kann umgekehrt selbst nach Personen mit den benötigten Kenntnissen suchen. Für beide Wege verwenden wir denselben Skillkatalog. Wie viel Zeit die beiden Zielgruppen dadurch tatsächlich sparen, haben wir bislang nicht gemessen.
 
-**Freelancer (Supply Side).** Unsere Persona Peter Silie verbringt viel Zeit mit der Akquise. Über die Suche kann er offene Projekte auf eine Stadt und die für ihn wichtigen Skills eingrenzen. Von der Trefferliste gelangt er zu den Projektdetails und kann dort direkt sein Anschreiben einreichen. Seine letzten Bewerbungen findet er anschließend im Dashboard wieder.
-
-**Unternehmen (Demand Side).** Ein KMU, das für ein befristetes Vorhaben Spezialwissen benötigt, kann selbst nach geeigneten Personen suchen. Dieselben Filter beziehen sich in dieser Rolle auf Freelancerprofile. Der gemeinsame Skillkatalog schafft eine einheitliche Grundlage für die Auswahl. Über die Bewerbungsfunktion können Freelancer außerdem von sich aus Interesse an einer Ausschreibung bekunden.
-
-Die [Value Proposition](../01-value-proposition.md) beschreibt darüber hinaus Filter nach Vergütung und Arbeitsmodell. Die von mir umgesetzte Suche unterstützt Stadt und Skills. Die angestrebte Zeitersparnis ergibt sich aus dem kürzeren Weg von der Suche zur Bewerbung. Eine Messung der Zeitersparnis liegt mir nicht vor.
-
-**Grundlagen** – [Personas und Probleme](../product-discovery/02-users-problems.md) · [Lösungselemente](../product-discovery/03-solution-elements.md) · [Product Discovery](../product-discovery/README.md)
+<a name="nachweise-für-die-vertikalen-features"></a>
 
 ### 1. Rollenabhängige Suche
 
-Ich habe die Suche für beide Rollen umgesetzt. Die Projektsuche zeigt ausschließlich offene Projekte. Die angemeldete Rolle entscheidet, ob die Ergebnisliste Projekte oder Freelancer zeigt. Ein Beispiel verdeutlicht den Unterschied zwischen Vorschlag und Filterung. Bei der Eingabe von `Berln` kann die Oberfläche `Berlin` vorschlagen. Erst wenn der Nutzer den Ort übernimmt und filtert, wird der gewählte Stadtname für die Trefferabfrage verwendet.
+Bei der Eingabe von `Berln` kann die Suche `Berlin` vorschlagen. Erst wenn der Nutzer die Stadt übernimmt und **Filtern** wählt, erscheint die passende Trefferliste. So kann er weitere Skills auswählen, ohne die Stadt erneut eingeben zu müssen.
 
-| Ebene | Mein Beitrag | Nachweis im Projekt |
+| Ebene | Meine Umsetzung | Commits (Auswahl) |
 | --- | --- | --- |
-| Oberfläche | Ich habe Eingabefelder für Standort und Skills, Vorschläge, entfernbare Skill-Chips und die Trefferkarten umgesetzt. | `search.html`, `parts/filter.html` |
-| Geschäftslogik | In `/search` verarbeite ich GET-Parameter. Die Aktionen `suggest` und `filter` trennen Vorschläge von der eigentlichen Suche. Ich behalte die Auswahl bei, prüfe Skill-IDs und begrenze sie auf drei verschiedene Skills. | `app.py`, Route `/search` |
-| Standortvorschläge | Für die Vorschläge verwende ich RapidFuzz mit `WRatio`, einer Mindestpunktzahl von 80 und höchstens drei Vorschlägen. Ole stellte die Städte-CSV bereit. | `location.stadt`, Vorschlagsfunktion |
-| Datenabfrage | Für Freelancer frage ich offene Projekte und die zugehörigen Unternehmen ab. Für Unternehmen liefert die Suche passende Freelancerprofile. | `project_logic.py`, `filter_projects()` und Abfrage für Freelancer |
+| Oberfläche (S1) | In `search.html` und `parts/filter.html` habe ich Vorschläge, entfernbare Skill-Chips und Trefferkarten für beide Rollen umgesetzt. | [`8c1f69b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8c1f69b) [`7b343b9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/7b343b9) [`ab2fc46`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ab2fc46) |
+| Flask (S2) | In `/search` trenne ich `suggest` und `filter`, erhalte die Auswahl über GET-Parameter und begrenze sie auf drei verschiedene Skills. RapidFuzz liefert mit `WRatio` ab 80 Punkten bis zu drei Stadtvorschläge. | [`43332a8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/43332a8) [`12b858c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/12b858c) [`18e8ec0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/18e8ec0) |
+| SQLite (S2) | Freelancer sehen offene Projekte, Unternehmen passende Profile. In `filter_projects()` vergleiche ich die Stadt mit `TRIM` und `COLLATE NOCASE`. Pro Skill ergänze ich eine parametrisierte `EXISTS`-Bedingung. Durch `AND` müssen alle gewählten Skills passen. | [`ede2afe`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ede2afe) [`b9d6fff`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b9d6fff) [`f414888`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f414888) |
 
-Bei der Projektsuche ergänze ich die SQL-Bedingungen abhängig von der Auswahl. Der Stadtvergleich verwendet `TRIM` und `COLLATE NOCASE`. Für jeden gewählten Skill prüft eine eigene `EXISTS`-Bedingung die Zuordnung in `project_skill`. Die Bedingungen sind mit `AND` verbunden. Wer beispielsweise Python und SQL auswählt, erhält nur Projekte mit beiden Anforderungen. Die Werte werden als SQL-Parameter übergeben.
+#### Wie die Auswahl erhalten bleibt
+
+Die größte Herausforderung war für mich, mehrere aufeinanderfolgende Eingaben auseinanderzuhalten. Wenn jemand Hamburg und React ausgewählt hat und nun nach Python sucht, enthält das Formular sowohl eine bestehende Auswahl als auch einen neuen Suchtext. Für die Abfrage verwende ich nur die bestätigten Werte. Die ausgewählten Skills übergebe ich als Liste von IDs. Beim Entfernen eines Chips nehme ich die betreffende ID aus der Liste und behalte die Stadt und die übrigen Skills bei.
+
+Die Unterscheidung zwischen Vorschlag und Filter war auch für die Datenbank wichtig. Für die Vorschläge darf der eingegebene Stadtname einen Tippfehler enthalten. Die Abfrage der Projekte verwendet anschließend den übernommenen Namen. So entscheidet der Nutzer, welcher Ort gemeint ist. Die Städte für die Vorschläge stellte Ole als CSV bereit.
+
+**Beispiel für die Verknüpfung der Skills.** Bei der Auswahl von Python und SQL prüfe ich für jedes offene Projekt getrennt, ob beide Zuordnungen in `project_skill` existieren. Ein Projekt mit Python und JavaScript fällt damit aus der Trefferliste. Ein Projekt mit Python, SQL und JavaScript bleibt sichtbar, weil es beide ausgewählten Anforderungen erfüllt.
 
 ### 2. Bewerbung auf ein Projekt
 
-Für die Projektdetailansicht habe ich das HTML-/Jinja-Template entworfen. Es zeigt Titel, Unternehmen, Beschreibung und je nach Projekt den Standort oder die Remote-Angabe. Für die allgemeine Detailansicht habe ich außerdem an der Anbindung des Templates und der Übergabe der Projekt-ID gearbeitet (B1). Den Bewerbungsprozess habe ich über alle drei Ebenen umgesetzt.
+Konzeption und Validierungsbeispiele · KI [12](#ai-12)
 
-| Ebene | Mein Beitrag | Nachweis im Projekt |
+Ich habe die Projektdetailseite in HTML und Jinja entworfen, die Projekt-ID angebunden und die Bewerbung für Freelancer umgesetzt. Jassin Salem ergänzte die Annahme und Ablehnung durch das Unternehmen. Björn Ole Zanzig setzte den automatischen Chatstart mit dem Anschreiben als erster Nachricht um.
+
+| Ebene | Meine Umsetzung | Commits (Auswahl) |
 | --- | --- | --- |
-| Oberfläche | Auf der Detailseite können Freelancer das Bewerbungsformular öffnen und ein Anschreiben eingeben. Bei einer vorhandenen Bewerbung erscheint ein entsprechender Hinweis. | `project_detail`, Feld `cover_letter` |
-| Geschäftslogik | Ich habe die Verarbeitung der Bewerbung per POST eingebunden. Die Anwendung prüft Rolle, Projektstatus und Anschreiben. Das Anschreiben ist erforderlich und darf höchstens 1.000 Zeichen enthalten. Die Prüfung erfolgt über `request.form` ohne WTForms. | Bewerbungszweig in `project_detail` |
-| Datenverarbeitung | Ich prüfe, ob bereits eine Bewerbung vorliegt, und speichere neue Bewerbungen für offene Projekte. Die Kombination aus Freelancer und Projekt identifiziert eine Bewerbung eindeutig. | `has_application()`, `save_application()`, Tabelle `application` |
+| Oberfläche | Die Detailseite zeigt das Formular für berechtigte Freelancer oder den Hinweis auf eine bereits eingereichte Bewerbung. | [`6609436`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6609436) [`239e423`](https://github.com/zaole05-stack/Project-SkillBridge/commit/239e423) |
+| Flask | Bei einem POST prüfe ich Rolle, Projektstatus und das über `request.form` gelesene Anschreiben. Es ist verpflichtend und auf 1.000 Zeichen begrenzt. | [`01eb228`](https://github.com/zaole05-stack/Project-SkillBridge/commit/01eb228) [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42) |
+| SQLite | `has_application()` prüft vorhandene Bewerbungen. `save_application()` speichert nur für offene Projekte. Die Eindeutigkeitsregel im [Datenmodell](../02-data-model.md) verhindert Duplikate auch beim erneuten Absenden aus einem zweiten Tab. | [`239e423`](https://github.com/zaole05-stack/Project-SkillBridge/commit/239e423) |
 
-Die Prüfung vor der Anzeige steuert, ob das Formular sichtbar ist. Beim Speichern greift zusätzlich die Eindeutigkeitsbedingung der Datenbank. Das ist wichtig, wenn ein Formular aus einem älteren Browser-Tab erneut abgeschickt wird. Die Umsetzung des [Datenbankschemas](../02-data-model.md) lag bei anderen Teammitgliedern.
+#### Was beim Absenden passiert
+
+Auf der Detailseite kann der Freelancer zunächst Titel, Unternehmen, Beschreibung und Standort beziehungsweise Remote-Angabe prüfen. Ob die Aktion **Bewerben** erscheint, hängt von der Rolle, dem Projektstatus und einer eventuell schon vorhandenen Bewerbung ab. Dafür müssen die Werte aus der Flask-Route unter denselben Namen im Jinja-Template ankommen. Bei der Fehlersuche habe ich insbesondere `is_freelancer` und `already_applied` abgeglichen.
+
+Die Seite kann zwischen dem Öffnen und dem Absenden veralten. Schließt das Unternehmen währenddessen die Ausschreibung, darf die Bewerbung nicht mehr gespeichert werden. Deshalb ist die Bedingung `status = 'open'` auch Teil der SQL-Anweisung in `save_application()`. Bei einer zweiten Einsendung für dasselbe Projekt greift dagegen die eindeutige Kombination aus Freelancer-ID und Projekt-ID. So lassen sich zwei unterschiedliche Fehlerfälle getrennt prüfen.
 
 ### Walkthrough
 
-Die folgenden Schritte beschreiben die erwarteten Ergebnisse für die ursprünglichen Beispieldaten. Die Anwendung gemäß der Projekt-README starten. Es gibt vier Freelancer- und drei Unternehmenskonten mit dem gemeinsamen Testpasswort `Demo123!`. Die Suche filtert nach Städten. Ein Länderfilter ist nicht vorgesehen.
+Lokaler Start der Anwendung · KI [05](#ai-05)
 
-| Rolle | Testkonto | Stadt und Skill | Erwarteter Treffer |
-| --- | --- | --- | --- |
-| Freelancer | Anna Weber · `anna.weber@example.com` | Hamburg · React | UX-Redesign eines Online-Shops (Projekt 2) |
-| Unternehmen | TechNova GmbH · `kontakt@technova.example` | Hamburg · React | Jonas Richter (Frontend-Entwickler) |
+Die Prüfschritte und erwarteten Ergebnisse beziehen sich auf die ursprünglichen Beispieldaten. Abschnitt C setzt zusätzlich den CSV-Import voraus. Beide Testkonten verwenden das Passwort `Demo123!`.
 
-#### A. Ein Projekt finden und sich bewerben
+#### A. Projekt finden und Bewerbung einreichen
 
-1. Als Anna Weber anmelden und über die Sidebar die Suche öffnen. **Hamburg** als Stadt übernehmen und über **Skill suchen** den Eintrag **React** auswählen.
-2. **Filtern** wählen. In der Liste der offenen Projekte sollte „UX-Redesign eines Online-Shops“ von Nordlicht Digital GmbH erscheinen. Den Skill entfernen und kontrollieren, ob Hamburg erhalten bleibt.
-3. React erneut auswählen, filtern und die Projektdetails öffnen. Anna hat in den ursprünglichen Beispieldaten noch keine Bewerbung für dieses Projekt. Deshalb ist **Bewerben** verfügbar.
-4. Das Formular öffnen und das Anschreiben zunächst leer lassen. Beim Absenden sollte die Pflichtfeldprüfung greifen. Dann ein Anschreiben eingeben und absenden.
-5. Die Detailseite erneut öffnen. Der Hinweis auf die vorhandene Bewerbung sollte das Formular ersetzen. Im Dashboard die letzten Bewerbungen prüfen. Bei einer Wiederholung mit demselben Konto ist dieser Zustand zu erwarten.
+1. Als Anna Weber (`anna.weber@example.com`) anmelden und in der Sidebar die Suche öffnen. Hamburg als Stadt übernehmen und über **Skill suchen** React auswählen.
+2. **Filtern** wählen. Erwarteter Treffer ist „UX-Redesign eines Online-Shops“ von Nordlicht Digital GmbH. React entfernen und prüfen, ob Hamburg ausgewählt bleibt.
+3. React erneut auswählen, filtern und Projekt 2 öffnen. Bei einer frischen Initialisierung ist für Anna die Schaltfläche **Bewerben** zu erwarten.
+4. Das Anschreiben zunächst leer lassen und die Pflichtfeldmeldung prüfen. Danach ein Anschreiben eingeben und absenden.
+5. Die Seite erneut öffnen und prüfen, ob der Bewerbungshinweis das Formular ersetzt. Über das Logo zum Dashboard wechseln und die letzten Bewerbungen prüfen. Bei einer Wiederholung mit demselben Konto ist der Hinweis bereits zu Beginn zu erwarten.
 
-**Zusatztest mit der Projekt-CSV** – Nach dem CSV-Import nur nach **Köln** filtern. Das offene Projekt „Lagerverwaltungssystem: Backend mit Spring Boot“ (ID 6) sollte erscheinen. Das ebenfalls in Köln angelegte Projekt „Sendungsverfolgung: Mobile App mit Flutter“ (ID 5) hat den Status `in_progress` und sollte fehlen. Die CSV enthält keine Skill-Zuordnungen. Für den kombinierten Filtertest oben sind die Einträge in `project_skill` maßgeblich.
+#### B. Freelancer finden und leere Trefferliste prüfen
 
-#### B. Als Unternehmen einen Freelancer finden
+1. Abmelden und als TechNova GmbH (`kontakt@technova.example`) erneut Hamburg und React auswählen. Prüfen, ob die Ergebnisse Freelancerprofile zeigen.
+2. Das Profil von Jonas Richter öffnen und die Berufsbezeichnung „Frontend-Entwickler“ prüfen.
+3. Zur Suche zurückkehren, Hamburg beibehalten und React durch HTML ersetzen. Keines der vier ursprünglichen Profile erfüllt diese Kombination. Die Rückmeldung zur leeren Trefferliste prüfen.
+4. Im Dashboard den Schnellzugriff zur Projekterstellung öffnen. In den Einstellungen das Theme wechseln und prüfen, ob es auf der nächsten Seite erhalten bleibt.
 
-1. Abmelden und das Konto der TechNova GmbH verwenden.
-2. Wieder Hamburg und React auswählen und filtern. Die Trefferliste zeigt diesmal Profile. Jonas Richter ist in Hamburg und hat React (Skill-ID 5) in `freelancer_skill` hinterlegt.
-3. Sein Profil öffnen und die Berufsbezeichnung prüfen. Anschließend in der Suche React entfernen und bei unveränderter Stadt HTML auswählen. Von den vier ursprünglichen Profilen erfüllt keines diese Kombination. Die Rückmeldung für eine leere Trefferliste prüfen.
+#### C. Projektstatus mit den zusätzlichen CSV-Daten prüfen
 
-#### C. Gemeinsame Navigation prüfen
-
-1. Über das Logo zum Dashboard wechseln. Als Unternehmen den Schnellzugriff zur Projekterstellung prüfen.
-2. In den Einstellungen das Theme wechseln und eine weitere Seite öffnen. Datenschutz und Impressum über die jeweiligen Links aufrufen.
-3. Vorhandene Beispielchats können für die Navigation genutzt werden. Die Chatfunktion gehört zum Beitrag anderer Teammitglieder.
-
-### Nachweise für die vertikalen Features
-
-Die folgenden Commits dokumentieren meine Beiträge zur rollenabhängigen Suche und zum Bewerbungsprozess. Die Nachweise sind nach Benutzeroberfläche, Geschäftslogik und Datenverarbeitung unterteilt. Einzelne Commits sind mehreren Bereichen zugeordnet, da sie Änderungen auf verschiedenen Ebenen enthalten.
-
-| Kürzel | Mein Beitrag | GitHub-Commits |
-| --- | --- | --- |
-| S1 | Sucheingaben, Vorschläge, Chips und beide Ergebnisansichten | [`8c1f69b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8c1f69b), [`bb0f3d6`](https://github.com/zaole05-stack/Project-SkillBridge/commit/bb0f3d6), [`7b343b9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/7b343b9), [`4b8611c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/4b8611c), [`16d9db0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/16d9db0), [`00e2b2b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/00e2b2b), [`ab2fc46`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ab2fc46) |
-| S2 | Verarbeitung in Flask und rollenabhängige Abfragen | [`12b858c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/12b858c), [`18e8ec0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/18e8ec0), [`ede2afe`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ede2afe), [`b9d6fff`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b9d6fff), [`ab2fc46`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ab2fc46), [`b270909`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b270909), [`f414888`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f414888), [`43332a8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/43332a8), [`33b1fc3`](https://github.com/zaole05-stack/Project-SkillBridge/commit/33b1fc3), [`c061060`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c061060) |
-| B1 | HTML der Projektdetails und Einbindung des Formulars | [`6609436`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6609436), [`d467c99`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d467c99), [`c68b1f9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c68b1f9), [`239e423`](https://github.com/zaole05-stack/Project-SkillBridge/commit/239e423) |
-| B2 | Validierung, Prüfung und Speicherung der Bewerbung | [`239e423`](https://github.com/zaole05-stack/Project-SkillBridge/commit/239e423), [`01eb228`](https://github.com/zaole05-stack/Project-SkillBridge/commit/01eb228), [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42) |
+Als Freelancer anmelden, nur nach Köln filtern und die Skill-Auswahl leer lassen. Prüfen, ob „Lagerverwaltungssystem: Backend mit Spring Boot“ (ID 6, `open`) erscheint und „Sendungsverfolgung: Mobile App mit Flutter“ (ID 5, `in_progress`) fehlt. Beide Projekte liegen in Köln. Damit lässt sich der Statusfilter unabhängig von den Skill-Zuordnungen testen.
 
 ## Portfolio Ownership
 
-Ich übernehme in unserem vierköpfigen Team **Portfolio C**. Ich habe das Frontend-Design in Absprache mit meinen Teamkollegen festgelegt. Für die Orientierung ist besonders wichtig, dass die Navigation beim Wechsel zwischen Dashboard, Suche, Detailansicht und Einstellungen erhalten bleibt.
+Für **Portfolio C** habe ich die gemeinsame Oberfläche entworfen und die Gestaltung mit dem Team abgestimmt. Die Tabelle ordnet den Aufgaben die jeweiligen Commits und KI-Verweise zu.
 
-### Vom Feature-Katalog zu gemeinsamen Screens
+<a name="git-nachweise-zu-portfolio-c"></a>
 
-Wir haben die benötigten Funktionen im Team an einer Tafel gesammelt. Aus diesem Katalog habe ich in Goodnotes die einzelnen Screens gezeichnet. Nach gemeinsamer Rücksprache haben wir sie als Vorlage für die Umsetzung festgelegt. Die ursprünglichen Zeichnungen liegen als [UI-Screens (PDF)](../assets/pdf/Full%20Stack_ScreensV1%20.pdf) im Repository. Die Abläufe für Login und Registrierung habe ich mit Florian Goletz abgestimmt, einzelne Fragen zu den Projektseiten mit Jassin Salem.
+| Aufgabe | Mein Beitrag | Nachweise |
+| --- | --- | --- |
+| UI-Entwurf | Aus den gemeinsam gesammelten Funktionen zeichnete ich die [Screens in Goodnotes](../assets/pdf/Full%20Stack_ScreensV1%20.pdf). Login und Registrierung stimmte ich mit Florian ab, die Projektseiten mit Jassin. | [`1bd24bc`](https://github.com/zaole05-stack/Project-SkillBridge/commit/1bd24bc) |
+| Gemeinsames Layout | Ich legte Farben, Nunito für Überschriften und Inter für Fließtext fest und arbeitete an `base.html` und `layoutApp.html`. | [`28a5ae9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/28a5ae9) [`f4b2b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f4b2b7d) · KI [01](#ai-01), [02](#ai-02), [03](#ai-03), [04](#ai-04) |
+| Navigation (P4) | Ich setzte die Sidebar mit dauerhaft sichtbaren Beschriftungen um und verlinkte das Logo mit dem Dashboard. | [`0705277`](https://github.com/zaole05-stack/Project-SkillBridge/commit/0705277) [`810bc3f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/810bc3f) |
+| Dashboard (P5) | Ich setzte die Schnellzugriffe und die Anzeige der letzten Bewerbungen bzw. eigenen Ausschreibungen um. Dabei nutzte ich Projektabfragen von Jassin. Ole ergänzte den Chatbereich. | [`9d329cf`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9d329cf) [`f61c630`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f61c630) [`ba7c30a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ba7c30a) · KI [11](#ai-11), [13](#ai-13) |
+| Einstellungen | Ich setzte den Theme-Wechsel und die Links zu Datenschutz und Impressum um. Ole übernahm die API-Schlüssel. | [`f10210e`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f10210e) [`b10c31f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b10c31f) |
+| Design und Code | Ich dokumentierte die [Designregeln](../design-decisions/design_rules.md) und [Coderegeln](../design-decisions/code_rules) und glich Bezeichner in Flask und Jinja ab. | [`b3a1346`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b3a1346) [`932614d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/932614d) [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42) · KI [16](#ai-16), [17](#ai-17) |
 
-Für Freelancer führt der zentrale Weg vom Dashboard über die Suche und die Projektdetails zur Bewerbung. Wer danach zum Dashboard zurückkehrt, kann die Bewerbung dort wiederfinden. Unternehmen können über die gleiche Navigation Freelancer suchen oder über den Schnellzugriff ein Projekt anlegen.
+### Vom ersten Entwurf zur gemeinsamen Oberfläche
 
-**Entwurfsnachweis** – [`1bd24bc`](https://github.com/zaole05-stack/Project-SkillBridge/commit/1bd24bc) · [Weitere UI-Screens aus der Product Discovery](../product-discovery/material/UI_Screens_Ueberarbeitet.pdf)
+Aus der gemeinsamen Sammlung am Whiteboard leitete ich die Wege vom Dashboard zur Suche, zur Bewerbung und zur Projektverwaltung ab. Die jeweilige Rolle bestimmt, welche Inhalte im Dashboard erscheinen. Der Rahmen bleibt für beide Rollen gleich. Dashboard und Projektdetailseite erben von `layoutApp.html`, sodass die Sidebar beim Seitenwechsel an derselben Stelle bleibt. Für Karten und Sidebar haben wir die Bootstrap-Klasse `rounded-4` festgelegt. Farben stehen zentral in `styles.css`, die lokalen Schriftarten werden über `fonts.css` eingebunden. Damit können Teammitglieder eine neue Seite auf Grundlage der bestehenden Gestaltung aufbauen.
 
-### Einheitliche Bedienung und Feedback
+### Navigation und Einstellungen
 
-Ich habe die Sidebar als festen Bestandteil der internen Seiten vorgegeben und Farben, Schriften sowie Formen mit dem Team abgestimmt. Bei der Suche zeigt der Zähler „Skills (0 von 3 ausgewählt)“ die Auswahlgrenze schon vor der ersten Eingabe. „Skill suchen“ dient zur Auswahl eines Katalogeintrags, „Filtern“ löst die eigentliche Suche aus. Beim Bewerben ist das Anschreiben ein Pflichtfeld. Liegt bereits eine Bewerbung vor, erscheint ein entsprechender Hinweis. Florian Goletz hat die beiden individuellen Fehlerseiten entwickelt.
+Beim Wechsel von der Suche in die Projektdetails bleibt das gemeinsame Menü sichtbar. Über das Logo gelangen beide Rollen zurück zu ihrer jeweiligen Dashboard-Ansicht. Nach der Abstimmung mit Florian stellte ich die Sidebar auf Bootstrap um ([`b973215`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b973215), [`6350d97`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6350d97)). So konnte ich beim Anordnen der Symbole und Texte dieselben Klassen für Abstände und Ausrichtung wie auf den übrigen Seiten verwenden.
+
+In den Einstellungen wählt der Nutzer das Theme aus. Die Darstellung habe ich im Basistemplate angebunden, damit die Auswahl auch beim Wechsel auf eine andere Seite gilt. Außerdem korrigierte ich die Verlinkungen zu Datenschutz und Impressum ([`d2c27ee`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d2c27ee), [`6c2fe2d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6c2fe2d)).
+
+### Formulare und Rückmeldungen
+
+Bei der Suche und der Bewerbung habe ich die Rückmeldungen auf den jeweils nächsten Schritt abgestimmt. Eine leere Trefferliste bedeutet zum Beispiel, dass die gewählte Kombination keine Ergebnisse liefert. Wer in Hamburg nach HTML sucht, kann den Skill über den Chip entfernen und mit derselben Stadt weitersuchen.
+
+Beim Bewerben unterscheide ich zwischen einem fehlenden Anschreiben und einer bereits eingereichten Bewerbung. Im ersten Fall kann der Freelancer die Eingabe direkt im Formular ergänzen. Im zweiten Fall ersetzt ein Hinweis das Formular. Wer später über die Suche zur selben Ausschreibung zurückkehrt, erkennt so auf der Detailseite, dass die Bewerbung bereits vorliegt. Das Dashboard bietet zusätzlich einen projektübergreifenden Überblick.
 
 ### Maintain UI Terminology
 
-Wir haben uns für eine deutschsprachige Oberfläche entschieden, weil wir uns an Unternehmen und IT-Freelancer auf dem deutschen Markt richten. Im Quellcode verwenden wir Englisch als gemeinsame Sprache. Damit wollen wir Bezeichner vereinheitlichen und uns auf die berufliche Praxis vorbereiten.
+Die Oberfläche ist deutschsprachig, für den Quellcode vereinbarten wir englische Bezeichner. Ein **Projekt** kann jeden Bearbeitungsstatus haben. Als **Ausschreibung** bezeichne ich ein offenes Projekt. In der Suche unterscheide ich **Skill suchen** zur Auswahl eines Katalogeintrags und **Filtern** zum Aktualisieren der Treffer. Der Zähler „Skills (0 von 3 ausgewählt)“ macht die Grenze vor der Eingabe sichtbar.
 
-| Begriff | Bedeutung und Verwendung |
-| --- | --- |
-| Freelancer und Unternehmen | Die beiden Rollen benennen die Zielgruppen der Plattform. |
-| Projekt | IT-Vorhaben unabhängig vom Bearbeitungsstatus. |
-| Ausschreibung | Für Bewerbungen geöffnetes Projekt mit dem Status `open`. Projekte mit `in_progress` oder `closed` erscheinen nicht in der Projektsuche. |
-| Bewerbung | Ein Freelancer bekundet mit einem Anschreiben Interesse an einem konkreten Projekt. |
-| Skills | Fähigkeiten im Freelancerprofil oder fachliche Anforderungen eines Projekts. |
-| Dashboard | Rollenabhängiger Einstieg nach dem Login. |
-| Chat, Nachricht und Postfach | Ein Chat ist eine Konversation, eine Nachricht ein einzelner Beitrag. „Postfach öffnen“ führt zur Übersicht der Konversationen. |
-
-Bei Buttons habe ich die Aktion benannt, etwa „Projekt erstellen“, „Projekte verwalten“ und „Profil bearbeiten“. Ich habe einen Teil der Beschriftungen meiner Teammitglieder geprüft und musste dort nichts ändern. Die Begriffe Chat, Nachricht und Postfach haben wir vorab nicht gemeinsam definiert. Die Tabelle beschreibt ihren Gebrauch in der Anwendung.
-
-### Eigene Beiträge und Arbeitsteilung
-
-| Bereich | Mein Anteil | Abgrenzung und Stand |
-| --- | --- | --- |
-| Gemeinsames Layout | Ich habe am Aufbau mit `base.html` und `layoutApp.html` gearbeitet und die Gestaltung von Typografie, Karten, Buttons und Abständen festgelegt. | Die Gestaltungsregeln für Karten und Sidebar sehen `rounded-4` vor und sind in den [Designregeln](../design-decisions/design_rules.md) dokumentiert. |
-| Sidebar | Ich habe die Sidebar umgesetzt und das Logo mit dem Dashboard verlinkt. | Navigation und Logo-Link funktionieren. Das Aufklappen bei Hover wurde nicht umgesetzt. |
-| Dashboard | Ich habe die rollenabhängigen Dashboard-Inhalte und Schnellzugriffe umgesetzt. Freelancer sehen unter anderem ihre letzten Bewerbungen, Unternehmen ihre Ausschreibungen. | Scrollen ist inzwischen möglich. Meine Angaben beziehen sich auf Inhalte und Schnellzugriffe. Der Chat gehört zum Beitrag anderer Teammitglieder. |
-| Einstellungen | Ich habe Einstellungen, Theme-Wechsel und die Verlinkung zu Datenschutz und Impressum umgesetzt. | Diese Funktionen sind erreichbar. Der API-Bereich ist ausgenommen. |
-| Skillkatalog | Ich habe das Konzept und die fachliche Gruppierung des Katalogs entworfen. | ChatGPT erzeugte auf Basis meiner Vorgaben eine Ausarbeitung mit 16 Gruppen und 400 Skills sowie einen SQL-Entwurf. Siehe AI Directory 08–10. |
-| Datenbank | Ich habe in der Design-Thinking-Phase erste Anforderungen an Konten, Rollenprofile, Projekte und Bewerbungen skizziert. | Die Implementierung des Schemas und die Erstellung der neuen Unternehmens- und Projekt-CSV waren keine eigenen Beiträge. Der CSV-Import funktioniert inzwischen. |
-
-### Gemeinsame Design- und Codekonventionen
-
-Ich habe die Vorgaben zunächst mündlich besprochen, dann in unserer WhatsApp-Gruppe geteilt und schließlich im Repository festgehalten. Bei Abweichungen habe ich die betreffenden Teammitglieder angesprochen und einzelne Stellen selbst angepasst.
-
-[Designregeln](../design-decisions/design_rules.md) · [Coderegeln](../design-decisions/code_rules) · [Übersicht der Designentscheidungen](../design-decisions/README.md)
-
-| Bereich | Meine Vorgabe für das Team | Beispiel aus SkillBridge |
-| --- | --- | --- |
-| Farben und Schriften | Ich habe die Farbpalette sowie Nunito für Überschriften und Inter für Fließtext festgelegt. | Die Farbwerte stehen zentral in `styles.css`. Die Schriftarten werden lokal über `fonts.css` eingebunden. |
-| Seitenaufbau | Für die HTML-Seiten habe ich die Verwendung von Jinja-Templates vorgegeben. | Das Dashboard und die Projektdetailansicht erben von `layoutApp.html`. Damit verwenden beide Seiten dieselbe Navigation. |
-| Code-Sprache | Ich habe Englisch als einheitliche Sprache für den Quellcode festgelegt. | Im Bewerbungsprozess heißen die Variablen beispielsweise `already_applied`, `is_freelancer` und `cover_letter_text`. Die sichtbaren Hinweise können auf Deutsch bleiben. |
-| Formulare | Die von Florian Goletz bei Login und Registrierung getroffene Entscheidung gegen WTForms habe ich in die gemeinsamen Regeln aufgenommen. | Beim Bewerbungsformular lese ich das Anschreiben über `request.form` aus und prüfe in Python, ob es ausgefüllt ist und die maximale Länge einhält. |
-
-**Datenbankzugriff** – Im Projekt verwenden wir kein SQLAlchemy. Bei der Suche arbeite ich direkt mit parametrisierten SQL-Abfragen für SQLite. Mein Beitrag betrifft hier die Abfragelogik. Die technische Umsetzung des Datenbankschemas lag bei anderen Teammitgliedern.
+Bei den Buttons habe ich die nächste Aktion benannt, etwa **Projekt erstellen**, **Projekte verwalten** oder **Profil bearbeiten**. Die Begriffe im Chat hatten wir vorab nicht gemeinsam definiert. Im fertigen Ablauf führt **Postfach öffnen** zur Übersicht, ein **Chat** bezeichnet eine Unterhaltung und eine **Nachricht** einen einzelnen Beitrag darin.
 
 ### Design + Code Coherence
 
+#### Aufteilung zwischen Template, Route und Datenbank
+
+Für die gemeinsame Seitenstruktur haben wir Jinja und Bootstrap verwendet. In meinen Templates hängen die sichtbaren Aktionen von den Werten ab, die Flask übergibt. Die Route prüft bei der Verarbeitung einer Anfrage erneut, ob die Rolle zur Aktion berechtigt ist. So kann ich zum Beispiel die Darstellung des Bewerbungsbuttons ändern, ohne die Regeln für das Speichern einer Bewerbung anzupassen.
+
+Die Datenbankabfragen habe ich in den jeweiligen Logikmodulen umgesetzt. Für die Projektsuche baut `filter_projects()` in `project_logic.py` die SQL-Bedingungen aus den ausgewählten Filtern auf. Die Funktionen für die Bewerbung liegen in `application_logic.py`. Wir verwenden für SQLite direkte, parametrisierte Abfragen ohne SQLAlchemy.
+
+#### Gemeinsame Konventionen für Formulare und Bezeichner
+
+Florian hatte für Login und Registrierung die manuelle Formularprüfung gewählt. Da diese Absprache zunächst unklar war, nahm ich WTForms in die Abhängigkeiten auf. Nach der Abstimmung stellte ich die Bewerbung auf `request.form` um und entfernte WTForms auch aus dem Chat-Routing und dem zugehörigen Template ([`24311b3`](https://github.com/zaole05-stack/Project-SkillBridge/commit/24311b3), [`01eb228`](https://github.com/zaole05-stack/Project-SkillBridge/commit/01eb228), [`50c4e57`](https://github.com/zaole05-stack/Project-SkillBridge/commit/50c4e57)). Dabei entfiel die bisherige CSRF-Token-Prüfung im Bewerbungsformular. Die Prüfung des Anschreibens validiert den Inhalt der Eingabe und ersetzt keine CSRF-Prüfung.
+
+Ein weiteres Problem zeigte sich im Dashboard. Die Route übergab die Rolle mit `is_company`, während das Template noch `ist_firma` auswertete. Dadurch sah ein Unternehmen die Überschrift für Freelancer. Ich habe die Bezeichner in Route und Template aufeinander abgestimmt. Das Beispiel zeigt, warum bei einer Umbenennung auch die Bedingungen im Template geprüft werden müssen.
+
+Die Gestaltungs- und Coderegeln besprachen wir zuerst mündlich und teilten sie anschließend in unserer WhatsApp-Gruppe. Später hielt ich sie im Repository fest. Bei Abweichungen sprach ich die jeweiligen Teammitglieder an oder passte einzelne Stellen selbst an.
+
 #### Zusammenarbeit mit Git
 
-Wir arbeiteten überwiegend in eigenen Feature-Branches und führten die Änderungen über Pull Requests in `main` zusammen. Vereinzelt arbeiteten Teammitglieder versehentlich direkt auf `main`. Unter Zeitdruck haben wir Pull Requests nach einer lokalen Funktionsprüfung häufig selbst zusammengeführt. Gegenseitige Code Reviews fanden unregelmäßig statt.
+Nach Pulls und Merges startete ich die Anwendung lokal und prüfte die betroffenen Seiten. Bei Fehlern verglich ich die Flask-Ausgabe im Terminal mit dem sichtbaren Ergebnis. Gerade beim Dashboard war dieser zweite Schritt wichtig. Die Seite ließ sich aufrufen, obwohl die falsche Überschrift erschien. Für die Prüfung der Rollenlogik musste ich deshalb die Inhalte für ein Unternehmen und einen Freelancer vergleichen.
 
-Nach Pulls und Merges prüfte ich regelmäßig, ob die Anwendung weiterhin lief. Beim Rebase von `feature/sidebar` habe ich einen Konflikt in `styles.css` bearbeitet. Die folgenden Beispiele zeigen, welche Probleme bei der Integration mehrerer Beiträge auftraten.
+## Additional Project Contributions
 
-#### Formularverarbeitung
+- **Skillkatalog (P9).** Ich entwarf die fachliche Gruppierung und integrierte die Beispieldaten. ChatGPT arbeitete anhand meiner Vorgaben 16 Gruppen mit 400 Skills und einen SQL-Entwurf aus ([`e309d66`](https://github.com/zaole05-stack/Project-SkillBridge/commit/e309d66), KI [08](#ai-08), [09](#ai-09), [10](#ai-10)).
+- **Datenmodell und Import.** Ich skizzierte erste Anforderungen an Rollen, Projekte und Bewerbungen. Florian implementierte das initiale Schema. Ole erstellte zusätzliche CSV-Daten und die Importfunktion. Ich korrigierte einen Dateipfad, durch den neue Unternehmen und Projekte fehlten ([`9b7d3b4`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9b7d3b4)).
 
-Florian Goletz entschied beim Login und bei der Registrierung, auf WTForms zu verzichten. Diese Entscheidung war anfangs nicht allen Beteiligten klar. Am 7. Dezember nahm ich WTForms selbst in die Abhängigkeiten auf. Nach der Abstimmung stellte ich die Bewerbung auf `request.form` um. Später entfernte ich weitere WTForms-Verwendungen in `app.py` und im Chat-Routing sowie den Aufruf von `hidden_tag()` im zugehörigen Template. Die Entwicklung des Chats lag bei anderen Teammitgliedern.
+Für die fachliche Gruppierung legte ich unter anderem Frontend, Backend, Datenanalyse und UI/UX fest.
 
-Bei der Umstellung entfiel auch die bisherige CSRF-Token-Prüfung im Bewerbungsformular. Die Prüfung des Anschreibens betrifft den Inhalt der Eingabe. Ob ein separater CSRF-Schutz greift, geht aus den vorliegenden Nachweisen nicht hervor.
+Beim Import meldete `flask init-db` zunächst Erfolg, obwohl die Datenbank nur die vier ursprünglichen Projekte enthielt. Deshalb verglich ich die tatsächlichen Datensätze mit den erwarteten Mengen. Nach der Korrektur zeigte die Abfrage 33 Unternehmen und 304 Projekte. Damit konnte ich nachvollziehen, dass die zusätzlichen 30 Unternehmen und 300 Projekte eingelesen worden waren.
 
-#### Bezeichner zwischen Flask und Jinja
+## Arbeitsprotokoll
 
-Deutsche und englische Bezeichner wurden teilweise gemischt. Das führte zu Fehlern beim Aufruf von Seiten und zu fehlenden Inhalten. Bei der Bewerbung stimmte ich die Namen in der Flask-Route und im Jinja-Template aufeinander ab. Auch Verlinkungen in den Einstellungen musste ich korrigieren. Einzelne deutschsprachige Bezeichner sind weiterhin im Projekt vorhanden.
+Recherche der Commit-Nachweise · KI [14](#ai-14)
 
-#### Import der Beispieldaten
+Die Auswahl folgt den Autorendaten der Git-Historie. Durch einen Laptopwechsel erscheinen meine Beiträge unter `elouanhsg` und `Lior Elouan Hüsgen`. Wir arbeiteten überwiegend in Feature-Branches. Beim Rebase von `feature/sidebar` habe ich einen Konflikt in `styles.css` bearbeitet. Unter Zeitdruck führten wir Pull Requests häufig nach einer eigenen lokalen Prüfung zusammen. Gegenseitige Reviews fanden unregelmäßig statt.
 
-Nach der Datenbankinitialisierung fehlten die neuen Unternehmen und Projekte trotz einer Erfolgsmeldung. Anhand der Flask-Ausgabe im Terminal fand ich einen Schreibfehler im CSV-Dateipfad und korrigierte ihn. Danach wurden die zusätzlichen Beispieldaten eingelesen. Die CSV-Dateien hatte ein anderes Teammitglied erstellt.
-
-**Nachweise** – P6 für die Einstellungen, P10 und P11 für die Konventionen und Formulare sowie P12 für die Integrationsfehler. Das Arbeitsprotokoll ordnet die Änderungen zeitlich ein.
-
-### Git-Nachweise zu Portfolio C
-
-| Kürzel | Bereich | GitHub-Commits |
+| Zeitraum 2026 | Arbeitsschritt | Commits (Auswahl) |
 | --- | --- | --- |
-| P1 | Farben und Schriftarten | [`b3b99cd`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b3b99cd), [`d5d6f1a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d5d6f1a), [`28a5ae9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/28a5ae9), [`bd0a807`](https://github.com/zaole05-stack/Project-SkillBridge/commit/bd0a807), [`074eb47`](https://github.com/zaole05-stack/Project-SkillBridge/commit/074eb47) |
-| P2 | CSS-Grundstruktur | [`dd12ff2`](https://github.com/zaole05-stack/Project-SkillBridge/commit/dd12ff2), [`f4b2b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f4b2b7d) |
-| P3 | Basistemplates und Template-Vererbung | [`f4b2b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f4b2b7d), [`8c1eace`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8c1eace), [`f5491eb`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f5491eb) |
-| P4 | Sidebar | [`0705277`](https://github.com/zaole05-stack/Project-SkillBridge/commit/0705277), [`8b9c3ea`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8b9c3ea), [`a5854b7`](https://github.com/zaole05-stack/Project-SkillBridge/commit/a5854b7), [`b973215`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b973215), [`6350d97`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6350d97), [`3edc835`](https://github.com/zaole05-stack/Project-SkillBridge/commit/3edc835), [`810bc3f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/810bc3f) |
-| P5 | Dashboard | [`9d569c0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9d569c0), [`e5793f0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/e5793f0), [`9d329cf`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9d329cf), [`c8c4b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c8c4b7d), [`64d2409`](https://github.com/zaole05-stack/Project-SkillBridge/commit/64d2409), [`d827b1c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d827b1c), [`891aa45`](https://github.com/zaole05-stack/Project-SkillBridge/commit/891aa45), [`810bc3f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/810bc3f), [`f61c630`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f61c630), [`929f61b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/929f61b), [`ba7c30a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ba7c30a) |
-| P6 | Einstellungen | [`f536e1a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f536e1a), [`d2c27ee`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d2c27ee), [`b10c31f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b10c31f), [`6c2fe2d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6c2fe2d), [`7140505`](https://github.com/zaole05-stack/Project-SkillBridge/commit/7140505) |
-| P7 | Theme-Wechsel | [`f10210e`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f10210e), [`d2c27ee`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d2c27ee) |
-| P8 | Datenschutz und Impressum | [`b10c31f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b10c31f) |
-| P9 | Skillkatalog | [`e309d66`](https://github.com/zaole05-stack/Project-SkillBridge/commit/e309d66) |
-| P10 | Design- und Coderegeln | [`b3a1346`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b3a1346), [`9ebbf24`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9ebbf24), [`932614d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/932614d) |
-| P11 | Entfernung von WTForms | [`01eb228`](https://github.com/zaole05-stack/Project-SkillBridge/commit/01eb228), [`0b2f336`](https://github.com/zaole05-stack/Project-SkillBridge/commit/0b2f336), [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42), [`50c4e57`](https://github.com/zaole05-stack/Project-SkillBridge/commit/50c4e57) |
-| P12 | Integration und Fehlerbehebungen | [`b270909`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b270909), [`113d4c3`](https://github.com/zaole05-stack/Project-SkillBridge/commit/113d4c3), [`9b7d3b4`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9b7d3b4), [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42) |
-
-### Arbeitsprotokoll
-
-Die Auswahl folgt den Autorendaten der Git-Historie. Durch einen Laptopwechsel erscheinen meine Beiträge unter `elouanhsg` und `Lior Elouan Hüsgen`. Die Zeiträume geben die Daten der jeweils verlinkten Commits an.
-
-#### Oktober 2026
-
-| Datum | Tätigkeit und Ergebnis | Commits |
-| --- | --- | --- |
-| 17.10. | README und erste Landingpage bearbeitet | [`fc929d8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/fc929d8), [`882725f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/882725f), [`cdda7ee`](https://github.com/zaole05-stack/Project-SkillBridge/commit/cdda7ee) |
-| 23.10. | Teamvorstellung und README im Rahmen des Assignments ergänzt | [`f9e59a8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f9e59a8), [`6dd14c1`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6dd14c1) |
-| 23.10. | Ordner strukturiert und Dateinamen für Windows angepasst | [`f33ea48`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f33ea48), [`a873852`](https://github.com/zaole05-stack/Project-SkillBridge/commit/a873852) |
-| 27.10. | Portfolio-Dokumentation ergänzt | [`a201e47`](https://github.com/zaole05-stack/Project-SkillBridge/commit/a201e47) |
-
-#### November 2026
-
-| Datum | Tätigkeit und Ergebnis | Commits |
-| --- | --- | --- |
-| 03.11. | CSS-Grundstruktur angelegt | [`dd12ff2`](https://github.com/zaole05-stack/Project-SkillBridge/commit/dd12ff2) |
-| 05.11. | Nunito und Inter eingebunden und die Farbpalette zentral definiert | [`28a5ae9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/28a5ae9), [`bd0a807`](https://github.com/zaole05-stack/Project-SkillBridge/commit/bd0a807), [`d5d6f1a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d5d6f1a), [`b3b99cd`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b3b99cd) |
-| 07.11. | Basistemplate, Dashboard und Einstellungen angelegt | [`f4b2b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f4b2b7d), [`9d569c0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9d569c0), [`f536e1a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f536e1a) |
-| 09.11. | UI-Screens in die Dokumentation eingeordnet | [`1bd24bc`](https://github.com/zaole05-stack/Project-SkillBridge/commit/1bd24bc) |
-| 09.–10.11. | Sidebar-Stylesheet angelegt und CSS im Anwendungslayout eingebunden | [`0705277`](https://github.com/zaole05-stack/Project-SkillBridge/commit/0705277), [`8c1eace`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8c1eace) |
-| 12.–13.11. | Navigation gestaltet und Dashboard mit dem gemeinsamen Layout verbunden | [`8b9c3ea`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8b9c3ea), [`a5854b7`](https://github.com/zaole05-stack/Project-SkillBridge/commit/a5854b7), [`e5793f0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/e5793f0) |
-| 15.11. | Skillgruppen und Skills in die SQL-Beispieldaten eingebunden | [`e309d66`](https://github.com/zaole05-stack/Project-SkillBridge/commit/e309d66) |
-| 21.11. | Filter-Template erstellt und in die Suche eingebunden | [`8c1f69b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8c1f69b) |
-| 22.–24.11. | Fehlertolerante Standortsuche entwickelt, mit Flask verbunden und kommentiert | [`43332a8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/43332a8), [`12b858c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/12b858c), [`bb0f3d6`](https://github.com/zaole05-stack/Project-SkillBridge/commit/bb0f3d6), [`33b1fc3`](https://github.com/zaole05-stack/Project-SkillBridge/commit/33b1fc3), [`c061060`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c061060) |
-| 28.11. | Auswahl der Stadtvorschläge überarbeitet | [`7b343b9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/7b343b9), [`4b8611c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/4b8611c) |
-| 29.11. | Skill-Auswahl, Filterroute und Template-Vererbung angepasst | [`16d9db0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/16d9db0), [`18e8ec0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/18e8ec0), [`f5491eb`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f5491eb) |
-| 29.11. | Projektabfrage und Trefferliste umgesetzt und Darstellungsfehler behoben | [`ede2afe`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ede2afe), [`00e2b2b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/00e2b2b), [`113d4c3`](https://github.com/zaole05-stack/Project-SkillBridge/commit/113d4c3) |
-| 29.11. | Theme-Wechsel in Basistemplate und Einstellungen integriert | [`f10210e`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f10210e), [`d2c27ee`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d2c27ee) |
-| 30.11. | Freelancersuche für Unternehmen ergänzt | [`b9d6fff`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b9d6fff), [`ab2fc46`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ab2fc46) |
-
-#### Dezember 2026
-
-| Datum | Tätigkeit und Ergebnis | Commits |
-| --- | --- | --- |
-| 02.12. | Methodenaufruf in der Freelancersuche korrigiert und Schnellzugriff zur Projekterstellung ergänzt | [`b270909`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b270909), [`9d329cf`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9d329cf) |
-| 05.12. | Dashboard an die Nutzerrolle angepasst und Routing korrigiert | [`c8c4b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c8c4b7d), [`64d2409`](https://github.com/zaole05-stack/Project-SkillBridge/commit/64d2409), [`d827b1c`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d827b1c), [`891aa45`](https://github.com/zaole05-stack/Project-SkillBridge/commit/891aa45) |
-| 05.12. | Abfrage in der Projektlogik korrigiert und Detailansicht mit Projekt-ID angebunden | [`f414888`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f414888), [`6609436`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6609436), [`d467c99`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d467c99), [`c68b1f9`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c68b1f9) |
-| 05.12. | Schriftpfade korrigiert und Sidebar nach Abstimmung mit Florian auf Bootstrap umgestellt | [`074eb47`](https://github.com/zaole05-stack/Project-SkillBridge/commit/074eb47), [`b973215`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b973215), [`6350d97`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6350d97) |
-| 05.12. | Icons integriert und Logo mit dem Dashboard verlinkt | [`3edc835`](https://github.com/zaole05-stack/Project-SkillBridge/commit/3edc835), [`810bc3f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/810bc3f) |
-| 06.12. | Designregeln dokumentiert | [`b3a1346`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b3a1346) |
-| 06.12. | Datenschutz und Impressum eingebunden und Links in den Einstellungen korrigiert | [`b10c31f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b10c31f), [`6c2fe2d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6c2fe2d), [`7140505`](https://github.com/zaole05-stack/Project-SkillBridge/commit/7140505) |
-| 07.12. | Bewerbung über die Projektdetails ermöglicht und WTForms in die Abhängigkeiten aufgenommen | [`239e423`](https://github.com/zaole05-stack/Project-SkillBridge/commit/239e423), [`24311b3`](https://github.com/zaole05-stack/Project-SkillBridge/commit/24311b3) |
-| 08.12. | Abhängigkeiten überarbeitet und Bewerbung auf Formularverarbeitung ohne WTForms umgestellt | [`6c5bfdb`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6c5bfdb), [`01eb228`](https://github.com/zaole05-stack/Project-SkillBridge/commit/01eb228) |
-| 09.–10.12. | Inhalte und Farben im Dashboard ergänzt und weitere WTForms-Verwendungen entfernt | [`f61c630`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f61c630), [`929f61b`](https://github.com/zaole05-stack/Project-SkillBridge/commit/929f61b) |
-| 11.12. | CSV-Dateipfad korrigiert und das Dashboard visuell überarbeitet | [`9b7d3b4`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9b7d3b4), [`ba7c30a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ba7c30a) |
-| 12.12. | Contributor-Seite und Coderegeln bearbeitet | [`5767aae`](https://github.com/zaole05-stack/Project-SkillBridge/commit/5767aae), [`932614d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/932614d), [`9ebbf24`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9ebbf24) |
-| 12.12. | Variablennamen für Bewerbungen abgestimmt und WTForms aus app.py entfernt | [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42), [`0b2f336`](https://github.com/zaole05-stack/Project-SkillBridge/commit/0b2f336) |
-| 13.12. | Chat-Routing und zugehöriges Template von WTForms-Verwendungen bereinigt | [`50c4e57`](https://github.com/zaole05-stack/Project-SkillBridge/commit/50c4e57) |
-
+| Oktober | README, Teamvorstellung und Ordnerstruktur bearbeitet | [`fc929d8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/fc929d8) [`f9e59a8`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f9e59a8) [`f33ea48`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f33ea48) |
+| 03.–15.11. | Grundlayout, Sidebar und Skillkatalog aufgebaut | [`dd12ff2`](https://github.com/zaole05-stack/Project-SkillBridge/commit/dd12ff2) [`8b9c3ea`](https://github.com/zaole05-stack/Project-SkillBridge/commit/8b9c3ea) [`e309d66`](https://github.com/zaole05-stack/Project-SkillBridge/commit/e309d66) |
+| 21.–30.11. | Stadtvorschläge, Skillfilter und beide Ergebnisansichten umgesetzt | [`bb0f3d6`](https://github.com/zaole05-stack/Project-SkillBridge/commit/bb0f3d6) [`16d9db0`](https://github.com/zaole05-stack/Project-SkillBridge/commit/16d9db0) [`ab2fc46`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ab2fc46) |
+| 02.–05.12. | Schnellzugriff zur Projekterstellung ergänzt, Dashboard-Inhalte nach Rollen getrennt und Projektdetails über die Projekt-ID angebunden | [`9d329cf`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9d329cf) [`c8c4b7d`](https://github.com/zaole05-stack/Project-SkillBridge/commit/c8c4b7d) [`6609436`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6609436) |
+| 05.–06.12. | Sidebar auf Bootstrap umgestellt, Logo verlinkt, Designregeln festgehalten und Links in den Einstellungen korrigiert | [`6350d97`](https://github.com/zaole05-stack/Project-SkillBridge/commit/6350d97) [`810bc3f`](https://github.com/zaole05-stack/Project-SkillBridge/commit/810bc3f) [`b3a1346`](https://github.com/zaole05-stack/Project-SkillBridge/commit/b3a1346) [`7140505`](https://github.com/zaole05-stack/Project-SkillBridge/commit/7140505) |
+| 07.–08.12. | Bewerbungsformular integriert und die Verarbeitung auf `request.form` umgestellt | [`239e423`](https://github.com/zaole05-stack/Project-SkillBridge/commit/239e423) [`01eb228`](https://github.com/zaole05-stack/Project-SkillBridge/commit/01eb228) |
+| 09.–11.12. | Dashboard-Kacheln überarbeitet und den Dateipfad für die zusätzlichen Beispieldaten korrigiert | [`f61c630`](https://github.com/zaole05-stack/Project-SkillBridge/commit/f61c630) [`ba7c30a`](https://github.com/zaole05-stack/Project-SkillBridge/commit/ba7c30a) [`9b7d3b4`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9b7d3b4) |
+| 12.–13.12. | Coderegeln dokumentiert, Bezeichner für die Bewerbung angeglichen und weitere WTForms-Aufrufe im Chat entfernt | [`9ebbf24`](https://github.com/zaole05-stack/Project-SkillBridge/commit/9ebbf24) [`d1fbf42`](https://github.com/zaole05-stack/Project-SkillBridge/commit/d1fbf42) [`50c4e57`](https://github.com/zaole05-stack/Project-SkillBridge/commit/50c4e57) |
 
 ## Design Decisions that I led
 
-- [Welche Suchkriterien gehören in die erste Version?](../design-decisions/dd_suchkriterien.md)
-- [Wie bleiben Navigation und Abmeldung erreichbar?](../design-decisions/dd_sidebar.md)
-- [Was soll das Dashboard nach dem Login zeigen?](../design-decisions/dd_dashboard.md)
+### [Welche Suchkriterien gehören in die erste Version?](../design-decisions/dd_suchkriterien.md)
 
-### Gemeinsame Entscheidung im Team
+Die [ersten Entwürfe](../assets/pdf/Full%20Stack_ScreensV1%20.pdf) zeigen auf den Seiten 4 und 5 jeweils eine Suchleiste. Bei Freitext wie „Entwicklung“ bleibt offen, ob die Suche den Projekttitel, die Beschreibung oder die Berufsbezeichnung berücksichtigt. Den Budgetregler entfernte ich, weil er die Treffer noch nicht beeinflusste und sich ein Festpreis ohne Aufwandsschätzung kaum mit einem Stundensatz vergleichen lässt. Ich entschied mich für eine Stadt und bis zu drei sichtbare Skills. Jeder weitere Skill schränkt die Treffer ein.
 
-- [Gemeinsame Entscheidung zum Skillkatalog](../design-decisions/dd_skillkatalog.md)
+### [Wie bleiben Navigation und Abmeldung erreichbar?](../design-decisions/dd_sidebar.md)
+
+Neben einem horizontalen Menü betrachtete ich eine schmale Symbolleiste mit Beschriftungen bei Hover. Für die [ausgeklappte Sidebar](../assets/images/ui/sidebar.png) nahm ich weniger Platz für die Dashboard-Kacheln in Kauf, damit die Menüpunkte jederzeit lesbar bleiben. Das Team entschied gemeinsam, „Abmelden“ direkt unter „Profil“ zu platzieren. So bleibt die Aktion erreichbar und liegt abseits der häufig genutzten Menüpunkte.
+
+### [Was zeigt das Dashboard nach dem Login?](../design-decisions/dd_dashboard.md)
+
+Aus meiner ersten Idee einer Willkommensseite mit Schnellzugriffen entwickelte ich gemeinsam mit dem Team die Inhalte für beide Rollen. Die endgültige Anordnung legte ich fest. [Freelancer](../assets/images/ui/dashboard_freelancer.png) sehen unter den letzten Bewerbungen zwei Kacheln für Projektsuche und Profil. Für [Unternehmen](../assets/images/ui/dashboard_company.png) fasste ich diese Fläche zu „Neues Projekt“ zusammen. „Projekte verwalten“ ordnete ich direkt den Ausschreibungen zu.
+
+### [Gemeinsame Entscheidung zum Skillkatalog](../design-decisions/dd_skillkatalog.md)
+
+Freie Eingaben hätten neue Fähigkeiten sofort zugelassen. Bei „JS“ und „JavaScript“ könnte ein direkter Textvergleich aber dieselbe Fähigkeit übersehen. Wir entschieden uns für den gemeinsamen Katalog und nahmen dafür die Pflege neuer Einträge in Kauf.
 
 ## Reflexion
 
-Ich habe meine beiden Lernziele erreicht. Am meisten habe ich bei der Suche gelernt. Für mich war es die größte technische Herausforderung, die Vorschläge, die gespeicherte Auswahl und die eigentliche Filterung aufeinander abzustimmen. Wenn ich einen Skill entferne, muss beispielsweise die Stadt erhalten bleiben. An diesem Fall habe ich verstanden, wie das Jinja-Formular, die GET-Parameter in Flask und die Bedingungen der SQL-Abfrage zusammenwirken.
+Am meisten habe ich beim Entfernen eines Skills gelernt. Damit die Stadt ausgewählt bleibt, müssen das Jinja-Formular, die GET-Parameter und die SQL-Abfrage zusammenpassen. Heute kann ich bei meiner Arbeit im IT-Unternehmen besser einschätzen, welche Änderungen hinter einer kleinen Anpassung der Oberfläche stehen.
 
-Für meine Arbeit im IT-Unternehmen kann ich heute besser einschätzen, welche Änderungen hinter einer scheinbar kleinen Anpassung der Oberfläche stehen. Im Team habe ich außerdem erlebt, wie aufwendig es ist, gemeinsam genutzte Dateien und Regeln abzustimmen. Git und GitHub haben mir geholfen, Änderungen nachzuvollziehen. Beim Lösen von Konflikten und bei der Abstimmung der Screens habe ich besonders gemerkt, wie wertvoll ein verlässliches Team ist.
+Bei der Umstellung von WTForms musste ich mehrere bereits integrierte Stellen ändern. Im nächsten Projekt würde ich technische Entscheidungen vor der ersten gemeinsamen Umsetzung festhalten und sie beim Review eines Pull Requests überprüfen.
 
-Bei einem weiteren Projekt würde ich technische Entscheidungen früher schriftlich festhalten. Die unterschiedlichen Ansätze bei der Formularverarbeitung haben mir gezeigt, wie schnell aus einer fehlenden Absprache zusätzliche Arbeit an mehreren Stellen entstehen kann.
+Für meine Arbeit als Werkstudent nehme ich vor allem eine Frage mit, die ich bei Änderungswünschen früher stellen würde. „Welche Auswahl soll nach dem nächsten Klick noch vorhanden sein?“ Bei der Suche entscheidet die Antwort darüber, welche Daten das Formular erneut übermitteln muss und welche Bedingungen in der nächsten Abfrage gelten. Solche konkreten Abläufe helfen mir, eine Anforderung mit der IT-Abteilung genauer zu besprechen.
 
----
+Bei der Abstimmung der Sidebar habe ich außerdem gelernt, wie hilfreich ein konkreter Entwurf für eine Teamentscheidung ist. An der Skizze konnten wir gemeinsam abwägen, wie viel Platz die Beschriftungen beanspruchen und wie sich unbekannte Symbole auf die Bedienung auswirken.
 
 [Bewertung und KI-Richtlinie der HWR](https://hwrberlin.github.io/fswd/assessment.html) · [Vorlage für Designentscheidungen](https://hwrberlin.github.io/fswd/design-decisions.html)
 
 ## AI Directory
 
-Jede Nutzung ist konkret zu dokumentieren. Die folgenden offenen Einträge sind anhand der tatsächlichen Chatverläufe zu vervollständigen; sie bilden noch kein vollständiges Verzeichnis aller früheren Nutzungen. Zu weiteren eingesetzten Tools sind zusätzliche Einträge anzulegen.
+Die Nummern im Haupttext verweisen auf die folgenden Einträge. Die Tabelle ist nach dem Datum der Nutzung geordnet.
 
-| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+| Nr. | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :-- | :-- | :-- | :-- |
-| 01 | ChatGPT, 14.11.2026 | Eine persönliche Arbeitsfassung dieser Contributor-Dokumentation anhand einer bereitgestellten Beispieldatei und früher besprochener Beiträge erstellen. | Diese Markdown-Datei: Profil, Lernzielvorschläge, Beitragsbeschreibungen, offene Nachweise und AI Directory. | Nutzerauftrag sinngemäß: „Ich muss alles, was ich implementiere, dokumentieren. Hilf mir, die Contributor-Vorlage für mich umzusetzen.“ Das System recherchierte frühere Projektgespräche und Modulvorgaben und erstellte diese Datei mit Werkzeugunterstützung. Das Projekt-Repository wurde dabei nicht verändert. Persönliche Prüfung und Freigabe stehen aus. Die Zulässigkeit dieses Einsatzes ist wegen des ausdrücklichen Verbots von Codex/agentischer KI zu klären. |
-| 02 | ChatGPT, 14.11.2026 | Vom Nutzer gelieferte persönliche Angaben übernehmen und seine beiden Meta-Goals sprachlich überarbeiten. | Profilüberschrift, Allgemeine Informationen, Meta-Goals, Namensangabe unter Eidesstattliche Erklärung und Portfolio-Zuordnung. | Der Nutzer lieferte den Namen Lior Elouan Hüsgen, seine Matrikelnummer, den GitHub-Namen elouanhsg, Portfolio C, die Zielnote 1.0 und zwei selbst formulierte Lernziele. Diese Angaben wurden eingetragen und die Lernziele sprachlich überarbeitet. Die bestehende Datei wurde aktualisiert. |
-| 03 | ChatGPT, 05.11.2026 | Globale Farben und Schriftgrößen für SkillBridge festlegen und Nunito für Überschriften sowie Inter für Fließtext einbinden. | Codebeispiele für `static/css/styles.css`, lokale Schriftdateien unter `static/fonts/` und den Stylesheet-Link in `templates/base.html`. `templates/login.html` diente als Beispiel für die Jinja-Vererbung. | Ich fragte sinngemäß „Wie setze ich die Farbpalette aus dem Bild nach der HWR-Vorlage für HTML und CSS um? Wo gehören die globalen Stile hin, und wie binde ich Nunito und Inter aus meiner ZIP ein?“ ChatGPT zog das Kurskapitel zum Branch `html+css` heran und lieferte Beispielcode für die sechs Farben der Palette „Deep Petrol“ in `:root`, ihre Verwendung mit `var()` und Schriftgrößen in `rem`. Für die Fonts zeigte es zunächst einen Google-Fonts-Link und anschließend die lokale Einbindung der entpackten TTF-Dateien mit `@font-face` in `styles.css`. Welche Regeln ich übernommen, angepasst oder in `static/css/fonts.css` ausgelagert habe, ist anhand meiner Projektänderungen zu ergänzen. |
-| 04 | ChatGPT, 07.11.2026 | Die Funktion von Jinja2 anhand der Modulvorgaben verstehen und auf SkillBridge übertragen. | Kick-off-PDF, insbesondere Folien 6 und 8. Lernbeispiele für eine Flask-Route, `templates/main.html` und `templates/projekte.html`. | „Lies die PDF und erkläre mir, wie Jinja2 funktioniert und wie ich es in meinem Projekt nutzen werde.“ ChatGPT wertete die PDF aus und zog die HWR-Kursmaterialien sowie die Flask- und Jinja-Dokumentation heran. An einer Projektliste mit Beispieldaten zeigte es, wie `render_template()` Daten übergibt und wie eine Vorlage diese mit einer Schleife und einer Bedingung darstellt. |
-| 05 | ChatGPT, 07.11.2026 | Die Titelzeile des Basistemplates verstehen. | `<title>{% block title %}SkillBridge{% endblock %}</title>` im Basistemplate. | „Warum sieht die Titelzeile genau so aus?“ ChatGPT erklärte die Funktion des HTML-Elements `<title>`, des Jinja-Blocks `title` und des Standardwerts `SkillBridge`. Ein Beispiel zeigte, wie eine Unterseite den Titel im Browser-Tab überschreibt. |
-| 06 | ChatGPT, 07.11.2026 | Codebeispiel für ein gemeinsames Basistemplate mit Jinja2-Vererbung erstellen lassen. | Beispielcode für `templates/base.html`, `templates/index.html` und die Flask-Route `index()`. Verknüpfung mit `static/css/styles.css`. | „Ich nutze Inheritance. Zeige mir, was für meine `base.html` notwendig ist, und erstelle ein entsprechendes Codebeispiel.“ ChatGPT generierte ein vollständiges Basistemplate mit Header, Navigation, Footer und den Blöcken `title`, `content` und `extra_css`. Zusätzlich lieferte es eine erbende Startseite und die zugehörige Beispielroute. |
-| 07 | ChatGPT, 07.11.2026 | Den Terminalbefehl für den Zugriff auf die „Webversion“ erfragen. | Lokaler Start der Flask-Anwendung. | „Mit welchem Befehl kann ich auf die Webversion zugreifen?“ ChatGPT deutete die Frage zunächst als lokale Vorschau und nannte `python -m flask --app app run --debug` sowie die Browseradresse `http://127.0.0.1:5000`. Anschließend präzisierte ich, dass ich Git meinte. |
-| 08 | ChatGPT, 15.11.2026 | Geeignete Skillgruppen für Freelancerprofile und die Anforderungen von Unternehmensprojekten festlegen. | Fachliches Konzept der Skillgruppen für SkillBridge; Grundlage für die Tabelle `skill_group`. | Ich schlug unter anderem Frontend, Backend, IT-Sicherheit, Cloud, Mobile Entwicklung, Datenanalyse, KI, UI/UX und Projektmanagement vor. ChatGPT überarbeitete die Gruppierung und ergänzte beispielsweise Datenbanken, Data Engineering, Softwaretests, Systemintegration und Anforderungsanalyse. Daraus entstanden 16 Skillgruppen. |
-| 09 | ChatGPT, 15.11.2026 | Einen gemeinsamen Skillkatalog erstellen, aus dem Freelancer ihre Kenntnisse und Unternehmen ihre Projektanforderungen auswählen können. | Dateien `SkillBridge-Skillkatalog-400.md` und `SkillBridge-Skillkatalog-400.json`; inhaltliche Grundlage für die Tabelle `skill`. | Ich verlangte mindestens 300 konkrete Skills passend zu den zuvor festgelegten Gruppen. ChatGPT erstellte 400 Skills mit Beschreibungen, eindeutigen IDs und Schlüsseln. Auf meine anschließende Vorgabe wurden alternative Schreibweisen und zusätzliche Gruppenzuordnungen entfernt. Die überarbeitete Fassung enthält genau eine Gruppe pro Skill und jeweils 25 Skills pro Gruppe. Anzahl, eindeutige Einträge und gültige Gruppenzuordnungen wurden programmatisch geprüft. |
-| 10 | ChatGPT, 15.11.2026 | SQL-Code zum Eintragen der Skillgruppen und Skills erstellen und dessen Ausführbarkeit prüfen. | Datei `SkillBridge-Skills-Import.sql`; INSERT-Anweisungen für `skill_group (id, name)` und `skill (id, name, group_id)`. | Ich stellte beispielhafte INSERT-Anweisungen bereit und bat um entsprechenden Code für den vollständigen Katalog. ChatGPT erzeugte eine SQL-Datei mit 16 Skillgruppen und 400 Skills sowie den passenden Fremdschlüsselzuordnungen. Der Import wurde in einer separaten SQLite-Testdatenbank ausgeführt und auf vollständige Datensätze, jeweils 25 Skills pro Gruppe und gültige Fremdschlüssel geprüft. Die Datei setzt bereits angelegte, leere Zieltabellen voraus. Eine Übernahme in das Projekt-Repository oder die eigentliche Projektdatenbank ist im Chat nicht dokumentiert. |
-| 11 | ChatGPT, 02.12.2026 | Einen Schnellzugriff zum Erstellen eines Projekts in das SkillBridge-Dashboard einbauen und die Verlinkung mit Flask und Jinja verstehen. | HTML- und Jinja-Codebeispiel für den Schnellzugriff „Projekt erstellen“ in der vorhandenen Bootstrap-Karte. | Ich schlug vor, für den Schnellzugriff ein `div` für „Projekt erstellen“ anzulegen und darin einen Button mit einem Jinja-Ausdruck einzufügen. Anschließend zeigte ich meine vorhandene Bootstrap-Karte. ChatGPT griff meinen Vorschlag auf, setzte einen als Button gestalteten Link in den vorhandenen `card-body` ein und erklärte, wie Flask über `url_for('project_new')` den Pfad zum Projektformular liefert und Jinja ihn in das `href` einsetzt. |
-| 12 | ChatGPT, 11.12.2026 | Schwächen des bestehenden Dashboard-Designs identifizieren und Möglichkeiten zur Verbesserung der Benutzeroberfläche nachvollziehen. | Codebeispiele für `templates/dashboard.html`, insbesondere Bootstrap-Klassen, Panelgrößen, Abstände und Buttons. | Ich stellte meinen bestehenden Dashboard-Code bereit und beschrieb die aus meiner Sicht vorhandenen Schwächen hinsichtlich der Flächennutzung, Panelgrößen, Abstände und uneinheitlichen Buttons. Außerdem schlug ich vor, die Schnellzugriffe durch kurze Beschreibungstexte zu ergänzen. Ich fragte, an welchen Stellen des Codes und mit welchen Bootstrap-Klassen beziehungsweise CSS-Eigenschaften ich diese Anpassungen vornehmen kann. ChatGPT erklärte die entsprechenden Gestaltungsmöglichkeiten und lieferte Codebeispiele bis hin zu einer vollständigen beispielhaften Überarbeitung des Templates. |
-| 13 | GitHub Copilot, 13.12.2026 | Gezielte Suche nach Git-Commits zur Dokumentation meiner persönlichen Projektbeiträge. | Contributor.md – Commit-Nachweise unter Vertical Feature Ownership und Portfolio Ownership. | Ich fragte GitHub Copilot gezielt nach bestehenden Commits, die bestimmten Features, Funktionen oder Änderungen zugeordnet werden können. Dazu gehörten unter anderem die Suchfunktion, der Bewerbungsprozess, das Dashboard, die Sidebar sowie Design- und Codekonventionen. Die ermittelten Commit-IDs nutzte ich zur Zuordnung und Verlinkung meiner Beiträge innerhalb der Contributor-Dokumentation. |
-| 14 | ChatGPT, 13.12.2026 | Überprüfung, Strukturierung und Erweiterung meiner persönlichen Contributor-Dokumentation anhand der offiziellen Bewertungskriterien des Moduls. | `docs/contributors/Lior_Elouan_Huesgen.md` – Vertical Feature Ownership, Portfolio Ownership, Design Decisions, Arbeitsprotokoll, Value Proposition, persönliche Reflexion und Git-Nachweise. | Ich stellte meine bestehende Contributor-Datei bereit und bat um einen Abgleich mit den offiziellen HWR-Bewertungskriterien. Anschließend wurden mögliche Verbesserungspunkte schrittweise anhand von Rückfragen bearbeitet. Ich erläuterte meine persönlichen Beiträge, Entscheidungsprozesse, technischen Herausforderungen und die Zusammenarbeit im Team. Zusätzlich stellte ich die Git-Historie, ursprüngliche UI-Entwürfe, aktuelle Screenshots, die Value Proposition und die Repository-Struktur bereit. ChatGPT analysierte die bereitgestellten Materialien, die Modulvorgaben, Commit-Nachweise, formulierte die Abschnitte aus und erstellte eine zusammengeführte Markdown-Datei sowie ein ZIP-Archiv mit den Screenshots.|
-| 15 | ChatGPT, 13.12.2026 | Ergänzung und Strukturierung der bestehenden Codekonventionen für SkillBridge. | `docs/design-decisions/code_rules` – Entwicklungsrichtlinien, Git-Workflow, Pull Requests, Code Reviews, Fehlerkontrolle und Zusammenarbeit. | Ich stellte meine bereits vorhandenen Coderegeln bereit und formulierte zusätzliche Vorgaben zur Verwendung eigener Branches, zu Ausnahmen für Dokumentationsdateien, zur Durchführung von Code Reviews sowie zur Fehlerkontrolle über das Flask-Terminal. Ich bat ChatGPT, diese Vorgaben sprachlich zu überarbeiten und in die bestehende Markdown-Struktur zu integrieren. ChatGPT ergänzte weitere Vorschläge zur Codequalität, zum Routing, zur Verwaltung von Abhängigkeiten und zur Zusammenarbeit im Team.|
-| 16 | ChatGPT, 14.12.2026 | Überprüfung und Vereinheitlichung der englischen Benennung im Quellcode. | Python-Dateien, Flask-Routen sowie HTML- und Jinja-Templates. | Ich habe meinen bestehenden Quellcode auf deutschsprachige Variablen, Funktionsnamen und weitere Bezeichner überprüfen lassen. ChatGPT hat entsprechende Stellen identifiziert, englische Alternativen vorgeschlagen und auf mögliche Abhängigkeiten zwischen den Dateien hingewiesen. Die vorgeschlagenen Änderungen habe ich selbst geprüft und umgesetzt. Ziel war die Einhaltung unserer projektweiten Code-Richtlinien und eine einheitliche englische Benennung. |
+| 01 | <a name="ai-01"></a>[ChatGPT](https://chatgpt.com), 05.11.2026 | Globale Farben und Schriftgrößen für SkillBridge festlegen und Nunito für Überschriften sowie Inter für Fließtext einbinden. | Codebeispiele für `static/css/styles.css`, lokale Schriftdateien unter `static/fonts/` und den Stylesheet-Link in `templates/base.html`. `templates/login.html` diente als Beispiel für die Jinja-Vererbung. | Ich fragte sinngemäß „Wie setze ich die Farbpalette aus dem Bild nach der HWR-Vorlage für HTML und CSS um? Wo gehören die globalen Stile hin, und wie binde ich Nunito und Inter aus meiner ZIP ein?“ ChatGPT zog das Kurskapitel zum Branch `html+css` heran und lieferte Beispielcode für die sechs Farben der Palette „Deep Petrol“ in `:root`, ihre Verwendung mit `var()` und Schriftgrößen in `rem`. Für die Fonts zeigte es zunächst einen Google-Fonts-Link und anschließend die lokale Einbindung der entpackten TTF-Dateien mit `@font-face` in `styles.css`. Die Farbwerte definierte ich in `static/css/styles.css`. Die lokalen Schriftarten band ich über `static/css/fonts.css` ein. |
+| 02 | <a name="ai-02"></a>[ChatGPT](https://chatgpt.com), 07.11.2026 | Die Funktion von Jinja2 anhand der Modulvorgaben verstehen und auf SkillBridge übertragen. | Kick-off-PDF, insbesondere Folien 6 und 8. Lernbeispiele für eine Flask-Route, `templates/main.html` und `templates/projekte.html`. | „Lies die PDF und erkläre mir, wie Jinja2 funktioniert und wie ich es in meinem Projekt nutzen werde.“ ChatGPT wertete die PDF aus und zog die HWR-Kursmaterialien sowie die Flask- und Jinja-Dokumentation heran. An einer Projektliste mit Beispieldaten zeigte es, wie `render_template()` Daten übergibt und wie eine Vorlage diese mit einer Schleife und einer Bedingung darstellt. |
+| 03 | <a name="ai-03"></a>[ChatGPT](https://chatgpt.com), 07.11.2026 | Die Titelzeile des Basistemplates verstehen. | `<title>{% block title %}SkillBridge{% endblock %}</title>` im Basistemplate. | „Warum sieht die Titelzeile genau so aus?“ ChatGPT erklärte die Funktion des HTML-Elements `<title>`, des Jinja-Blocks `title` und des Standardwerts `SkillBridge`. Ein Beispiel zeigte, wie eine Unterseite den Titel im Browser-Tab überschreibt. |
+| 04 | <a name="ai-04"></a>[ChatGPT](https://chatgpt.com), 07.11.2026 | Codebeispiel für ein gemeinsames Basistemplate mit Jinja2-Vererbung erstellen lassen. | Beispielcode für `templates/base.html`, `templates/index.html` und die Flask-Route `index()`. Verknüpfung mit `static/css/styles.css`. | „Ich nutze Inheritance. Zeige mir, was für meine `base.html` notwendig ist, und erstelle ein entsprechendes Codebeispiel.“ ChatGPT generierte ein vollständiges Basistemplate mit Header, Navigation, Footer und den Blöcken `title`, `content` und `extra_css`. Zusätzlich lieferte es eine erbende Startseite und die zugehörige Beispielroute. |
+| 05 | <a name="ai-05"></a>[ChatGPT](https://chatgpt.com), 07.11.2026 | Den Terminalbefehl für den Zugriff auf die „Webversion“ erfragen. | Lokaler Start der Flask-Anwendung. | „Mit welchem Befehl kann ich auf die Webversion zugreifen?“ ChatGPT deutete die Frage zunächst als lokale Vorschau und nannte `python -m flask --app app run --debug` sowie die Browseradresse `http://127.0.0.1:5000`. Anschließend präzisierte ich, dass ich Git meinte. |
+| 06 | <a name="ai-06"></a>[ChatGPT](https://chatgpt.com), 14.11.2026 | Unterstützung bei der Strukturierung und Formatierung meiner persönlichen Contributor-Dokumentation. | Contributor.md – Profil, Meta-Goals, Projektbeiträge und AI Directory | Ich stellte meine persönlichen Informationen, die vorgesehene Gliederung und ein Markdown-Beispiel als Orientierung bereit. ChatGPT unterstützte mich bei der Formatierung von Überschriften, Tabellen, Aufzählungen und Verlinkungen sowie bei der sprachlichen Ausarbeitung meiner Projektbeiträge. Dabei wurden auch frühere Projektgespräche berücksichtigt und eine erste Markdown-Datei mit Werkzeugunterstützung erstellt. |
+| 07 | <a name="ai-07"></a>[ChatGPT](https://chatgpt.com), 14.11.2026 | Persönliche Angaben ergänzen und Lernziele sprachlich überarbeiten. | Profil, allgemeine Informationen, Meta-Goals und Portfolio-Zuordnung | Ich stellte meine persönlichen Daten, die Portfolio-Zuordnung, die Zielnote und zwei selbst formulierte Lernziele bereit. ChatGPT überarbeitete die Formulierungen und trug die Angaben in die Markdown-Datei ein. |
+| 08 | <a name="ai-08"></a>[ChatGPT](https://chatgpt.com), 15.11.2026 | Geeignete Skillgruppen für Freelancerprofile und die Anforderungen von Unternehmensprojekten festlegen. | Fachliches Konzept der Skillgruppen für SkillBridge; Grundlage für die Tabelle `skill_group`. | Ich schlug unter anderem Frontend, Backend, IT-Sicherheit, Cloud, Mobile Entwicklung, Datenanalyse, KI, UI/UX und Projektmanagement vor. ChatGPT überarbeitete die Gruppierung und ergänzte beispielsweise Datenbanken, Data Engineering, Softwaretests, Systemintegration und Anforderungsanalyse. Daraus entstanden 16 Skillgruppen. |
+| 09 | <a name="ai-09"></a>[ChatGPT](https://chatgpt.com), 15.11.2026 | Einen gemeinsamen Skillkatalog erstellen, aus dem Freelancer ihre Kenntnisse und Unternehmen ihre Projektanforderungen auswählen können. | Dateien `SkillBridge-Skillkatalog-400.md` und `SkillBridge-Skillkatalog-400.json`; inhaltliche Grundlage für die Tabelle `skill`. | Ich verlangte mindestens 300 konkrete Skills passend zu den zuvor festgelegten Gruppen. ChatGPT erstellte 400 Skills mit Beschreibungen, eindeutigen IDs und Schlüsseln. Auf meine anschließende Vorgabe wurden alternative Schreibweisen und zusätzliche Gruppenzuordnungen entfernt. Die überarbeitete Fassung enthält genau eine Gruppe pro Skill und jeweils 25 Skills pro Gruppe. Anzahl, eindeutige Einträge und gültige Gruppenzuordnungen wurden programmatisch geprüft. |
+| 10 | <a name="ai-10"></a>[ChatGPT](https://chatgpt.com), 15.11.2026 | SQL-Code zum Eintragen der Skillgruppen und Skills erstellen und dessen Ausführbarkeit prüfen. | Datei `SkillBridge-Skills-Import.sql`; INSERT-Anweisungen für `skill_group (id, name)` und `skill (id, name, group_id)`. | Ich stellte beispielhafte INSERT-Anweisungen bereit und bat um entsprechenden Code für den vollständigen Katalog. ChatGPT erzeugte eine SQL-Datei mit 16 Skillgruppen und 400 Skills sowie den passenden Fremdschlüsselzuordnungen. Der Import wurde in einer separaten SQLite-Testdatenbank ausgeführt und auf vollständige Datensätze, jeweils 25 Skills pro Gruppe und gültige Fremdschlüssel geprüft. Die Datei setzt bereits angelegte, leere Zieltabellen voraus. Die spätere Integration der Skillgruppen und Skills in die Beispieldaten ist im [Commit e309d66](https://github.com/zaole05-stack/Project-SkillBridge/commit/e309d66) dokumentiert. |
+| 11 | <a name="ai-11"></a>[ChatGPT](https://chatgpt.com), 02.12.2026 | Einen Schnellzugriff zum Erstellen eines Projekts in das SkillBridge-Dashboard einbauen und die Verlinkung mit Flask und Jinja verstehen. | HTML- und Jinja-Codebeispiel für den Schnellzugriff „Projekt erstellen“ in der vorhandenen Bootstrap-Karte. | Ich schlug vor, für den Schnellzugriff ein `div` für „Projekt erstellen“ anzulegen und darin einen Button mit einem Jinja-Ausdruck einzufügen. Anschließend zeigte ich meine vorhandene Bootstrap-Karte. ChatGPT griff meinen Vorschlag auf, setzte einen als Button gestalteten Link in den vorhandenen `card-body` ein und erklärte, wie Flask über `url_for('project_new')` den Pfad zum Projektformular liefert und Jinja ihn in das `href` einsetzt. |
+| 12 | <a name="ai-12"></a>[ChatGPT](https://chatgpt.com), 07.–08.12.2026 | Unterstützung bei der Konzeption der Bewerbungsfunktion und der Validierung von Benutzereingaben. | `app.py`, `application_logic.py`, `templates/project_detail.html`, Datenbanktabelle `application` | Ich erläuterte meine Ideen zum Ablauf des Bewerbungsprozesses und fragte nach möglichen Strukturen für die technische Umsetzung. ChatGPT erklärte mir, wie sich die einzelnen Aufgaben auf das Jinja-Template, die Flask-Route und die Datenbanklogik verteilen lassen. Für die Validierung des Anschreibens, die Überprüfung des Projektstatus und die Vermeidung mehrfacher Bewerbungen erhielt ich ergänzende Codebeispiele. |
+| 13 | <a name="ai-13"></a>[ChatGPT](https://chatgpt.com), 11.12.2026 | Schwächen des bestehenden Dashboard-Designs identifizieren und Möglichkeiten zur Verbesserung der Benutzeroberfläche nachvollziehen. | Codebeispiele für `templates/dashboard.html`, insbesondere Bootstrap-Klassen, Panelgrößen, Abstände und Buttons. | Ich stellte meinen bestehenden Dashboard-Code bereit und beschrieb die aus meiner Sicht vorhandenen Schwächen hinsichtlich der Flächennutzung, Panelgrößen, Abstände und uneinheitlichen Buttons. Außerdem schlug ich vor, die Schnellzugriffe durch kurze Beschreibungstexte zu ergänzen. Ich fragte, an welchen Stellen des Codes und mit welchen Bootstrap-Klassen beziehungsweise CSS-Eigenschaften ich diese Anpassungen vornehmen kann. ChatGPT erklärte die entsprechenden Gestaltungsmöglichkeiten und lieferte Codebeispiele bis hin zu einer vollständigen beispielhaften Überarbeitung des Templates. |
+| 14 | <a name="ai-14"></a>[GitHub Copilot](https://github.com/features/copilot), 13.12.2026 | Gezielte Suche nach Git-Commits zur Dokumentation meiner persönlichen Projektbeiträge. | Contributor.md – Commit-Nachweise unter Vertical Feature Ownership und Portfolio Ownership. | Ich fragte GitHub Copilot gezielt nach bestehenden Commits, die bestimmten Features, Funktionen oder Änderungen zugeordnet werden können. Dazu gehörten unter anderem die Suchfunktion, der Bewerbungsprozess, das Dashboard, die Sidebar sowie Design- und Codekonventionen. Die ermittelten Commit-IDs nutzte ich zur Zuordnung und Verlinkung meiner Beiträge innerhalb der Contributor-Dokumentation. |
+| 15 | <a name="ai-15"></a>[ChatGPT](https://chatgpt.com), 13.12.2026 | Überprüfung, Strukturierung und Erweiterung meiner persönlichen Contributor-Dokumentation anhand der offiziellen Bewertungskriterien des Moduls. | `docs/contributors/Lior_Elouan_Huesgen.md` – Vertical Feature Ownership, Portfolio Ownership, Design Decisions, Arbeitsprotokoll, Value Proposition, persönliche Reflexion und Git-Nachweise. | Ich stellte meine bestehende Contributor-Datei bereit und bat um einen Abgleich mit den offiziellen HWR-Bewertungskriterien. Anschließend wurden mögliche Verbesserungspunkte schrittweise anhand von Rückfragen bearbeitet. Ich erläuterte meine persönlichen Beiträge, Entscheidungsprozesse, technischen Herausforderungen und die Zusammenarbeit im Team. Zusätzlich stellte ich die Git-Historie, ursprüngliche UI-Entwürfe, aktuelle Screenshots, die Value Proposition und die Repository-Struktur bereit. ChatGPT analysierte die bereitgestellten Materialien, die Modulvorgaben, Commit-Nachweise, formulierte die Abschnitte aus und erstellte eine zusammengeführte Markdown-Datei sowie ein ZIP-Archiv mit den Screenshots.|
+| 16 | <a name="ai-16"></a>[ChatGPT](https://chatgpt.com), 13.12.2026 | Ergänzung und Strukturierung der bestehenden Codekonventionen für SkillBridge. | `docs/design-decisions/code_rules` – Entwicklungsrichtlinien, Git-Workflow, Pull Requests, Code Reviews, Fehlerkontrolle und Zusammenarbeit. | Ich stellte meine bereits vorhandenen Coderegeln bereit und formulierte zusätzliche Vorgaben zur Verwendung eigener Branches, zu Ausnahmen für Dokumentationsdateien, zur Durchführung von Code Reviews sowie zur Fehlerkontrolle über das Flask-Terminal. Ich bat ChatGPT, diese Vorgaben sprachlich zu überarbeiten und in die bestehende Markdown-Struktur zu integrieren. ChatGPT ergänzte weitere Vorschläge zur Codequalität, zum Routing, zur Verwaltung von Abhängigkeiten und zur Zusammenarbeit im Team.|
+| 17 | <a name="ai-17"></a>[ChatGPT](https://chatgpt.com), 14.12.2026 | Überprüfung und Vereinheitlichung der englischen Benennung im Quellcode. | Python-Dateien, Flask-Routen sowie HTML- und Jinja-Templates. | Ich habe meinen bestehenden Quellcode auf deutschsprachige Variablen, Funktionsnamen und weitere Bezeichner überprüfen lassen. ChatGPT hat entsprechende Stellen identifiziert, englische Alternativen vorgeschlagen und auf mögliche Abhängigkeiten zwischen den Dateien hingewiesen. Die vorgeschlagenen Änderungen habe ich selbst geprüft und umgesetzt. Ziel war die Einhaltung unserer projektweiten Code-Richtlinien und eine einheitliche englische Benennung. |
+| 18 | <a name="ai-18"></a>[ChatGPT](https://chatgpt.com) mit [Codex](https://openai.com/codex/), 14.12.2026 | Contributor-Dateien vergleichen und meine Dokumentation überarbeiten. | Haupttext, Reflexion, Commit-Verweise, AI Directory und Markdown-Formatierung | Ich stellte die vier Contributor-Dateien bereit und bat um einen Vergleich und eine kompaktere Version. Codex las die Dateien, wählte Commit-Links aus und erstellte eine gekürzte Fassung. Auf meine Rückmeldungen hin erweiterte Codex die technischen Erklärungen, Prüfschritte und Reflexion, ordnete die KI-Einträge chronologisch und verlinkte sie. Weitere Anfragen betrafen die Formulierung einzelner Einträge, den Abgleich mit den Modulvorgaben und die Suche nach redaktionellen Hinweisen. Für die Endfassung bearbeitete Codex die hochgeladene Markdown-Datei einschließlich Tabellen, Links und Angaben zur KI-Nutzung. Codex glich die vier Entscheidungsdokumente mit dem Haupttext ab und ergänzte Portfolio C, Arbeitsprotokoll und Reflexion. Das Repository blieb unverändert. |
