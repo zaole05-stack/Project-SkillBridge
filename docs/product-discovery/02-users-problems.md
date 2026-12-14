@@ -4,7 +4,7 @@
 
 ## Raw Material
 
-### Persona: [Freelancer](Screens/Freelancer.jpg)
+### Persona: [Freelancer](material/Screens/Freelancer.jpg)
 **Name:** Peter Silie
 
 **Zielgruppe:** KMU
@@ -39,7 +39,7 @@
 
 ---
 
-### Persona: [Unternehmen](Screens/Unternehmen.jpeg)
+### Persona: [Unternehmen](material/Screens/Unternehmen.jpeg)
 
 **Zielgruppe:** Freelancer (Korrigiert; auf dem Board stand fälschlicherweise KMU)
 
