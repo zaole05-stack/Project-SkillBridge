@@ -14,7 +14,7 @@
         <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
             <h1 class="h3 mb-0">Projekte verwalten</h1>
 
-            {% if ist_firma %}
+            {% if is_company %}
                 <a class="btn btn-primary" href="{{ url_for('project_new') }}">
     + Projekt anlegen
                 </a>
@@ -32,8 +32,8 @@
                         type="search"
                         class="form-control"
                         id="project-search"
-                        name="suche"
-                        value="{{ suche }}"
+                        name="search_term"
+                        value="{{ search_term }}"
                         placeholder="Nach Projekt suchen"
                     >
                     <button class="btn btn-secondary" type="submit">Suchen</button>
@@ -41,26 +41,26 @@
             </form>
 
             <div class="vstack gap-3">
-                {% if ist_firma %} 
-                <section class="card rounded-4 overflow-hidden shadow-sm" aria-labelledby="laufende-projekte">
-                    <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="laufende-projekte">
+                {% if is_company %} 
+                <section class="card rounded-4 overflow-hidden shadow-sm" aria-labelledby="omgoing-projects">
+                    <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="omgoing-projects">
                         Laufende Projekte
                     </h2>
 
-                    {% if laufende %}
+                    {% if ongoing_projects %}
                          <ul class="list-group list-group-flush">
-                            {% for projekt in laufende %}
+                            {% for project in ongoing_projects %}
                                 <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 px-3 px-md-4">
-                                    {% if projekt["status"] == "open" %}
+                                    {% if project["status"] == "open" %}
                                         <a class="fw-semibold text-break"
-                                              href="{{ url_for('project_detail', project_id=projekt['id']) }}">
-                                                 {{ projekt["title"] }}
+                                              href="{{ url_for('project_detail', project_id=project['id']) }}">
+                                                 {{ project["title"] }}
                                          </a>
                                         {% else %}
-                                             <span class="fw-semibold text-break">{{ projekt["title"] }}</span>
+                                             <span class="fw-semibold text-break">{{ project["title"] }}</span>
                                         {% endif %}
                                     <span class="badge rounded-pill bg-body-secondary text-body text-wrap text-break border px-3 py-2">
-                                        {{ projekt["status"] }}
+                                        {{ project["status"] }}
                                     </span>
                                 </li>
                             {% endfor %}
@@ -69,16 +69,16 @@
                         <p class="card-body text-body-secondary px-3 px-md-4 mb-0">Keine laufenden Projekte.</p>
                     {% endif %}
                 </section>
-                <section class="card rounded-4 overflow-hidden shadow-sm" aria-labelledby="alte-projekte">
-                    <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="alte-projekte">
+                <section class="card rounded-4 overflow-hidden shadow-sm" aria-labelledby="closed-projects">
+                    <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4" id="closed-projects">
                         Alte Projekte
                     </h2>
 
-                    {% if alte %}
+                    {% if closed_projects %}
                         <ul class="list-group list-group-flush">
-                            {% for projekt in alte %}
+                            {% for project in closed_projects %}
                                     <li class="list-group-item fw-semibold text-break py-3 px-3 px-md-4">
-                                    {{ projekt["title"] }}
+                                    {{ project["title"] }}
                                 </li>
                             {% endfor %}
                         </ul>
@@ -87,38 +87,38 @@
                     {% endif %}
                 </section>
                                 {% else %}
-                    {% set kacheln = [
-                        ("Aktuelle Projekte", aktuelle, "Du arbeitest gerade an keinem Projekt."),
-                        ("Bewerbungen", bewerbungen, "Du hast keine Bewerbungen."),
-                        ("Abgeschlossene Projekte", abgeschlossene, "Du hast noch keine Projekte abgeschlossen.")
+                    {% set cards = [
+                        ("Aktuelle Projekte", current_projects, "Du arbeitest gerade an keinem Projekt."),
+                        ("Bewerbungen", applications, "Du hast keine Bewerbungen."),
+                        ("Abgeschlossene Projekte", completed_projects, "Du hast noch keine Projekte abgeschlossen.")
                     ] %}
 
-                    {% for titel, projekte, leer_text in kacheln %}
+                    {% for title, projects, empty_text in cards %}
                          <section class="card rounded-4 overflow-hidden shadow-sm">
                             <h2 class="card-header h5 mb-0 bg-body py-3 px-3 px-md-4">
-                                {{ titel }}
+                                {{ title }}
                             </h2>
 
-                            {% if projekte %}
+                            {% if projects %}
                                 <ul class="list-group list-group-flush">
-                                    {% for projekt in projekte %}
+                                    {% for project in projects %}
                                         <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 px-3 px-md-4">
                                             <span class="fw-semibold text-break">
-                                                {{ projekt["title"] }}
-                                                <span class="d-block small fw-normal text-body-secondary">{{ projekt["company_name"] }}</span>
+                                                {{ project["title"] }}
+                                                <span class="d-block small fw-normal text-body-secondary">{{ project["company_name"] }}</span>
                                             </span>
                                             <span class="badge rounded-pill bg-body-secondary text-body text-wrap text-break border px-3 py-2">
-                                                {% if projekt["bewerbung_status"] == "pending" and projekt["projekt_status"] == "closed" %}
+                                                {% if project["application_status"] == "pending" and project["project_status"] == "closed" %}
                                                     Projekt beendet
                                                 {% else %}
-                                                    {{ status_text[projekt["bewerbung_status"]] }}
+                                                    {{ status_text[project["application_status"]] }}
                                                 {% endif %}
                                             </span>
                                         </li>
                                     {% endfor %}
                                 </ul>
                             {% else %}
-                                <p class="card-body text-body-secondary px-3 px-md-4 mb-0">{{ leer_text }}</p>
+                                <p class="card-body text-body-secondary px-3 px-md-4 mb-0">{{ empty_text }}</p>
                             {% endif %}
                         </section>
                     {% endfor %}

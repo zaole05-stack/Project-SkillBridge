@@ -25,24 +25,24 @@
                             {{ "Meine Ausschreibungen" if is_company else "Letzte Bewerbungen" }}
                         </h2>
 
-                        {% if dashboard_projekte %}
+                        {% if dashboard_projects %}
                             <ul class="list-group list-group-flush mb-3">
 
-                                {% for projekt in dashboard_projekte %}
+                                {% for project in dashboard_projects %}
                                     <li class="list-group-item px-0 py-3">
 
                                         <div class="fw-semibold">
-                                            {{ projekt.title }}
+                                            {{ project.title }}
                                         </div>
 
                                         {% if not is_company %}
                                             <small class="text-muted">
-                                                {{ projekt.company_name }}
+                                                {{ project.company_name }}
 
-                                                {% if projekt.full_remote %}
+                                                {% if project.full_remote %}
                                                     · Remote
-                                                {% elif projekt.city %}
-                                                    · {{ projekt.city }}
+                                                {% elif project.city %}
+                                                    · {{ project.city }}
                                                 {% endif %}
                                             </small>
                                         {% endif %}

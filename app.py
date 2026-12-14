@@ -4,7 +4,7 @@ from functools import wraps
 
 from dotenv import load_dotenv
 import chat_logic
-from externe_api import create_api_key, externe_api 
+from external_api import create_api_key, external_api 
 from flask import (
     Flask,
     abort,
@@ -48,7 +48,7 @@ app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"] #setzt den Secret Key aus der .env Datei
 
 #API Blueprint registrieren
-app.register_blueprint(externe_api)
+app.register_blueprint(external_api)
 
 # App-Konfiguration
 app.config.from_mapping(
@@ -290,18 +290,18 @@ def dashboard():
     is_company = session["role"] == "company"
 
     if is_company:
-        dashboard_projects = project_logic.eigene_projekte(
-            user_id, suche="", status="open"
+        dashboard_projects = project_logic.get_company_projects(
+            user_id, search_term="", status="open"
         )
     else:
-        dashboard_projects = project_logic.projekte_aus_bewerbungen(
+        dashboard_projects = project_logic.get_applied_projects(
             user_id, limit=3
         )
     dashboard_chats = chat_logic.get_conversations(user_id, session["role"], limit=3)
     return render_template(
         "dashboard.html",
         is_company=is_company,
-        dashboard_projekte=dashboard_projects,
+        dashboard_projects=dashboard_projects,
         dashboard_chats=dashboard_chats,
     )
 
@@ -326,8 +326,8 @@ def search():
     # Stadt suchen oder den angeklickten Vorschlag übernehmen.
     if city_input or city_choice:
         con = db.get_db_con()
-        rows = con.execute("SELECT DISTINCT stadt FROM location").fetchall()
-        cities = [row["stadt"] for row in rows]
+        rows = con.execute("SELECT DISTINCT city FROM location").fetchall()
+        cities = [row["city"] for row in rows]
 
         if city_choice and city_choice in cities:
             city_input = city_choice
@@ -387,18 +387,18 @@ def search():
             skill_results = fuzzy_search(skill_input, available_skills)
 
     # Projekte erst beim Klick auf „Filtern“ abfragen.
-    projekte = None
-    freelancer_treffer = None
+    projects = None
+    freelancer_results = None
 
     if not request.args or request.args.get("action") == "filter":
-        if project_logic.ist_unternehmen(session["user_id"]):
-            freelancer_treffer = project_logic.filter_freelancers(
-                stadt=city_input,
+        if project_logic.is_company(session["user_id"]):
+            freelancer_results = project_logic.filter_freelancers(
+                city=city_input,
                 skill_ids=selected_skill_ids,
             )
         else:
-            projekte = project_logic.filter_projects(
-                stadt=city_input,
+            projects = project_logic.filter_projects(
+                city=city_input,
                 skill_ids=selected_skill_ids,
             )
 
@@ -409,8 +409,8 @@ def search():
         skill_input=skill_input,
         skill_results=skill_results,
         selected_skills=selected_skills,
-        projekte=projekte,
-        freelancer_treffer=freelancer_treffer,  # NEU
+        projects=projects,
+        freelancer_results=freelancer_results,  
     )
 
 @app.route("/projects")
@@ -418,40 +418,40 @@ def search():
 @profile_required
 def projects():
     user_id = session["user_id"]
-    ist_firma = project_logic.ist_unternehmen(user_id)
-    suche = request.args.get("suche", "").strip()
+    is_company = project_logic.is_company(user_id)
+    search_term = request.args.get("search_term", "").strip()
 
-    laufende = []
-    alte = []
-    aktuelle = []
-    bewerbungen = []
-    abgeschlossene = []
+    ongoing_projects = []
+    closed_projects = []
+    current_projects = []
+    applications = []
+    completed_projects = []
 
 
-    if ist_firma:
-        for projekt in project_logic.eigene_projekte(user_id, suche):
-            if projekt["status"] == "closed":
-                alte.append(projekt)
+    if is_company:
+        for project in project_logic.get_company_projects(user_id, search_term):
+            if project["status"] == "closed":
+                closed_projects.append(project)
             else:
-                laufende.append(projekt)
+                ongoing_projects.append(project)
     else:
-        for projekt in project_logic.freelancer_projekte(user_id, suche):
-            if projekt["bewerbung_status"] == "accepted" and projekt["projekt_status"] == "closed":
-                abgeschlossene.append(projekt)
-            elif projekt["bewerbung_status"] == "accepted":
-                aktuelle.append(projekt)
+        for project in project_logic.get_freelancer_projects(user_id, search_term):
+            if project["application_status"] == "accepted" and project["project_status"] == "closed":
+                completed_projects.append(project)
+            elif project["application_status"] == "accepted":
+                current_projects.append(project)
             else:
-                bewerbungen.append(projekt)
-                
+                applications.append(project)
+
     return render_template(
         "projects.html",
-        ist_firma=ist_firma,
-        suche=suche,
-        laufende=laufende,
-        alte=alte,
-        aktuelle=aktuelle,
-        bewerbungen=bewerbungen,
-        abgeschlossene=abgeschlossene,
+        is_company=is_company,
+        search_term=search_term,
+        ongoing_projects=ongoing_projects,
+        closed_projects=closed_projects,
+        current_projects=current_projects,
+        applications=applications,
+        completed_projects=completed_projects,
     )
 
 
@@ -461,26 +461,26 @@ def projects():
 def project_new():
     user_id = session["user_id"]
 
-    if not project_logic.ist_unternehmen(user_id):
+    if not project_logic.is_company(user_id):
         return redirect(url_for("projects"))
 
-    fehler = []
+    errors = []
 
     if request.method == "POST":
         skills = request.form.getlist("skills")
-        projekt_id, fehler = project_logic.projekt_anlegen(
+        project_id, errors = project_logic.create_project(
             user_id, request.form, skills
         )
 
-        if projekt_id:
+        if project_id:
             return redirect(url_for("projects"))
 
-    skill_gruppen = project_logic.skills_nach_gruppe()
+    skill_groups = project_logic.get_skills_by_group()
 
     return render_template(
         "create_new_project.html",
-        fehler=fehler,
-        skill_gruppen=skill_gruppen,
+        errors=errors,
+        skill_groups=skill_groups,
     )
 
 
@@ -529,7 +529,7 @@ def project_detail(project_id):
     applications = []
 
     if is_project_owner:
-        applications = application_logic.bewerbungen_zum_projekt(project_id)
+        applications = application_logic.get_project_applications(project_id)
 
     return render_template(
         "project_details.html",
@@ -545,23 +545,23 @@ def project_detail(project_id):
 @app.route("/project_detail/<int:project_id>/application/<int:application_id>",methods=["POST"],)
 @login_required
 @profile_required
-def bewerbung_entscheiden(project_id, application_id):
+def decide_application(project_id, application_id):
     # Nur Unternehmen dürfen über Bewerbungen entscheiden
     if session["role"] != "company":
         abort(403)
 
   
-    entscheidung = request.form.get("entscheidung", "")
-    if entscheidung not in ("accepted", "rejected"):
+    decision = request.form.get("decision", "")
+    if decision not in ("accepted", "rejected"):
         abort(400)
 
-    geaendert = application_logic.bewerbung_status_setzen(
-        application_id, project_id, session["user_id"], entscheidung
+    changed = application_logic.update_application_status(
+        application_id, project_id, session["user_id"], decision
     )
-    if not geaendert:
+    if not changed:
         abort(404)
 
-    if entscheidung == "accepted":
+    if decision == "accepted":
         flash("Die Bewerbung wurde angenommen.", "success")
     else:
         flash("Die Bewerbung wurde abgelehnt.", "info")
@@ -590,8 +590,8 @@ def settings():
 
     return render_template(
         "settings.html",
-        datenschutz_url=url_for("datenschutz"),
-        impressum_url=url_for("impressum"),
+        data_protection_url=url_for("data_protection"),
+        legal_notice_url=url_for("legal_notice"),
         api_key=api_key,
         is_company=is_company,
     )
@@ -617,8 +617,8 @@ def chat(conversation_id=None):
         if active_conversation is None:
             abort(404)
 
-    fehler = None
-    nachricht_text = ""
+    error = None
+    message_text = ""
 
     if request.method == "POST":
 
@@ -626,16 +626,16 @@ def chat(conversation_id=None):
             active_conversation["company_id"] is None
             or active_conversation["freelancer_id"] is None
         ):
-            fehler = "Der Gesprächspartner existiert nicht mehr."
+            error = "Der Gesprächspartner existiert nicht mehr."
         else:
-            nachricht_text = request.form.get("body", "").strip()
-            if not nachricht_text:
-                fehler = "Bitte gib eine Nachricht ein."
-            elif len(nachricht_text) > 2000:
-                fehler = "Die Nachricht darf höchstens 2000 Zeichen lang sein."
+            message_text = request.form.get("body", "").strip()
+            if not message_text:
+                error = "Bitte gib eine Nachricht ein."
+            elif len(message_text) > 2000:
+                error = "Die Nachricht darf höchstens 2000 Zeichen lang sein."
             else:
                 chat_logic.post_message(
-                    active_conversation["id"], user_id, nachricht_text
+                    active_conversation["id"], user_id, message_text
                 )
                 return redirect(
                     url_for("chat", conversation_id=active_conversation["id"]),
@@ -653,17 +653,17 @@ def chat(conversation_id=None):
         conversations=conversations,
         active_conversation=active_conversation,
         messages=messages,
-        fehler=fehler,
-        nachricht_text=nachricht_text,
+        error=error,
+        message_text=message_text,
     )
 
 @app.route("/data_protection")
-def datenschutz():
+def data_protection():
     return render_template("data_protection.html")
 
 
 @app.route("/legal_notice")
-def impressum():
+def legal_notice():
     return render_template("legal_notice.html")
 
 @app.route("/profile")
