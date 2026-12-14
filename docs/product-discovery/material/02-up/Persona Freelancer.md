@@ -1,4 +1,4 @@
-# Persona: [Freelancer](Bilder-aus-Erarbeitungsphase/Freelancer.jpg)
+# Persona: [Freelancer](Freelancer.jpg)
 **Name:** Peter Silie
 
 **Zielgruppe:** KMU
