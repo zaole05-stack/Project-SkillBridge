@@ -63,8 +63,8 @@
                 </details>
             {% endif %}
             {% if is_project_owner %}
-                <section class="mt-4" aria-labelledby="bewerbungen-titel">
-                    <h2 class="h5" id="bewerbungen-titel">
+                <section class="mt-4" aria-labelledby="applications-title">
+                    <h2 class="h5" id="applications-title">
                         Bewerbungen ({{ applications | length }})
                     </h2>
                     {% if applications %}
@@ -88,13 +88,13 @@
 
                                     {% if application.status == "pending" %}
                                         <form method="post"
-                                            action="{{ url_for('bewerbung_entscheiden', project_id=project.id, application_id=application.id) }}"
+                                            action="{{ url_for('decide_application', project_id=project.id, application_id=application.id) }}"
                                             class="d-flex gap-2">
-                                            <button type="submit" name="entscheidung" value="accepted"
+                                            <button type="submit" name="decision" value="accepted"
                                                     class="btn btn-success btn-sm">
                                                 Annehmen
                                             </button>
-                                            <button type="submit" name="entscheidung" value="rejected"
+                                            <button type="submit" name="decision" value="rejected"
                                                     class="btn btn-outline-danger btn-sm">
                                                 Ablehnen
                                             </button>

@@ -37,7 +37,7 @@ def save_application(freelancer_id, project_id, cover_letter):
     db_con.commit()
     return cursor.rowcount == 1
 
-def bewerbungen_zum_projekt(project_id):
+def get_project_applications(project_id):
     return get_db_con().execute(
         """
         SELECT application.id,
@@ -56,8 +56,8 @@ def bewerbungen_zum_projekt(project_id):
     ).fetchall()
 
 
-def bewerbung_status_setzen(application_id, project_id, company_id, neuer_status):
-    if neuer_status not in ("accepted", "rejected"):
+def update_application_status(application_id, project_id, company_id, new_status):
+    if new_status not in ("accepted", "rejected"):
         return False
 
     db_con = get_db_con()
@@ -70,7 +70,7 @@ def bewerbung_status_setzen(application_id, project_id, company_id, neuer_status
           AND status = 'pending'
           AND project_id IN (SELECT id FROM project WHERE company_id = ?)
         """,
-        (neuer_status, application_id, project_id, company_id),
+        (new_status, application_id, project_id, company_id),
     )
     db_con.commit()
     return cursor.rowcount == 1

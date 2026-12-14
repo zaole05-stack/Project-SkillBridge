@@ -9,11 +9,11 @@
             <a class="btn btn-secondary" href="/projects">Zurück zur Übersicht</a>
         </div>
 
-        {% if fehler %}
+        {% if errors %}
             <div class="alert alert-danger" role="alert">
                 <ul class="mb-0 ps-3">
-                    {% for meldung in fehler %}
-                        <li>{{ meldung }}</li>
+                    {% for message in errors %}
+                        <li>{{ message }}</li>
                     {% endfor %}
                 </ul>
             </div>
@@ -87,9 +87,9 @@
                 <h2 class="h5 mb-3" id="project-skills">Gesuchte Skills</h2>
 
                 <div class="vstack gap-2">
-                    {% for gruppe, skills in skill_gruppen.items() %}
+                    {% for group_name, skills in skill_groups.items() %}
                         <details class="border rounded-3 bg-body-tertiary">
-                            <summary class="fw-semibold px-3 py-2">{{ gruppe }}</summary>
+                            <summary class="fw-semibold px-3 py-2">{{ group_name }}</summary>
 
                             <div class="d-flex flex-wrap gap-3 border-top p-3">
                                 {% for skill in skills %}
