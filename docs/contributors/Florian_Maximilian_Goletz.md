@@ -1,6 +1,6 @@
 # Profil: Goletz, Florian Maximilian
 
-**Projekt-Repository:** [zaole05-stack/StudyBees](https://github.com/zaole05-stack/StudyBees.git)
+**Projekt-Repository:** [zaole05-stack/Project-SkillBridge](https://github.com/zaole05-stack/StudyBees.git)
 
 ## Allgemeine Informationen
 - **Matrikelnummer:** 77204407930
