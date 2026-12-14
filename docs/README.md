@@ -13,7 +13,7 @@ Die folgenden Dokumente beschreiben die Konzeption, Entwicklung und Implementier
 
 ## Design Decisions
 
-- [Technische und gestalterische Entscheidungen](design-decisions/README.md)
+- [Technische, funktionale und gestalterische Entscheidungen](design-decisions/README.md)
 
 ## Contributors
 
