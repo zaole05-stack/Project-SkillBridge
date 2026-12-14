@@ -77,15 +77,22 @@ SECRET_KEY=HIER_DEN_GENERIERTEN_SCHLUESSEL_EINFUEGEN
 
 Die `.env`-Datei wird nicht in das Git-Repository aufgenommen.
 
-### 5. Datenbank initialisieren
+### 5. Datenbank (optionale Initialisierung)
+
+Das Repository enthält bereits eine initialisierte SQLite-Datenbank
+(`instance/skillbridge.sqlite`) mit fiktiven Beispieldaten.
+Eine erneute Initialisierung ist daher für die erstmalige Ausführung
+der Anwendung nicht erforderlich.
+
+Bei Bedarf kann die Datenbank mit folgendem Befehl auf ihren
+ursprünglichen Zustand zurückgesetzt werden:
 
 ```bash
 flask --app app init-db
 ```
 
-Die SQLite-Datenbank wird erstellt und automatisch mit Beispieldaten befüllt.
-
-**Achtung:** Eine erneute Initialisierung setzt die Datenbank zurück. Bereits gespeicherte Änderungen gehen dabei verloren.
+**Achtung:** Eine erneute Initialisierung setzt die Datenbank zurück.
+Bereits gespeicherte Änderungen gehen dabei verloren.
 
 ### 6. Anwendung starten
 
