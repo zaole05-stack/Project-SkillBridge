@@ -495,7 +495,7 @@ def project_detail(project_id):
     if request.method == "POST" and not is_freelancer:
         abort(403)
 
-    project = project_logic.project_after_id(project_id)
+    project = project_logic.get_project_after_id(project_id)
     if project is None:
         abort(404)
 
