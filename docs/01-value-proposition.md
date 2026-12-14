@@ -61,22 +61,72 @@ So verbringen Freelancer weniger Zeit mit Akquise und können sich gezielt die P
 
 Viele Funktionen von SkillBridge helfen beiden Seiten gleichzeitig. Klare Projektanzeigen sorgen bei Unternehmen für passendere Bewerbungen und ersparen Freelancern unnötige Bewerbungen. Aussagekräftige Profile machen Freelancer sichtbar und geben Unternehmen eine verlässliche Grundlage für ihre Auswahl. Die Nachrichtenfunktion verkürzt die Abstimmung für beide. Je mehr Unternehmen Projekte einstellen, desto attraktiver wird SkillBridge für Freelancer, und je mehr Freelancer aktiv sind, desto größer ist die Auswahl für Unternehmen.
 
----
-
 ## Happy Paths
 
-*folgt*
+SkillBridge verbindet beide Gruppen über das **Projekt**: Ein Unternehmen schreibt ein Projekt aus, ein Freelancer findet es über die Suche und bewirbt sich, und das Unternehmen entscheidet über die Bewerbung. Die Entscheidung sieht der Freelancer direkt in seiner Projektübersicht. Damit ist der Weg vom Angebot bis zum erfolgreichen Match vollständig in der App abgebildet.
+
+Die folgenden Abläufe zeigen diesen Weg aus beiden Perspektiven, so wie er in der abgegebenen Web-App umgesetzt ist. Als durchgehendes Beispiel dienen die Beispieldaten aus `sql/insert_sample.sql`: Das Unternehmen **TechNova GmbH** sucht Unterstützung für das Projekt **„Kundenportal mit Flask entwickeln“**, und die Freelancerin **Anna Weber** bewirbt sich darauf.
 
 ### Demand-Side Happy Path
 
-*folgt*
+**Ziel des Unternehmens:** Ein IT-Projekt ausschreiben und eine passende Fachkraft dafür gewinnen.
+
+| Schritt | Screen | Was das Unternehmen tut | Was die App zeigt |
+| :-- | :-- | :-- | :-- |
+| 1 | Registrieren | Legt ein Konto mit der Rolle „Unternehmen“ an. | Weiterleitung zum Profil-Formular |
+| 2 | Profil anlegen | Trägt Firmenname, Branche und Standort ein. | Weiterleitung zum Dashboard |
+| 3 | Projekte | Öffnet in der Sidebar **Projekte** und wählt **+ Projekt anlegen**. Alternativ geht das auch über den Button **Projekt erstellen** auf dem Dashboard. | Formular „Projekt anlegen“ |
+| 4 | Projekt anlegen | Gibt Titel und Beschreibung ein, optional Zeitraum, Stadt, Remote-Möglichkeit, Vergütung, Budget und gesuchte Skills. | Bei falschen Eingaben eine Fehlermeldung, sonst Rückkehr zu „Projekte“ |
+| 5 | Projekte | Sieht das neue Projekt unter „Laufende Projekte“. | Projekt mit Status „offen“ |
+| 6 | Suche *(optional)* | Sucht selbst nach Freelancern mit passender Stadt oder passenden Skills und öffnet deren Profile. | Trefferliste mit Berufsbezeichnung und Stadt |
+| 7 | Projektdetails | Öffnet das Projekt und sieht alle eingegangenen Bewerbungen mit Name, Berufsbezeichnung, Status und Anschreiben. | Liste „Bewerbungen“ mit Buttons bei offenen Bewerbungen |
+| 8 | Freelancer-Profil | Klickt auf den Namen und prüft Skills und Erfahrung der Bewerberin. | Profil des Freelancers |
+| 9 | Projektdetails | Wählt bei der passenden Bewerbung **Annehmen**. | Meldung „Die Bewerbung wurde angenommen.“, Status „Angenommen“ |
+
+**Ergebnis:** TechNova hat für das Kundenportal eine passende Freelancerin gefunden und ihr direkt über die Plattform zugesagt.
 
 ### Supply-Side Happy Path
 
-*folgt*
+**Ziel der Freelancerin:** Ein Projekt finden, das zu den eigenen Fähigkeiten passt, und den Zuschlag bekommen.
+
+| Schritt | Screen | Was die Freelancerin tut | Was die App zeigt |
+| :-- | :-- | :-- | :-- |
+| 1 | Registrieren | Legt ein Konto mit der Rolle „Freelancer“ an. | Weiterleitung zum Profil-Formular |
+| 2 | Profil anlegen | Trägt Name, Berufsbezeichnung, Stadt, Verfügbarkeit, Stundensatz und ihre Skills ein. | Weiterleitung zum Dashboard |
+| 3 | Dashboard | Wählt in der Kachel „Projekte finden“ den Button **Projekte suchen**. | Suchseite |
+| 4 | Suche | Filtert nach Stadt und bis zu drei Skills. Bei Tippfehlern schlägt die Suche ähnliche Städte und Skills vor. | Liste passender offener Projekte |
+| 5 | Projektdetails | Öffnet das Projekt und prüft Beschreibung, Zeitraum, Budget und das Unternehmen. Über den Firmennamen gelangt sie zum Unternehmensprofil. | Alle Projektangaben und der Button **Bewerben** |
+| 6 | Projektdetails | Wählt **Bewerben** und schreibt ein kurzes Anschreiben (höchstens 1.000 Zeichen). | Hinweis „Du hast dich bereits beworben.“ |
+| 7 | Projekte | Sieht das Projekt unter „Bewerbungen“ mit dem Status „Offen“. | Übersicht aller eigenen Bewerbungen |
+| 8 | Projekte | Nach der Zusage des Unternehmens steht das Projekt unter „Aktuelle Projekte“ mit dem Status „Angenommen“. | Projekt mit Firmenname und Status |
+
+**Ergebnis:** Anna Weber hat ein passendes Projekt gefunden, sich mit wenigen Schritten beworben und sieht die Zusage von TechNova direkt in ihrer Projektübersicht.
+
+### Bezug zur Value Proposition
+
+| Versprechen aus der Value Proposition | Umsetzung im Happy Path |
+| :-- | :-- |
+| Unternehmen schreiben Projekte klar aus. | Formular „Projekt anlegen“ mit Zeitraum, Budget, Vergütung und gesuchten Skills (Demand, Schritt 4) |
+| Unternehmen vergleichen qualifizierte Bewerbungen. | Bewerbungsliste mit Anschreiben und Link zum Freelancer-Profil (Demand, Schritte 7–8) |
+| Freelancer finden passende Projekte schneller. | Suche nach Stadt und Skills mit Vorschlägen bei Tippfehlern (Supply, Schritt 4) |
+| Freelancer sehen Anforderungen und Budget vor der Bewerbung. | Projektdetails mit allen Angaben und Unternehmensprofil (Supply, Schritt 5) |
+| Freelancer bewerben sich unkompliziert. | Bewerbung mit einem kurzen Anschreiben direkt auf der Projektseite (Supply, Schritt 6) |
+| Freelancer behalten ihre Bewerbungen im Blick. | Seite „Projekte“ mit Status jeder Bewerbung (Supply, Schritte 7–8) |
 
 ---
 
 ## Initial Target Scope (as per Assignment)
 
-*folgt*
+Zu Beginn des Projekts haben wir für beide Rollen festgelegt, welche Screens und Funktionen die App haben soll:
+
+| Freelancer | Unternehmen |
+| :-- | :-- |
+| Registrieren / Login | Registrieren / Login |
+| Einstellungen (technisch) | Einstellungen (technisch, ggf. verschiedene Accounts) |
+| Profil (mit Historie) | Profil |
+| Dashboard | Dashboard |
+| Projekte finden | Freelancer finden |
+| Projekte verwalten (aktive Projekte, Chats) | Projekte verwalten (anlegen usw.) |
+| Kommunikation | Kommunikation |
+
+Die daraus entwickelten UI-Screens liegen in überarbeiteter Form unter [UI_Screens_Ueberarbeitet.pdf](product-discovery/material/UI_Screens_Ueberarbeitet.pdf).
