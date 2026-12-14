@@ -44,6 +44,7 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 1. Der Benutzer meldet sich mit einem Unternehmenskonto an oder registriert ein neues Unternehmenskonto und richtet sein Profil ein, da die API aktuell ausschließlich für Unternehmen freigeschaltet ist.
 2. In der Sidebar navigiert der Benutzer zu den Einstellungen. Dort generiert er einen neuen API Key, kopiert ihn sofort und speichert ihn sicher ab. Der Schlüssel wird aus Sicherheitsgründen nur einmalig angezeigt, und jeder neu erzeugte Schlüssel macht einen vorherigen Schlüssel ungültig.
 3. Mit diesem Key können autorisierte Drittanwendungen über den HTTP Header auf die Endpunkte der SkillBridge API zugreifen, um bestehende Projekte abzurufen (`GET /api/projects`) und neue Projekte anzulegen (`POST /api/projects`).
+**Mehr Infos gibt es noch hier:** [Anleitung zum API testen](https://github.com/zaole05-stack/Project-SkillBridge/blob/main/api_tests)
 
 **Proof of Ownership**
 
