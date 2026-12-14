@@ -169,7 +169,7 @@ Die Daten stammen aus meinem Git-Verlauf.
 
 01 - [Rollenabhängige Projektseite](../design-decisions/dd_rollenabhängige_projektseite.md)
 
-02 - [Seite: Projekt anlegen](../design-decisions/dd_Projekt_anlegen_Seite.md)
+02 - [Seite: Projekt anlegen](../design-decisions/dd_projekt_anlegen_seite.md)
 
 03 - [Endgültige Bewerbung](../design-decisions/dd_entgültige_bewerbung.md)
 
