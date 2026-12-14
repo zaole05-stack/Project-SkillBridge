@@ -126,7 +126,7 @@ I owned Portfolio **A** in our **4-person** team.
 
 * **01: API Plan**  
   Architekturentscheidung für die externe Schnittstelle: Nach Abstimmung im Team und mit Prof. Dr. Eck wurde das ursprüngliche Konzept eines gemeinsamen internen und externen Routings verworfen und auf eine eigenständige, zustandslose REST API für Unternehmen reduziert (`GET` und `POST` unter `/api/projects` mit Bearer Authentifizierung), um enge Kopplung zwischen den Teammitgliedern zu vermeiden.  
-  [01: API_Plan](https://github.com/zaole05-stack/Project-SkillBridge/blob/631c1f0e980b114498b66c374031275f1f9088a3/docs/design-decisions/dd_api_plan.md)
+  [01: API_Plan](../design-decisions/dd_api_plan.md)
 
 * **02: Chat Design**  
   Architekturentscheidung für die Kommunikation zwischen Unternehmen und Freelancern: Umsetzung als asynchroner, datenbankgestützter Chat (`conversation` und `message`), der bei einer Projektbewerbung automatisch eröffnet wird und bewusst auf komplexe Echtzeitprotokolle wie WebSockets verzichtet, um die Implementierung schlank und wartbar zu halten, welche angemessen ist für unser Projekt.  
