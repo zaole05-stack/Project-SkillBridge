@@ -135,11 +135,11 @@ erDiagram
 
     location {
         INTEGER id PK
-        TEXT ags
-        TEXT stadt
-        TEXT plz
-        TEXT bundesland
-        TEXT landkreis
+        TEXT municipality_code
+        TEXT city
+        TEXT postal_code
+        TEXT federal_state
+        TEXT district
     }
 
     api_key {
@@ -186,7 +186,7 @@ Die Tabelle `api_key` ermöglicht die Zuordnung eines API-Schlüssels zu einem U
 
 ### Datenintegrität
 
-Die Datenbank verwendet Primär- und Fremdschlüssel, Eindeutigkeitsbedingungen (`UNIQUE`), Pflichtfelder (`NOT NULL`) sowie `CHECK`-Constraints, um die Datenintegrität sicherzustellen. Unter anderem werden zulässige Benutzerrollen und Statuswerte, nichtnegative Geldbeträge sowie die Reihenfolge von Start- und Enddatum und von Mindest- und Höchstbudget geprüft. Die Fremdschlüsselprüfung wird bei regulären Datenbankverbindungen in `db.py` aktiviert. Indizes auf `message.conversation_id` und `location.stadt` unterstützen häufig verwendete Abfragen.
+Die Datenbank verwendet Primär- und Fremdschlüssel, Eindeutigkeitsbedingungen (`UNIQUE`), Pflichtfelder (`NOT NULL`) sowie `CHECK`-Constraints, um die Datenintegrität sicherzustellen. Unter anderem werden zulässige Benutzerrollen und Statuswerte, nichtnegative Geldbeträge sowie die Reihenfolge von Start- und Enddatum und von Mindest- und Höchstbudget geprüft. Die Fremdschlüsselprüfung wird bei regulären Datenbankverbindungen in `db.py` aktiviert. Indizes auf `message.conversation_id` und `location.city` unterstützen häufig verwendete Abfragen.
 
 ## Related Design Decisions
 
